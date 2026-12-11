@@ -45,7 +45,7 @@ So each lesson is classified by **where it gets fixed**, not by its symptom:
 - **measure:** nothing showed the mistake. Add a check, a field or a count, so the next one is seen.
 - **model:** beyond what the model does reliably, even with the rule present and read. Split the task, or hand the exact part to a deterministic tool.
 
-The field "Rule already there" is what tells them apart: if the same mistake comes back with the rule present and read, a second rule won't help; the fix is in the skill or, failing that, in the task's size. The harvest routes each lesson to its place and counts them by type, so the owner can see whether the problem is in what the bot is told or in how it works.
+The field "Rule already there" is what tells them apart: if the same mistake comes back with the rule present and read, a second rule won't help; the fix is in the skill or, failing that, in the task's size. Every fix is proposed in the entry's Proposed fix field, small and operational ones included, and the harvest is the one step that routes it: a fix is never applied loose from the entry. The harvest routes each lesson to its place and counts them by type, so the owner can see whether the problem is in what the bot is told or in how it works.
 
 ## Nothing is deleted
 

@@ -32,6 +32,8 @@ El arreglo tiene que poder seguirse sin contexto. «Tener más cuidado con las f
 - **medida:** nada mostraba el error. Sumar un chequeo, un campo o un conteo.
 - **modelo:** supera al modelo aun con la regla leída. Partir la tarea o pasarle la parte exacta a una herramienta.
 
+Todo arreglo, aun uno chico que no necesita el sí del dueño, va en **Arreglo que propongo**; la cosecha lo rutea a su lugar. No se aplica suelto desde la entrada.
+
 **¿Ya había regla?** ayuda a elegir el tipo: no → casi siempre regla; sí pero no se leyó → regla (moverla); sí y se leyó → skill (o modelo si sigue fallando).
 
 ## Entradas

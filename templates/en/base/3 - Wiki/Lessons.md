@@ -32,6 +32,8 @@ The fix has to work without context. "Be more careful with dates" does not help;
 - **measure:** nothing showed the mistake. Add a check, a field or a count.
 - **model:** beyond the model even with the rule read. Split the task or hand the exact part to a tool.
 
+Every fix, even a small one that needs no yes from the owner, goes in **Proposed fix**; the harvest routes it to its place. It is not applied loose from the entry.
+
 **Rule already there** helps pick the type: no → usually rule; yes but not read → rule (move it); yes and read → skill (or model if it keeps failing).
 
 ## Entries

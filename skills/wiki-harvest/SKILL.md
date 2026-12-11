@@ -45,6 +45,8 @@ YYYY-MM-DD HH:MM (UTC) - [signature] - What happened, in one line. Rule already 
 
 The fix has to work without context. "Be more careful with dates" does not help. "Before answering, check each date against the calendar" does. For a skill, name the skill and the step; for a measure, say what gets counted or checked and where.
 
+Every fix goes through the Proposed fix field, small ones included. Even a small, operational change that needs no yes from the owner is proposed there, not applied loose from the entry: the harvest routes it to its place. That way a single step decides where each fix lives.
+
 Never delete or edit an entry. If a lesson gets outdated, log a new one that says which it replaces.
 
 ## Harvest (once a week, or when there are several new entries)
