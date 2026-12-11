@@ -4,14 +4,14 @@ Tres archivos en `scripts/apps-script/`, que se pegan en un mismo proyecto de [s
 
 | Archivo | Qué hace |
 |---|---|
-| `instalar.gs` | `crearCarpeta()`: arma la carpeta de colaboración con sus subcarpetas y un doc por plantilla |
-| `plantillas.gs` | Las plantillas de `templates/carpeta/`, generadas con `make plantillas`. No se edita a mano |
-| `lint.gs` | `revisarMemoria()`: la revisión semanal. `instalarDisparadorSemanal()` y `quitarDisparador()` |
+| `instalar.gs` | `crearCarpeta()`: arma la wiki con sus carpetas y un doc por plantilla. `sumarColaboracion()`: suma el módulo para varios bots a una wiki que ya existe |
+| `plantillas.gs` | Las plantillas de `templates/carpeta/` y `templates/colaboracion/`, generadas con `make plantillas`. No se edita a mano |
+| `lint.gs` | `revisarWiki()`: la revisión semanal. `instalarDisparadorSemanal()` y `quitarDisparador()` |
 | `appsscript.json` | El manifiesto. Cambiá `timeZone` por tu zona horaria |
 
-## Qué revisa `revisarMemoria()`
+## Qué revisa `revisarWiki()`
 
-Lee los Google Docs de «4 - Memoria» y deja un informe nuevo en la carpeta de colaboración. **Solo lee y crea su propio informe:** no edita, mueve ni borra ninguna nota.
+Lee los Google Docs de «3 - Wiki» y de todas sus subcarpetas, y deja un informe nuevo en la raíz de la wiki. **Solo lee y crea su propio informe:** no edita, mueve ni borra ninguna nota.
 
 | Chequeo | Umbral (en `CONFIG`) |
 |---|---|
@@ -19,7 +19,7 @@ Lee los Google Docs de «4 - Memoria» y deja un informe nuevo en la carpeta de 
 | Fichas incompletas | `CAMPOS_FICHA` |
 | Sin verificar o verificación vieja | `DIAS_VERIFICADA`: 60 |
 | Sin actualizar | `DIAS_ACTUALIZADA`: 30 |
-| Archivadas que siguen en Memoria | Estado «archivada» |
+| Archivadas que siguen en la wiki | Estado «archivada» |
 | Notas que faltan en el INDICE | Por link o por título |
 | Links rotos a Drive | Doc borrado, en la papelera o sin acceso |
 | Links rotos a la web | `REVISAR_LINKS_EXTERNOS`, hasta `MAX_LINKS_EXTERNOS` por corrida |
@@ -47,6 +47,6 @@ El script corre con tu cuenta y no manda datos a ningún servidor propio.
 
 ```bash
 make test        # pruebas de las funciones puras con Node 18+
-make plantillas  # regenera plantillas.gs después de tocar templates/carpeta/
+make plantillas  # regenera plantillas.gs después de tocar templates/
 make check       # falla si plantillas.gs quedó desactualizado
 ```

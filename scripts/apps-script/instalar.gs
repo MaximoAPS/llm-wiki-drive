@@ -1,24 +1,35 @@
 /**
- * llm-wiki-drive — instalación de la carpeta de colaboración
+ * llm-wiki-drive — instalación de la wiki
  *
- * crearCarpeta() arma en tu Drive la carpeta de colaboración con sus
- * subcarpetas y un Google Doc por cada plantilla de templates/carpeta/
- * (las plantillas viajan en plantillas.gs). Después guarda el ID de
- * «4 - Memoria» para que lint.gs lo use sin configurar nada.
+ * crearCarpeta() arma en tu Drive la wiki para tu bot: las subcarpetas y un
+ * Google Doc por cada plantilla de templates/carpeta/ (las plantillas viajan
+ * en plantillas.gs). Después guarda el ID de «3 - Wiki» para que lint.gs lo
+ * use sin configurar nada.
  *
- * No toca nada que ya exista: si hay una carpeta con el mismo nombre en el
- * mismo lugar, se detiene sin crear nada.
+ * sumarColaboracion() agrega, a una wiki que ya existe, el módulo opcional
+ * para varios bots (templates/colaboracion/). También se puede instalar todo
+ * junto con CON_COLABORACION: true.
+ *
+ * No pisa nada: si la carpeta ya existe, crearCarpeta() se detiene; y
+ * sumarColaboracion() saltea los docs y carpetas que ya están.
  */
 
 const CONFIG_INSTALAR = {
   // Nombre de la carpeta nueva.
-  NOMBRE_CARPETA: 'Colaboración de bots',
+  NOMBRE_CARPETA: 'Mi wiki',
 
   // Dónde crearla. Vacío: en «Mi unidad». Si no, el ID de la carpeta padre.
   CARPETA_PADRE_ID: '',
+
+  // Sumar desde el principio el módulo para varios bots.
+  CON_COLABORACION: false,
+
+  // Solo para sumarColaboracion(): el ID de la carpeta de la wiki, si no la
+  // creaste con crearCarpeta() desde este mismo proyecto de Apps Script.
+  WIKI_RAIZ_ID: '',
 };
 
-/** Crea la carpeta completa. Correla una sola vez. */
+/** Crea la wiki completa. Correla una sola vez. */
 function crearCarpeta() {
   const padre = CONFIG_INSTALAR.CARPETA_PADRE_ID
     ? DriveApp.getFolderById(CONFIG_INSTALAR.CARPETA_PADRE_ID)
@@ -30,30 +41,74 @@ function crearCarpeta() {
   }
 
   const raiz = padre.createFolder(CONFIG_INSTALAR.NOMBRE_CARPETA);
-  const carpetas = { '': raiz };
-  CARPETAS_PLANTILLA.forEach(ruta => {
-    carpetas[ruta] = raiz.createFolder(ruta);
-  });
+  instalarPlantillas_(raiz, CARPETAS_PLANTILLA, PLANTILLAS);
 
-  Object.keys(PLANTILLAS).sort().forEach(ruta => {
-    const partes = ruta.split('/');
-    const nombre = partes.pop().replace(/\.md$/, '');
-    const destino = carpetas[partes.join('/')] || raiz;
-    const doc = DocumentApp.create(nombre);
-    escribirMarkdown_(doc.getBody(), PLANTILLAS[ruta]);
-    doc.saveAndClose();
-    DriveApp.getFileById(doc.getId()).moveTo(destino);
-  });
+  const props = PropertiesService.getScriptProperties();
+  props.setProperty('WIKI_RAIZ_ID', raiz.getId());
+  const wiki = buscarCarpeta_(raiz, '3 - Wiki');
+  if (wiki) props.setProperty('WIKI_FOLDER_ID', wiki.getId());
 
-  const memoria = carpetas['4 - Memoria'];
-  if (memoria) {
-    PropertiesService.getScriptProperties().setProperty('MEMORIA_FOLDER_ID', memoria.getId());
+  if (CONFIG_INSTALAR.CON_COLABORACION) {
+    instalarPlantillas_(raiz, CARPETAS_COLABORACION, PLANTILLAS_COLABORACION);
   }
 
-  Logger.log('Carpeta creada: ' + raiz.getUrl());
-  if (memoria) Logger.log('«4 - Memoria»: ' + memoria.getUrl() + ' (ID guardado para lint.gs)');
-  Logger.log('Siguiente paso: completá los <campos> del LEEME, el INDICE y la Nota Colaboración.');
+  Logger.log('Wiki creada: ' + raiz.getUrl());
+  if (wiki) Logger.log('«3 - Wiki»: ' + wiki.getUrl() + ' (ID guardado para lint.gs)');
+  Logger.log('Siguiente paso: completá los <campos> del LEEME, el Panorama y el Mapa del Drive.');
+  if (CONFIG_INSTALAR.CON_COLABORACION) {
+    Logger.log('Módulo de colaboración sumado: completá el LEEME de colaboración y la Nota Colaboración, y sumá la nota al INDICE.');
+  }
   return raiz.getUrl();
+}
+
+/** Suma el módulo para varios bots a una wiki que ya existe. No pisa nada. */
+function sumarColaboracion() {
+  const id = CONFIG_INSTALAR.WIKI_RAIZ_ID ||
+    PropertiesService.getScriptProperties().getProperty('WIKI_RAIZ_ID');
+  if (!id) {
+    throw new Error('Falta el ID de la carpeta de la wiki: completá CONFIG_INSTALAR.WIKI_RAIZ_ID.');
+  }
+  const raiz = DriveApp.getFolderById(id);
+  const creados = instalarPlantillas_(raiz, CARPETAS_COLABORACION, PLANTILLAS_COLABORACION);
+  Logger.log('Docs nuevos: ' + (creados.length ? creados.join(', ') : 'ninguno (ya estaban)'));
+  Logger.log('Siguiente paso: completá el LEEME de colaboración y la Nota Colaboración, y sumá la nota al INDICE.');
+}
+
+/**
+ * Crea las carpetas (anidadas) y los docs de un juego de plantillas dentro de
+ * la raíz. Reusa las carpetas que ya existen y saltea los docs que ya están.
+ * Devuelve las rutas de los docs creados.
+ */
+function instalarPlantillas_(raiz, carpetasRel, plantillas) {
+  const carpetas = { '': raiz };
+  const obtener = ruta => {
+    if (carpetas[ruta]) return carpetas[ruta];
+    const partes = ruta.split('/');
+    const nombre = partes.pop();
+    const padre = obtener(partes.join('/'));
+    carpetas[ruta] = buscarCarpeta_(padre, nombre) || padre.createFolder(nombre);
+    return carpetas[ruta];
+  };
+  carpetasRel.forEach(obtener);
+
+  const creados = [];
+  Object.keys(plantillas).sort().forEach(ruta => {
+    const partes = ruta.split('/');
+    const nombre = partes.pop().replace(/\.md$/, '');
+    const destino = obtener(partes.join('/'));
+    if (destino.getFilesByName(nombre).hasNext()) return;
+    const doc = DocumentApp.create(nombre);
+    escribirMarkdown_(doc.getBody(), plantillas[ruta]);
+    doc.saveAndClose();
+    DriveApp.getFileById(doc.getId()).moveTo(destino);
+    creados.push(ruta);
+  });
+  return creados;
+}
+
+function buscarCarpeta_(padre, nombre) {
+  const it = padre.getFoldersByName(nombre);
+  return it.hasNext() ? it.next() : null;
 }
 
 // ─── Markdown a Google Docs ─────────────────────────────────────────────────

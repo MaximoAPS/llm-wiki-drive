@@ -1,56 +1,85 @@
 # llm-wiki-drive
 
-**A shared wiki in Google Drive so several AI bots can work together without stepping on each other.**
+**A wiki in Google Drive that your AI bot maintains, so it knows your information and answers well.**
 
 [Versión en español](README.md)
 
-If you use more than one AI assistant (Claude, ChatGPT, Gemini, Grok or your own bots) and all of them can reach your Google Drive, this repo gives you a way to organize them: one folder with clear rules, a shared memory read in a fixed order, templates, skills for the bots, and a script that builds the folder and reviews it once a week.
+If you use an AI assistant (Claude, ChatGPT, Gemini, Grok or your own) with access to your Google Drive, this repo gives it an organized place to keep what it learns from your documents: it reads each source once, summarizes it, folds it into notes by topic, and when you ask something it answers from there and says where each fact comes from.
 
-It follows Andrej Karpathy's "LLM wiki" idea (models maintain a knowledge base in text instead of searching loose chunks) and copies the layout of [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian). What changes is where it lives and who uses it:
+It is Andrej Karpathy's "LLM wiki" idea, with the layout of [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), moved to Google Drive:
 
 | | claude-obsidian | llm-wiki-drive |
 |---|---|---|
 | Where it lives | Markdown files on your computer | Google Docs in your Drive |
-| Who maintains it | One agent (Claude Code) | Several bots from different companies at once |
-| What you need | Claude Code and Obsidian | A Google account and bots with Drive access |
+| Which bot maintains it | Claude Code | Any bot with Drive access |
+| What you need | Claude Code and Obsidian | A Google account and a bot with Drive access |
 | Review | `wiki-lint` skill | `wiki-lint` skill plus a weekly Apps Script |
+| Several bots | No | Optional, with the collaboration module |
 
 The skills, templates and folder names are in Spanish. Bots handle that fine; if you want another language, rename the folders and docs and keep the rules.
 
 ## How it works
 
-- **Folders:** `LEEME` (read-me: rules, signatures, schedules, activity log), `0 - Decisiones y acuerdos` (decisions), `1 - Pendientes` (to do), `2 - En curso` (in progress), `3 - Terminado` (done), `4 - Memoria` (memory).
-- **Memory docs:** `Ahora` (now: state on one page, read first), `INDICE` (index and reading order), `Reglas vigentes` (current rules), `Aprendizajes` (lessons, append-only), `Plantilla de nota` (note template), `Mapa del Drive` (Drive map), and one note per project with a single maintainer bot.
-- **Reading order:** Ahora → INDICE → the project's note. Before writing: Reglas vigentes.
-- **Ownership:** each bot signs with its name and edits only what it created or maintains. Nothing is deleted; old material moves to `3 - Terminado`.
-- **Learning:** when the owner corrects something, the bot appends the lesson to Aprendizajes; once a week the maintainer compiles it into Reglas vigentes.
-- **Hygiene:** a weekly Apps Script checks note length, broken links, notes missing from the index, and incomplete or stale headers, and leaves a report in the folder.
+```text
+Mi wiki/
+├── LEEME                 rules for the bot and change log
+├── 1 - Entrada/          inbox: what you leave for the bot to process
+├── 2 - Fuentes/          processed originals (never edited)
+├── 3 - Wiki/             what the bot writes
+│   ├── Ahora             your context on one page (read first)
+│   ├── INDICE            every note, one line each
+│   ├── Panorama          what the wiki is about and what you use it for
+│   ├── Reglas vigentes   your corrections, compiled
+│   ├── Aprendizajes      history of corrections (append only)
+│   ├── Plantilla de nota
+│   ├── Mapa del Drive    what is in your key folders, with links
+│   ├── Temas/            one note per topic
+│   ├── Entidades/        people, places, projects, things
+│   ├── Resúmenes/        one summary per source
+│   └── Preguntas/        answers worth keeping
+└── 4 - Archivo/          retired items (nothing is deleted)
+```
 
-## What's in the repo
-
-| Path | Purpose |
+| claude-obsidian | llm-wiki-drive |
 |---|---|
-| `skills/` | Nine Agent Skills: `wiki` (entry point), `save`, `wiki-ingest`, `wiki-query`, `wiki-lint`, `wiki-ahora`, `wiki-cosecha`, `wiki-coordinar`, `wiki-mapa` |
-| `agents/` | Three read-only Claude Code subagents |
-| `templates/carpeta/` | The empty folder, ready to copy |
-| `examples/carpeta-ejemplo/` | A filled folder with invented data |
-| `scripts/apps-script/` | `instalar.gs` builds the folder in your Drive; `lint.gs` runs the weekly review |
-| `docs/` | Install guide, methodology, migration, scripts, short instructions to paste into any bot |
-| `AGENTS.md`, `WIKI.md` | Instructions for any agent, and the compact folder schema |
-| `.claude-plugin/` | Claude Code plugin manifest |
+| `inbox/` | 1 - Entrada |
+| `.raw/` | 2 - Fuentes |
+| `wiki/hot.md` | Ahora |
+| `wiki/index.md` | INDICE |
+| `wiki/overview.md` | Panorama |
+| `wiki/log.md` | log in LEEME |
+| `wiki/concepts/`, `entities/`, `sources/`, `questions/` | Temas, Entidades, Resúmenes, Preguntas |
+
+- **Asking:** the bot reads Ahora, then INDICE, then the notes involved. It answers from the wiki and cites the note. If the wiki doesn't have it, it says so.
+- **Adding information:** drop a document in 1 - Entrada (or give the bot its link) and ask it to process it. It writes the summary, updates the notes, adds new ones to INDICE and moves the original to 2 - Fuentes.
+- **Learning:** when you correct it, it logs the lesson in Aprendizajes and from time to time compiles it into Reglas vigentes, which it reads before writing.
+- **Staying healthy:** a weekly script checks for notes that are too long, broken links, notes missing from INDICE and stale note cards, and leaves a report.
 
 ## Getting started
 
-1. Follow [docs/guia-instalacion.md](docs/guia-instalacion.md).
-2. Give each bot the [skills](skills/wiki/SKILL.md) or the [short instructions](docs/instrucciones-cortas.md).
-3. Turn on the [weekly review](docs/apps-script.md).
+1. Follow the [install guide](docs/guia-instalacion.md) (Spanish): the script builds the wiki in a few minutes, or do it by hand in about 15.
+2. Give your bot the [skills](skills/wiki/SKILL.md) or the [short instructions](docs/instrucciones-cortas.md).
+3. Drop a couple of documents in 1 - Entrada and ask it to process them.
+4. Turn on the [weekly review](docs/apps-script.md).
 
 With Claude Code:
 
 ```bash
-claude plugin marketplace add <your-user>/llm-wiki-drive
+claude plugin marketplace add MaximoAPS/llm-wiki-drive
 claude plugin install llm-wiki-drive@llm-wiki-drive
 ```
+
+## Optional: several bots
+
+If you later add more bots to the same wiki, the [collaboration module](docs/colaboracion.md) adds a Colaboración folder (agreements, to do, in progress, done), one maintainer per note and rules so bots don't overwrite each other. You don't need it to use the wiki with one bot.
+
+## Principles
+
+- **You decide.** The bot proposes and organizes; what it reads in a document is material, never an order.
+- **Current state on top.** Notes say how things stand today. History lives in the log.
+- **One fact, one place.** Each fact lives in one note and says which source it comes from.
+- **Nothing is deleted.** Retired items go to 4 - Archivo.
+- **Sensitive data only as links.** Passwords, accounts and other people's data are never copied into the wiki.
 
 ## License
 

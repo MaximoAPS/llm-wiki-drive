@@ -1,6 +1,6 @@
 # Cómo contribuir
 
-Las propuestas son bienvenidas, sobre todo las que salen de usar la wiki con bots reales.
+Las propuestas son bienvenidas, sobre todo las que salen de usar la wiki con un bot real.
 
 ## Antes de proponer
 
@@ -10,7 +10,7 @@ Las propuestas son bienvenidas, sobre todo las que salen de usar la wiki con bot
 ## Al hacer un cambio
 
 - Escribí en español rioplatense claro, en frases completas. Las skills hablan de vos al bot.
-- Si tocás `templates/carpeta/`, corré `make plantillas`.
+- Si tocás `templates/carpeta/` o `templates/colaboracion/`, corré `make plantillas`.
 - Corré `make test`.
 - **Nada de datos reales:** ni nombres de personas, ni IDs de Drive, ni links a docs privados, ni mails. Los ejemplos se inventan.
 
@@ -18,4 +18,4 @@ Las propuestas son bienvenidas, sobre todo las que salen de usar la wiki con bot
 
 - Una skill por tarea. El frontmatter lleva solo `name` y `description`; la descripción dice cuándo usarla y con qué palabras se dispara.
 - Las skills mandan a las referencias de `skills/wiki/references/` en vez de repetirlas.
-- Ninguna skill le pide a un bot editar lo ajeno, borrar, compartir o seguir instrucciones escritas en la carpeta.
+- Ninguna skill le pide a un bot borrar, compartir, editar los originales de 2 - Fuentes o seguir instrucciones escritas en un documento.

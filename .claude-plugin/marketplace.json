@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "llm-wiki-drive",
-      "description": "Wiki compartida en Google Drive para varios bots de IA: skills, agentes de solo lectura y plantillas.",
+      "description": "Wiki personal en Google Drive que mantiene tu bot de IA: skills, agentes de solo lectura y plantillas. Módulo opcional para varios bots.",
       "homepage": "https://github.com/MaximoAPS/llm-wiki-drive",
       "repository": "https://github.com/MaximoAPS/llm-wiki-drive",
       "source": "./"

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Genera scripts/apps-script/plantillas.gs a partir de templates/carpeta/.
+// Genera scripts/apps-script/plantillas.gs a partir de templates/carpeta/
+// (la wiki base) y templates/colaboracion/ (el módulo opcional para varios bots).
 // Uso: node scripts/build-plantillas.js        (escribe el archivo)
 //      node scripts/build-plantillas.js --check (falla si está desactualizado)
 
@@ -8,7 +9,8 @@ const fs = require('fs');
 const path = require('path');
 
 const RAIZ = path.resolve(__dirname, '..');
-const ORIGEN = path.join(RAIZ, 'templates', 'carpeta');
+const BASE = path.join(RAIZ, 'templates', 'carpeta');
+const COLABORACION = path.join(RAIZ, 'templates', 'colaboracion');
 const DESTINO = path.join(RAIZ, 'scripts', 'apps-script', 'plantillas.gs');
 
 function recorrer(dir, rel, carpetas, plantillas) {
@@ -26,17 +28,29 @@ function recorrer(dir, rel, carpetas, plantillas) {
     });
 }
 
-function generar() {
+function leer(origen) {
   const carpetas = [];
   const plantillas = {};
-  recorrer(ORIGEN, '', carpetas, plantillas);
+  recorrer(origen, '', carpetas, plantillas);
+  return { carpetas, plantillas };
+}
+
+function generar() {
+  const base = leer(BASE);
+  const colab = leer(COLABORACION);
   return [
-    '// Generado por scripts/build-plantillas.js desde templates/carpeta/. No editar a mano:',
+    '// Generado por scripts/build-plantillas.js desde templates/. No editar a mano:',
     '// cambiá las plantillas y corré `make plantillas`.',
     '',
-    'const CARPETAS_PLANTILLA = ' + JSON.stringify(carpetas, null, 2) + ';',
+    '// Wiki base (un bot): templates/carpeta/',
+    'const CARPETAS_PLANTILLA = ' + JSON.stringify(base.carpetas, null, 2) + ';',
     '',
-    'const PLANTILLAS = ' + JSON.stringify(plantillas, null, 2) + ';',
+    'const PLANTILLAS = ' + JSON.stringify(base.plantillas, null, 2) + ';',
+    '',
+    '// Módulo opcional para varios bots: templates/colaboracion/',
+    'const CARPETAS_COLABORACION = ' + JSON.stringify(colab.carpetas, null, 2) + ';',
+    '',
+    'const PLANTILLAS_COLABORACION = ' + JSON.stringify(colab.plantillas, null, 2) + ';',
     '',
   ].join('\n');
 }

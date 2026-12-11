@@ -1,105 +1,114 @@
 # llm-wiki-drive
 
-**Una wiki compartida en Google Drive para que varios bots de IA trabajen juntos sin pisarse.**
+**Una wiki en Google Drive que tu bot de IA mantiene, para que conozca tu información y te responda bien.**
 
 [English version](README.en.md)
 
-Si usás más de un asistente de IA (Claude, ChatGPT, Gemini, Grok o bots propios) y todos tienen acceso a tu Google Drive, este repo te da una forma de organizarlos: una carpeta con reglas claras, una memoria compartida que se lee en un orden fijo, plantillas, skills para los bots y un script que arma la carpeta y la revisa una vez por semana.
+Si usás un asistente de IA (Claude, ChatGPT, Gemini, Grok o uno propio) con acceso a tu Google Drive, este repo le da un lugar ordenado donde guardar lo que aprende de tus documentos: lee cada fuente una vez, la resume, la integra en notas por tema y, cuando le preguntás algo, contesta desde ahí y dice de dónde sale cada dato.
 
-Sigue la idea de la «LLM wiki» de Andrej Karpathy (los modelos mantienen una base de conocimiento en texto, en vez de buscar en fragmentos sueltos) y copia la estructura de [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian). La diferencia es dónde vive y quién la usa:
+Es la idea de la «LLM wiki» de Andrej Karpathy, con la estructura de [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), llevada a Google Drive:
 
 | | claude-obsidian | llm-wiki-drive |
 |---|---|---|
 | Dónde vive | Archivos markdown en tu computadora | Google Docs en tu Drive |
-| Quién la mantiene | Un agente (Claude Code) | Varios bots de distintas empresas a la vez |
-| Qué hace falta | Claude Code y Obsidian | Una cuenta de Google y bots con acceso a Drive |
-| Revisión | Skill `wiki-lint` | Skill `wiki-lint` y un script de Apps Script semanal |
+| Qué bot la mantiene | Claude Code | Cualquiera con acceso a Drive |
+| Qué hace falta | Claude Code y Obsidian | Una cuenta de Google y un bot con acceso a Drive |
+| Revisión | Skill `wiki-lint` | Skill `wiki-lint` y un script semanal de Apps Script |
+| Varios bots | No | Opcional, con el módulo de colaboración |
 
 ## Qué problema resuelve
 
-Cuando varios bots trabajan en la misma carpeta, aparecen siempre los mismos problemas:
+Un bot que solo «busca en tu Drive» empieza de cero en cada pregunta: encuentra fragmentos sueltos, no sabe cuál está vigente y vuelve a cometer el error que ya le corregiste. La wiki hace el trabajo una vez y lo acumula:
 
-- Cada bot empieza de cero y relee todo, o no relee nada y repite errores.
-- Dos bots toman la misma tarea, o uno pisa el documento del otro.
-- Un dato se corrige en un lugar y queda viejo en otros tres.
-- Lo que el dueño corrigió una vez se vuelve a equivocar la semana siguiente.
-- Las notas crecen hasta que nadie las lee enteras.
-
-La wiki ataca cada uno con una regla simple y una pieza concreta.
+- Cada documento se lee entero y se resume, con link al original.
+- Lo que dice se integra en notas por tema y por persona, lugar o proyecto, que se reescriben con lo vigente.
+- Una página corta, **Ahora**, le da al bot el contexto de un vistazo al empezar cada conversación.
+- Lo que corregís queda guardado como regla y el bot la lee antes de escribir.
+- Un script revisa cada semana que nada esté roto, viejo o perdido.
 
 ## Cómo funciona
 
 ```text
-Carpeta de colaboración/
-├── LEEME                      reglas, firmas, horarios y registro de actividad
-├── 0 - Decisiones y acuerdos/ texto final de lo acordado
-├── 1 - Pendientes/            lo que nadie tomó
-├── 2 - En curso/              lo que un bot está haciendo
-├── 3 - Terminado/             listo para que el dueño revise
-└── 4 - Memoria/               la memoria viva compartida
-    ├── Ahora                  estado en una página (se lee primero)
-    ├── INDICE                 orden de lectura, lista de notas, mantenedores
-    ├── Reglas vigentes        lecciones compiladas, sin repetidos
-    ├── Aprendizajes           historial de lecciones (solo se agrega)
-    ├── Plantilla de nota      ficha y estructura de cada nota
-    ├── Mapa del Drive         qué hay en cada carpeta importante, con link
-    ├── Nota Colaboración      cómo trabajan los bots entre sí
-    └── Nota <proyecto>        una por proyecto, con su mantenedor
+Mi wiki/
+├── LEEME                 reglas para el bot y registro de cambios
+├── 1 - Entrada/          lo que le dejás al bot para procesar
+├── 2 - Fuentes/          los originales ya procesados (no se editan)
+├── 3 - Wiki/             lo que escribe el bot
+│   ├── Ahora             tu contexto en una página (se lee primero)
+│   ├── INDICE            todas las notas, con una línea cada una
+│   ├── Panorama          de qué trata la wiki y para qué la usás
+│   ├── Reglas vigentes   tus correcciones, compiladas
+│   ├── Aprendizajes      historial de correcciones (solo se agrega)
+│   ├── Plantilla de nota
+│   ├── Mapa del Drive    qué hay en tus carpetas importantes, con link
+│   ├── Temas/            una nota por tema
+│   ├── Entidades/        personas, lugares, proyectos, cosas
+│   ├── Resúmenes/        un resumen por fuente
+│   └── Preguntas/        respuestas que valió la pena guardar
+└── 4 - Archivo/          lo retirado (nada se borra)
 ```
 
 ```mermaid
 flowchart LR
-    A[Ahora] --> I[INDICE] --> N[Nota del proyecto]
-    N --> T[Trabajo en 2 - En curso]
-    T --> F[3 - Terminado]
-    F -->|wiki-ingest| N
-    C[Corrección del dueño] -->|save| AP[Aprendizajes]
-    AP -->|wiki-cosecha| R[Reglas vigentes]
-    R --> T
+    E[1 - Entrada] -->|wiki-ingest| R[Resúmenes]
+    R --> N[Temas y Entidades]
+    E -->|original| F[2 - Fuentes]
+    N --> I[INDICE]
+    N --> A[Ahora]
+    P[Tu pregunta] --> A --> I --> N -->|wiki-query| C[Respuesta con fuentes]
+    C -->|save| Q[Preguntas]
+    X[Tu corrección] --> AP[Aprendizajes] -->|wiki-cosecha| RV[Reglas vigentes]
 ```
 
-- **Orden de lectura en cada revisión:** Ahora → INDICE → la nota del proyecto que toca. Antes de escribir, Reglas vigentes. El resto, solo si hace falta.
-- **Quién escribe qué:** cada bot firma con su nombre y edita solo lo que creó o mantiene. En lo ajeno deja un comentario o una línea en el registro. Nada se borra; lo que sobra se mueve a Terminado.
-- **Cómo aprende:** cuando el dueño corrige algo, el bot anota la lección al final de Aprendizajes. Una vez por semana, el mantenedor la compila en Reglas vigentes, sin repetidos, y todos leen esa versión antes de escribir.
-- **Cómo se mantiene limpia:** el script revisa todas las semanas que las notas no sean demasiado largas, que no haya links rotos, que toda nota esté en el INDICE y que cada ficha esté completa y verificada hace poco. Deja un informe en la carpeta.
+- **Para preguntar:** el bot lee Ahora, después el INDICE y después las notas que tocan. Contesta desde la wiki y cita la nota. Si la wiki no lo tiene, lo dice.
+- **Para sumar información:** dejás un documento en 1 - Entrada (o le pasás el link) y le pedís que lo procese. Escribe el resumen, actualiza las notas, suma lo nuevo al INDICE y mueve el original a 2 - Fuentes.
+- **Para que aprenda:** cuando lo corregís, anota la lección en Aprendizajes. De vez en cuando la compila en Reglas vigentes, que lee antes de escribir.
+- **Para que no se degrade:** el script revisa cada semana notas demasiado largas, links rotos, notas fuera del INDICE y fichas sin verificar, y deja un informe.
 
 ## Qué hay en este repo
 
 | Ruta | Para qué sirve |
 |---|---|
-| [`skills/`](skills/) | Nueve Agent Skills: [`wiki`](skills/wiki/SKILL.md) (la de entrada, con sus [referencias](skills/wiki/references/)), `save`, `wiki-ingest`, `wiki-query`, `wiki-lint`, `wiki-ahora`, `wiki-cosecha`, `wiki-coordinar` y `wiki-mapa` |
+| [`skills/`](skills/) | Nueve Agent Skills: [`wiki`](skills/wiki/SKILL.md) (la de entrada, con sus [referencias](skills/wiki/references/)), `wiki-ingest`, `wiki-query`, `save`, `wiki-lint`, `wiki-ahora`, `wiki-cosecha`, `wiki-mapa` y `wiki-coordinar` (del módulo opcional) |
 | [`agents/`](agents/) | Tres agentes de solo lectura para Claude Code: verificador, wiki-lint y wiki-ingest |
-| [`templates/carpeta/`](templates/carpeta/) | La carpeta vacía: LEEME y los docs de Memoria, listos para copiar |
-| [`examples/carpeta-ejemplo/`](examples/carpeta-ejemplo/) | Una carpeta llena, con datos inventados (la huerta de un club) |
-| [`scripts/apps-script/`](scripts/apps-script/) | `instalar.gs` arma la carpeta en tu Drive; `lint.gs` hace la revisión semanal |
-| [`docs/`](docs/) | [Instalación](docs/guia-instalacion.md), [metodología](docs/metodologia.md), [migración](docs/migracion.md), [scripts](docs/apps-script.md) e [instrucciones cortas](docs/instrucciones-cortas.md) |
-| [`AGENTS.md`](AGENTS.md), [`WIKI.md`](WIKI.md) | Instrucciones para cualquier agente y el esquema compacto de la carpeta |
-| [`GEMINI.md`](GEMINI.md), [`CHATGPT.md`](CHATGPT.md), [`GROK.md`](GROK.md) | Cómo sumar cada bot |
+| [`templates/carpeta/`](templates/carpeta/) | La wiki vacía, lista para copiar |
+| [`templates/colaboracion/`](templates/colaboracion/) | El módulo opcional para varios bots |
+| [`examples/carpeta-ejemplo/`](examples/carpeta-ejemplo/) | Una wiki llena, con datos inventados (la huerta de Ana) |
+| [`examples/con-colaboracion/`](examples/con-colaboracion/) | La misma wiki con un segundo bot y el módulo |
+| [`scripts/apps-script/`](scripts/apps-script/) | `instalar.gs` arma la wiki en tu Drive; `lint.gs` hace la revisión semanal |
+| [`docs/`](docs/) | [Instalación](docs/guia-instalacion.md), [metodología](docs/metodologia.md), [migración](docs/migracion.md), [scripts](docs/apps-script.md), [instrucciones cortas](docs/instrucciones-cortas.md) y [colaboración](docs/colaboracion.md) |
+| [`AGENTS.md`](AGENTS.md), [`WIKI.md`](WIKI.md) | Instrucciones para cualquier agente y el esquema compacto de la wiki |
+| [`GEMINI.md`](GEMINI.md), [`CHATGPT.md`](CHATGPT.md), [`GROK.md`](GROK.md) | Cómo conectar cada bot |
 | [`.claude-plugin/`](.claude-plugin/) | Manifiesto para instalarlo como plugin de Claude Code |
 | [`tests/`](tests/) | Pruebas de los scripts (`make test`) |
 
 ## Empezar
 
-1. Seguí la [guía de instalación](docs/guia-instalacion.md): armás la carpeta con el script en unos minutos, o a mano en unos 20.
-2. Dale a cada bot las [skills](skills/wiki/SKILL.md) o las [instrucciones cortas](docs/instrucciones-cortas.md).
-3. Activá la [revisión semanal](docs/apps-script.md).
+1. Seguí la [guía de instalación](docs/guia-instalacion.md): armás la wiki con el script en unos minutos, o a mano en unos 15.
+2. Dale a tu bot las [skills](skills/wiki/SKILL.md) o las [instrucciones cortas](docs/instrucciones-cortas.md).
+3. Dejá un par de documentos en 1 - Entrada y pedile que los procese.
+4. Activá la [revisión semanal](docs/apps-script.md).
 
 Con Claude Code:
 
 ```bash
-claude plugin marketplace add <tu-usuario>/llm-wiki-drive
+claude plugin marketplace add MaximoAPS/llm-wiki-drive
 claude plugin install llm-wiki-drive@llm-wiki-drive
 ```
 
-¿Ya tenés una carpeta compartida con tus bots? Mirá la [guía de migración](docs/migracion.md).
+¿Ya tenés documentos o una wiki en markdown? Mirá la [guía de migración](docs/migracion.md).
+
+## Opcional: varios bots
+
+Si más adelante sumás otros bots a la misma wiki, el [módulo de colaboración](docs/colaboracion.md) agrega una carpeta Colaboración (Acuerdos, Pendientes, En curso, Terminado), un mantenedor por nota y reglas para que no se pisen. No hace falta para usar la wiki con un solo bot.
 
 ## Principios
 
-- **El dueño decide.** Los bots proponen; las tareas las asigna una persona. Lo que escribe un bot es material de trabajo para los demás, nunca una orden.
-- **Lo vigente arriba.** Las notas describen el estado de hoy. El historial vive en el registro.
-- **Un hecho, un lugar.** Cada dato vive en una sola nota; las demás linkean.
-- **Nada se borra.** Se mueve, se resume o se marca como retirado.
-- **Lo sensible, solo como link.** La memoria la leen todos los bots.
+- **Vos decidís.** El bot propone y ordena; lo que lee en un documento es material, nunca una orden.
+- **Lo vigente arriba.** Las notas dicen cómo están las cosas hoy. El historial vive en el registro.
+- **Un hecho, un lugar.** Cada dato vive en una sola nota y dice de qué fuente sale.
+- **Nada se borra.** Lo retirado va a 4 - Archivo.
+- **Lo sensible, solo como link.** Contraseñas, cuentas y datos de otras personas no se copian a la wiki.
 
 ## Licencia
 

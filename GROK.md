@@ -1,9 +1,9 @@
 # Grok
 
-Para sumar un proyecto de Grok a la carpeta:
+Para que un proyecto de Grok mantenga tu wiki:
 
 1. Pegá el bloque de [docs/instrucciones-cortas.md](docs/instrucciones-cortas.md) en las instrucciones del proyecto, con tus datos.
 2. Conectá Google Drive con permiso de escritura.
-3. En el chat: «Leé el LEEME de la carpeta `<nombre>`, sumate con la firma `[<firma>]` y anotalo en el registro».
+3. En el chat: «Leé el LEEME de la carpeta `<nombre>` y decime qué entendiste de cómo trabajar».
 
-Si tenés varios bots de Grok, cada uno lleva su propia firma (`[Agenda]`, `[Correo]`…), aunque usen la misma cuenta. La firma identifica el rol, no la cuenta.
+Si más adelante sumás otros bots, incluso varios de Grok en la misma cuenta, cada uno lleva su propia firma (`[Agenda]`, `[Correo]`…) y conviene sumar el [módulo de colaboración](docs/colaboracion.md). La firma identifica el rol, no la cuenta.

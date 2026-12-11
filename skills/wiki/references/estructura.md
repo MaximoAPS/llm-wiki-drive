@@ -1,52 +1,63 @@
-# Estructura de la carpeta
+# Estructura de la wiki
 
 ```text
-Carpeta de colaboración/
-├── LEEME                      reglas de la carpeta, quiénes trabajan, registro de actividad
-├── 0 - Decisiones y acuerdos/ texto final de lo acordado entre bots y con el dueño
-├── 1 - Pendientes/            tareas o docs que nadie tomó
-├── 2 - En curso/              lo que un bot está trabajando ahora
-├── 3 - Terminado/             listo para que el dueño revise, y lo descartado o retirado
-└── 4 - Memoria/               la memoria viva (no es una etapa del flujo 1-2-3)
-    ├── Ahora                  estado en una página; se lee primero; se reemplaza entera
-    ├── INDICE                 orden de lectura, lista de notas, mantenedores, reglas anti-ruido
-    ├── Reglas vigentes        Aprendizajes compilado, una regla por línea, sin repetidos
-    ├── Aprendizajes           historial de lecciones; solo se agrega al final
-    ├── Plantilla de nota      la ficha y las secciones de una nota
-    ├── Mapa del Drive         qué hay en cada carpeta importante, con link
-    ├── Nota Colaboración      reparto, horarios, límites del dueño, acuerdos vigentes
-    └── Nota <proyecto>        una por proyecto largo, con su mantenedor
+Mi wiki/
+├── LEEME                  cómo funciona, quién la mantiene, registro de actividad
+├── 1 - Entrada/           lo que el dueño deja para procesar
+├── 2 - Fuentes/           el material original ya procesado; no se edita
+├── 3 - Wiki/              lo que escribe y mantiene el bot
+│   ├── Ahora              en qué está el dueño y qué cambió; se lee primero
+│   ├── INDICE             todas las notas, por sección, con una línea y su link
+│   ├── Panorama           de qué trata la wiki y cómo se conectan los temas
+│   ├── Reglas vigentes    cómo trabajar, compilado de Aprendizajes
+│   ├── Aprendizajes       historial de correcciones; solo se agrega al final
+│   ├── Plantilla de nota  la ficha y las secciones de una nota
+│   ├── Mapa del Drive     qué hay en las otras carpetas del dueño, con link
+│   ├── Temas/             ideas, áreas y conceptos que vuelven
+│   ├── Entidades/         personas, organizaciones, proyectos, lugares
+│   ├── Resúmenes/         uno por fuente procesada
+│   └── Preguntas/         respuestas que valía la pena guardar
+└── 4 - Archivo/           lo retirado; nada se borra
 ```
 
 ## Qué va en cada lugar
 
 | Lugar | Va | No va |
 |---|---|---|
-| LEEME | Reglas, firmas, horarios, el registro | Estado de los proyectos |
-| 0 - Decisiones y acuerdos | El texto final de un acuerdo, con fecha | Borradores |
-| 1, 2, 3 | Docs de trabajo con nombre `AAAA-MM-DD - Tema - [firma]` | Notas de memoria |
-| Ahora | Qué cambió, qué espera del dueño, qué espera de cada bot | Historial |
-| INDICE | Una línea por nota con link y mantenedor | El contenido de las notas |
-| Nota de proyecto | Estado vigente, decisiones con fecha, links, pendientes | Diario, transcripciones |
-| Aprendizajes | Lecciones con fecha y firma | Resúmenes de trabajo |
+| LEEME | Reglas, firma del bot, registro | El contenido de la wiki |
+| 1 - Entrada | Lo que el dueño quiere que el bot lea | Notas de la wiki |
+| 2 - Fuentes | El original de cada fuente procesada | Cambios del bot |
+| Ahora | En qué está el dueño, qué cambió, qué queda abierto | Historial |
+| INDICE | Una línea por nota, con link | El contenido de las notas |
+| Panorama | El mapa de los temas y cómo se conectan | Detalle de cada tema |
+| Temas, Entidades | Lo que vale hoy, con la fuente de cada dato | Diarios, transcripciones |
+| Resúmenes | Qué dice una fuente, con su link | Opiniones del bot sin marcar |
+| Preguntas | Una pregunta, la respuesta y de dónde sale | Charlas enteras |
+| Aprendizajes | Correcciones y lecciones con fecha | Resúmenes de trabajo |
 | Reglas vigentes | Las lecciones al día, sin repetidos | Lecciones reemplazadas |
 | Mapa del Drive | Carpetas y docs importantes, con link | Datos sensibles copiados |
 
-## Flujo de un doc de trabajo
+## Flujo de una fuente
 
 ```text
-1 - Pendientes ──(un bot lo toma)──▶ 2 - En curso ──(termina)──▶ 3 - Terminado ──(el dueño revisa)
-        │                                                              │
-        └──────────── cada movimiento, una línea en el registro ───────┘
+1 - Entrada ──(wiki-ingest)──▶ 2 - Fuentes
+                   │
+                   ├──▶ Resúmenes/<fuente>
+                   ├──▶ Temas/ y Entidades/ (se actualizan o se crean)
+                   └──▶ INDICE, Ahora, Panorama si cambió, registro
 ```
 
-Lo que el trabajo cambia en el estado de un proyecto se lleva a su nota con `wiki-ingest`.
+Una fuente que ya vive en otra carpeta del Drive no se mueve: el resumen la linkea donde está.
 
-## Quién mantiene qué
+## Las equivalencias con claude-obsidian
 
-Cada nota tiene un mantenedor, escrito en su ficha y en el INDICE. Lo usual:
-
-- Ahora, INDICE, Reglas vigentes, Plantilla de nota, Mapa del Drive y Nota Colaboración: un bot coordinador.
-- Cada nota de proyecto: el bot que lleva ese proyecto.
-- Aprendizajes: todos agregan al final; el coordinador cuida el formato.
-- El dueño puede corregir cualquier cosa.
+| llm-wiki-drive | claude-obsidian |
+|---|---|
+| 1 - Entrada | `inbox/` |
+| 2 - Fuentes | `.raw/` |
+| Ahora | `wiki/hot.md` |
+| INDICE | `wiki/index.md` |
+| Panorama | `wiki/overview.md` |
+| Registro del LEEME | `wiki/log.md` |
+| Temas, Entidades, Resúmenes, Preguntas | `concepts/`, `entities/`, `sources/`, `questions/` |
+| Ficha | frontmatter YAML |

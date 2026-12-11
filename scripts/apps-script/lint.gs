@@ -1,35 +1,36 @@
 /**
- * llm-wiki-drive — revisión semanal de la memoria (lint)
+ * llm-wiki-drive — revisión semanal de la wiki (lint)
  *
- * Revisa los Google Docs de la carpeta «4 - Memoria» y deja un informe nuevo
- * en la carpeta de colaboración. No edita, no mueve y no borra ninguna nota:
- * solo lee y crea su propio informe, como cualquier otro participante.
+ * Revisa los Google Docs de la carpeta «3 - Wiki» y de sus subcarpetas
+ * (Temas, Entidades, Resúmenes, Preguntas y las que sumes) y deja un informe
+ * nuevo en la raíz de la wiki. No edita, no mueve y no borra ninguna nota:
+ * solo lee y crea su propio informe.
  *
  * Qué revisa:
  *   1. Notas demasiado largas (más de CONFIG.MAX_PALABRAS palabras).
  *   2. Fichas incompletas (faltan campos de la Plantilla de nota).
  *   3. Notas sin verificar, o verificadas hace más de CONFIG.DIAS_VERIFICADA días.
  *   4. Notas no actualizadas en CONFIG.DIAS_ACTUALIZADA días.
- *   5. Notas archivadas que siguen en Memoria.
+ *   5. Notas archivadas que siguen en la wiki.
  *   6. Notas que no aparecen en el INDICE.
  *   7. Links rotos: docs de Drive borrados, en la papelera o sin acceso,
  *      y (opcional) páginas web que responden con error.
  *   8. Notas con el mismo título.
  *
- * Instalación: ver apps-script/README.md.
+ * Instalación: ver docs/apps-script.md.
  */
 
 // ─── Configuración ──────────────────────────────────────────────────────────
 
 const CONFIG = {
-  // ID de la carpeta «4 - Memoria» (lo que sigue a /folders/ en su dirección).
+  // ID de la carpeta «3 - Wiki» (lo que sigue a /folders/ en su dirección).
   // Si usaste crearCarpeta() de instalar.gs, dejalo vacío: el ID ya quedó guardado.
-  MEMORIA_FOLDER_ID: '',
+  WIKI_FOLDER_ID: '',
 
-  // Dónde se guarda el informe. Vacío: en la carpeta que contiene a Memoria.
+  // Dónde se guarda el informe. Vacío: en la carpeta que contiene a «3 - Wiki».
   INFORME_FOLDER_ID: '',
 
-  // Nombre exacto del doc del índice dentro de Memoria.
+  // Nombre exacto del doc del índice dentro de «3 - Wiki».
   NOMBRE_INDICE: 'INDICE',
 
   // Firma con la que el script nombra su informe.
@@ -47,7 +48,7 @@ const CONFIG = {
   // Campos que tiene que tener la ficha de cada nota.
   CAMPOS_FICHA: ['Estado', 'Actualizada', 'Verificada', 'Palabras clave', 'Fuentes', 'Mantenedor'],
 
-  // Docs de Memoria que no llevan ficha ni tienen que estar en el INDICE.
+  // Docs de la wiki que no llevan ficha ni tienen que estar en el INDICE.
   EXCLUIDOS: ['Plantilla de nota'],
 
   // Comprobar también los links a páginas que no son de Google.
@@ -63,10 +64,10 @@ const CONFIG = {
 // ─── Punto de entrada ───────────────────────────────────────────────────────
 
 /** Corre la revisión completa y crea el informe. Es la función del disparador. */
-function revisarMemoria() {
+function revisarWiki() {
   const hoy = new Date();
-  const memoria = DriveApp.getFolderById(idMemoria_());
-  const notas = leerNotas_(memoria);
+  const wiki = DriveApp.getFolderById(idWiki_());
+  const notas = leerNotas_(wiki, '');
 
   const indice = notas.find(n => normalizar(n.titulo) === normalizar(CONFIG.NOMBRE_INDICE));
   const hallazgos = {
@@ -123,7 +124,7 @@ function revisarMemoria() {
 
       // 5. Archivada
       if (ficha['Estado'] && /archivad/i.test(ficha['Estado'])) {
-        hallazgos.archivadas.push({ nota, detalle: 'Estado: ' + ficha['Estado'] + ' (mover a 3 - Terminado)' });
+        hallazgos.archivadas.push({ nota, detalle: 'Estado: ' + ficha['Estado'] + ' (mover a 4 - Archivo)' });
       }
 
       // 6. INDICE
@@ -166,7 +167,7 @@ function revisarMemoria() {
     }
   });
 
-  const informe = crearInforme_(memoria, notas.length, hallazgos, hoy, externosRevisados);
+  const informe = crearInforme_(wiki, notas.length, hallazgos, hoy, externosRevisados);
   Logger.log('Informe creado: ' + informe.getUrl());
 
   if (CONFIG.ENVIAR_MAIL) {
@@ -180,10 +181,10 @@ function revisarMemoria() {
 
 // ─── Disparador semanal ─────────────────────────────────────────────────────
 
-/** Programa revisarMemoria() todos los lunes entre las 10 y las 11 (zona del proyecto). */
+/** Programa revisarWiki() todos los lunes entre las 10 y las 11 (zona del proyecto). */
 function instalarDisparadorSemanal() {
   quitarDisparador();
-  ScriptApp.newTrigger('revisarMemoria')
+  ScriptApp.newTrigger('revisarWiki')
     .timeBased()
     .onWeekDay(ScriptApp.WeekDay.MONDAY)
     .atHour(10)
@@ -191,26 +192,27 @@ function instalarDisparadorSemanal() {
   Logger.log('Disparador semanal instalado: lunes a las 10.');
 }
 
-/** Quita los disparadores de revisarMemoria(). */
+/** Quita los disparadores de revisarWiki(). */
 function quitarDisparador() {
   ScriptApp.getProjectTriggers()
-    .filter(t => t.getHandlerFunction() === 'revisarMemoria')
+    .filter(t => t.getHandlerFunction() === 'revisarWiki')
     .forEach(t => ScriptApp.deleteTrigger(t));
 }
 
-function idMemoria_() {
-  const id = CONFIG.MEMORIA_FOLDER_ID ||
-    PropertiesService.getScriptProperties().getProperty('MEMORIA_FOLDER_ID');
+function idWiki_() {
+  const id = CONFIG.WIKI_FOLDER_ID ||
+    PropertiesService.getScriptProperties().getProperty('WIKI_FOLDER_ID');
   if (!id) {
-    throw new Error('Falta el ID de «4 - Memoria»: completá CONFIG.MEMORIA_FOLDER_ID o corré crearCarpeta() de instalar.gs.');
+    throw new Error('Falta el ID de «3 - Wiki»: completá CONFIG.WIKI_FOLDER_ID o corré crearCarpeta() de instalar.gs.');
   }
   return id;
 }
 
 // ─── Lectura de notas ───────────────────────────────────────────────────────
 
-function leerNotas_(carpeta) {
-  const notas = [];
+/** Lee los Google Docs de la carpeta y de sus subcarpetas. */
+function leerNotas_(carpeta, ruta, notas) {
+  notas = notas || [];
   const it = carpeta.getFilesByType(MimeType.GOOGLE_DOCS);
   while (it.hasNext()) {
     const archivo = it.next();
@@ -223,13 +225,20 @@ function leerNotas_(carpeta) {
     notas.push({
       id: archivo.getId(),
       titulo: archivo.getName(),
+      ruta: ruta,
       url: archivo.getUrl(),
       texto: texto,
       palabras: contarPalabras(texto),
       links: links,
     });
   }
-  notas.sort((a, b) => a.titulo.localeCompare(b.titulo));
+  const sub = carpeta.getFolders();
+  while (sub.hasNext()) {
+    const c = sub.next();
+    if (c.isTrashed()) continue;
+    leerNotas_(c, ruta ? ruta + '/' + c.getName() : c.getName(), notas);
+  }
+  if (!ruta) notas.sort((a, b) => a.titulo.localeCompare(b.titulo));
   return notas;
 }
 
@@ -289,33 +298,33 @@ function comprobarLinkExterno_(url) {
 
 // ─── Informe ────────────────────────────────────────────────────────────────
 
-function crearInforme_(memoria, totalNotas, h, hoy, externosRevisados) {
+function crearInforme_(wiki, totalNotas, h, hoy, externosRevisados) {
   const zona = Session.getScriptTimeZone();
   const fecha = Utilities.formatDate(hoy, zona, 'yyyy-MM-dd');
-  const nombre = fecha + ' - Lint semanal de Memoria - [' + CONFIG.FIRMA + ']';
+  const nombre = fecha + ' - Revisión semanal de la wiki - [' + CONFIG.FIRMA + ']';
 
-  const destinoId = CONFIG.INFORME_FOLDER_ID || (memoria.getParents().hasNext() ? memoria.getParents().next().getId() : '');
+  const destinoId = CONFIG.INFORME_FOLDER_ID || (wiki.getParents().hasNext() ? wiki.getParents().next().getId() : '');
   const doc = DocumentApp.create(nombre);
   const archivo = DriveApp.getFileById(doc.getId());
   if (destinoId) archivo.moveTo(DriveApp.getFolderById(destinoId));
 
   const body = doc.getBody();
-  body.appendParagraph('Lint semanal de Memoria').setHeading(DocumentApp.ParagraphHeading.HEADING1);
+  body.appendParagraph('Revisión semanal de la wiki').setHeading(DocumentApp.ParagraphHeading.HEADING1);
   body.appendParagraph('Fecha: ' + Utilities.formatDate(hoy, zona, 'dd/MM/yyyy HH:mm') + ' (' + zona + ')');
   body.appendParagraph('Notas revisadas: ' + totalNotas + '. Links externos comprobados: ' + externosRevisados + '.');
-  body.appendParagraph('Este informe solo lee. Cada mantenedor corrige su nota; quien hace la revisión semanal avisa a cada uno.');
+  body.appendParagraph('Este informe solo lee. El bot que mantiene cada nota la corrige.');
 
   if (h.sinIndice) {
-    body.appendParagraph('No encontré un doc llamado «' + CONFIG.NOMBRE_INDICE + '» en Memoria: no pude revisar qué notas faltan en el índice.');
+    body.appendParagraph('No encontré un doc llamado «' + CONFIG.NOMBRE_INDICE + '» en «3 - Wiki»: no pude revisar qué notas faltan en el índice.');
   }
 
   const secciones = [
-    ['Notas demasiado largas', h.largas, 'Pasar el detalle a un doc de proyecto y dejar la ficha con el link.'],
+    ['Notas demasiado largas', h.largas, 'Partirla en notas más chicas, linkeadas entre sí.'],
     ['Fichas incompletas', h.fichaIncompleta, 'Completar la ficha según la Plantilla de nota.'],
     ['Sin verificar o con verificación vieja', h.sinVerificar, 'Contrastar con las fuentes y actualizar «Verificada».'],
     ['Sin actualizar hace tiempo', h.desactualizadas, 'Confirmar que sigue vigente, o archivarla.'],
-    ['Archivadas que siguen en Memoria', h.archivadas, 'Moverlas a 3 - Terminado y sacarlas del INDICE.'],
-    ['Faltan en el INDICE', h.faltanEnIndice, 'Sumarlas a la lista de notas, con una línea y su mantenedor.'],
+    ['Archivadas que siguen en la wiki', h.archivadas, 'Moverlas a 4 - Archivo y sacarlas del INDICE.'],
+    ['Faltan en el INDICE', h.faltanEnIndice, 'Sumarlas a la sección que corresponde, con una línea.'],
     ['Links rotos', h.linksRotos, 'Reemplazar o quitar el link.'],
     ['Links que no pude comprobar', h.linksSinComprobar, 'Revisar a mano.'],
     ['Títulos repetidos', h.duplicadas, 'Unificar o renombrar.'],
@@ -331,7 +340,7 @@ function crearInforme_(memoria, totalNotas, h, hoy, externosRevisados) {
     total += items.length;
     body.appendParagraph('Qué hacer: ' + accion).setItalic(true);
     items.forEach(it => {
-      const li = body.appendListItem(it.nota.titulo + (it.detalle ? ' — ' + it.detalle : ''));
+      const li = body.appendListItem(it.nota.titulo + (it.nota.ruta ? ' (' + it.nota.ruta + ')' : '') + (it.detalle ? ' — ' + it.detalle : ''));
       li.setGlyphType(DocumentApp.GlyphType.BULLET).setItalic(false);
       li.editAsText().setLinkUrl(0, it.nota.titulo.length - 1, it.nota.url);
     });

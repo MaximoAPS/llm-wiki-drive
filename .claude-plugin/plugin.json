@@ -1,7 +1,7 @@
 {
   "name": "llm-wiki-drive",
   "version": "0.1.0",
-  "description": "Agent Skills y plugin de Claude Code para una wiki compartida en Google Drive que mantienen varios bots de IA a la vez: orden de lectura fijo, una nota por proyecto con su mantenedor, aprendizajes compilados en reglas, y una revisión semanal con Google Apps Script.",
+  "description": "Agent Skills y plugin de Claude Code para que tu bot mantenga una wiki personal en Google Drive, al estilo de claude-obsidian: procesa tus documentos, los integra en notas por tema, contesta con fuentes y aprende de tus correcciones. Incluye una revisión semanal con Google Apps Script y un módulo opcional para varios bots.",
   "homepage": "https://github.com/MaximoAPS/llm-wiki-drive",
   "license": "MIT",
   "repository": "https://github.com/MaximoAPS/llm-wiki-drive",
@@ -10,11 +10,12 @@
     "google-docs",
     "apps-script",
     "wiki",
+    "second-brain",
     "memory",
-    "multi-agent",
     "llm-wiki",
     "karpathy",
     "knowledge-base",
-    "agent-skills"
+    "agent-skills",
+    "multi-agent"
   ]
 }

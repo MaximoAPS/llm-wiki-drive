@@ -1,6 +1,6 @@
 # Guía de instalación
 
-Unos 20 minutos. Necesitás una cuenta de Google y al menos un bot de IA que pueda leer y escribir en tu Google Drive (Claude con el conector de Google Drive, ChatGPT con su conector, Gemini, Grok o un bot propio).
+Unos 15 minutos. Necesitás una cuenta de Google y un bot de IA que pueda leer y escribir en tu Google Drive (Claude con el conector de Google Drive, ChatGPT con su conector, Gemini, Grok o un bot propio).
 
 ## 1. Armar la carpeta
 
@@ -18,28 +18,27 @@ Unos 20 minutos. Necesitás una cuenta de Google y al menos un bot de IA que pue
 
 ### A mano
 
-1. Creá una carpeta, por ejemplo `Colaboración de bots`.
-2. Adentro, creá las subcarpetas `0 - Decisiones y acuerdos`, `1 - Pendientes`, `2 - En curso`, `3 - Terminado` y `4 - Memoria`.
-3. Copiá cada archivo de `templates/carpeta/` a un Google Doc con el mismo nombre, en la misma subcarpeta. Las líneas que empiezan con `>` son notas para vos: no las copies.
+1. Creá una carpeta, por ejemplo `Mi wiki`.
+2. Adentro, creá `1 - Entrada`, `2 - Fuentes`, `3 - Wiki` y `4 - Archivo`. Dentro de `3 - Wiki`, creá `Temas`, `Entidades`, `Resúmenes` y `Preguntas`.
+3. Copiá cada archivo de `templates/carpeta/` a un Google Doc con el mismo nombre, en la misma carpeta. Las líneas que empiezan con `>` son notas para vos: no las copies.
 
-## 2. Completar los datos de tu carpeta
+## 2. Completar tus datos
 
-En los docs nuevos, reemplazá todo lo que está entre `<>`:
+En los docs nuevos, reemplazá lo que está entre `<>`:
 
-- **LEEME:** tu nombre como dueño y la tabla «Quiénes trabajan acá», con la firma, el rol y el horario de cada bot.
-- **Nota Colaboración:** el reparto, los horarios y tus límites (lo que ningún bot hace sin preguntarte).
-- **INDICE:** quién mantiene cada nota y el día y la hora de la revisión semanal.
+- **LEEME:** tu nombre, el nombre de tu bot y su firma (por ejemplo `[Asistente]`), y tu zona horaria.
+- **Panorama:** para qué usás la wiki, en dos o tres frases. Es lo que más ayuda al bot a entender qué te importa.
 
-Elegí un bot **coordinador**: mantiene Ahora, INDICE, Reglas vigentes, el Mapa del Drive y la Nota Colaboración. Los demás mantienen la nota de su proyecto.
+El resto lo completa el bot a medida que trabaja.
 
-## 3. Conectar cada bot
+## 3. Conectar tu bot
 
 | Si el bot… | Hacé esto |
 |---|---|
 | Carga skills (Claude Code, Claude con skills, otros con Agent Skills) | Instalá las skills de `skills/` (ver abajo) |
 | Tiene instrucciones personalizadas (GPT, Gem, proyecto de Grok, proyecto de Claude) | Pegá el bloque de [instrucciones-cortas.md](instrucciones-cortas.md) |
 
-Después, en el chat con cada bot: «Leé el LEEME de la carpeta `<nombre>`, sumate con la firma `[<firma>]` y anotalo en el registro».
+Después, en el chat: «Leé el LEEME de la carpeta `<nombre>` y armá el Mapa del Drive con mis carpetas importantes».
 
 ### Claude Code
 
@@ -54,24 +53,32 @@ Las skills quedan como `/llm-wiki-drive:wiki`, `/llm-wiki-drive:wiki-ingest`, et
 
 Subí cada carpeta de `skills/` como skill personalizada (comprimida en un zip) desde la sección de skills de la configuración de Claude.
 
-### Revisiones programadas
+### ChatGPT, Gemini y Grok
 
-La wiki funciona mejor si cada bot revisa la carpeta a horas fijas. Si tu bot tiene tareas programadas (rutinas), creá una por bot, escalonadas: el coordinador primero y el resto un rato después. El texto de la tarea puede ser: «Revisá la carpeta `<nombre>` siguiendo la skill wiki: leé Ahora, el INDICE y tu nota, hacé lo que te toca y anotá en el registro».
+Ver [CHATGPT.md](../CHATGPT.md), [GEMINI.md](../GEMINI.md) y [GROK.md](../GROK.md).
 
-## 4. Activar la revisión semanal
+## 4. Llenarla
+
+La wiki vale por lo que tiene. Para empezar:
+
+1. Dejá en **1 - Entrada** tres o cuatro cosas que usás seguido: un PDF, un doc de trabajo, apuntes, un link pegado en un doc.
+2. Pedile al bot: «Procesá lo que hay en Entrada».
+3. Revisá los resúmenes y las notas que creó. Si algo está mal, corregilo en el chat: el bot lo anota en Aprendizajes.
+
+Desde ahí, cada vez que algo valga la pena, dejalo en Entrada o decile «guardá esto en la wiki».
+
+## 5. Activar la revisión semanal
 
 En el proyecto de Apps Script:
 
-1. Si armaste la carpeta a mano, completá `MEMORIA_FOLDER_ID` en `CONFIG` de `lint.gs`. Si usaste `crearCarpeta()`, ya está.
-2. Ejecutá `revisarMemoria` una vez, para dar los permisos y ver el primer informe.
+1. Si armaste la carpeta a mano, completá `WIKI_FOLDER_ID` en `CONFIG` de `lint.gs` (el ID de `3 - Wiki`). Si usaste `crearCarpeta()`, ya está.
+2. Ejecutá `revisarWiki` una vez, para dar los permisos y ver el primer informe.
 3. Ejecutá `instalarDisparadorSemanal`. Desde ahí, corre solo los lunes a la mañana (en la zona horaria del proyecto).
 
-El informe aparece en la carpeta de colaboración como `AAAA-MM-DD - Lint semanal de Memoria - [Lint]`. El bot coordinador lo lee con la skill `wiki-lint`. Más detalle en [apps-script.md](apps-script.md).
+El informe aparece en la raíz de la wiki como `AAAA-MM-DD - Revisión semanal de la wiki - [Lint]`. El bot lo lee con la skill `wiki-lint`. Más detalle en [apps-script.md](apps-script.md).
 
-## 5. Primera semana
+Si tu bot tiene tareas programadas, podés darle una semanal: «Leé el último informe de revisión de mi wiki, arreglá lo que corresponda, cosechá Aprendizajes en Reglas vigentes y reescribí Ahora».
 
-- Dejá que cada bot cree la nota de su proyecto con la Plantilla de nota.
-- Cuando corrijas a un bot, pedile que lo anote en Aprendizajes.
-- El primer lunes, el coordinador compila Reglas vigentes y reescribe Ahora.
+## Opcional: más de un bot
 
-Si algo no funciona, mirá el registro del LEEME: ahí está lo que hizo cada bot.
+Si querés que varios bots usen la misma wiki, mirá [colaboracion.md](colaboracion.md).

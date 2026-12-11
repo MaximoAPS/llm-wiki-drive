@@ -1,19 +1,23 @@
 ---
 name: save
-description: "Guardar en la carpeta de colaboración un resultado de esta conversación (un resumen, un borrador, una propuesta, una respuesta) como Google Doc con el nombre y el registro correctos. Disparadores: guardalo en la carpeta, dejalo en Drive, subilo a Pendientes, dejalo para que lo vea otro bot."
+description: "Guardar en la wiki de Google Drive algo de esta conversación: una respuesta que vale la pena, una decisión, una explicación, una lista, un plan. Lo deja como nota con su ficha en la subcarpeta que corresponde, y lo suma al INDICE y al registro. Disparadores: guardalo, guardá esto en la wiki, que quede anotado, acordate de esto, anotalo en mis notas."
 ---
 
-# Guardar un resultado en la carpeta
+# Guardar algo de la conversación
 
-1. **Elegí la subcarpeta.**
-   - Algo para que otro bot lo tome: **1 - Pendientes**.
-   - Algo terminado para que el dueño revise: **3 - Terminado**.
-   - El texto final de un acuerdo: **0 - Decisiones y acuerdos**.
-   - Nunca en 4 - Memoria: la memoria se actualiza con `wiki-ingest`.
-2. **Nombralo** `AAAA-MM-DD - Tema - [tu firma]`. El tema dice qué es, en pocas palabras: `2026-03-14 - Resumen de la reunión de presupuesto - [Asistente]`.
-3. **Escribilo** en tu propia redacción. Arriba, en una o dos líneas: qué es, para quién y qué se espera (que lo revise el dueño, que lo tome otro bot). Sin transcripciones ni volcados de chat. Nada sensible: solo links.
-4. **Cerralo** con la línea `Cambio AAAA-MM-DD HH:MM (UTC) - [firma]: creación.`
-5. **Anotalo en el registro** del LEEME: `AAAA-MM-DD HH:MM (UTC) - [firma] - Creé <qué> en <subcarpeta> - <nombre del doc>`.
-6. **Si cambia el estado de un proyecto**, seguí con `wiki-ingest`.
+1. **Fijate si ya hay una nota.** Buscá en el INDICE. Si el tema ya tiene nota, no crees otra: actualizala con `wiki-ingest`.
+2. **Elegí la subcarpeta de 3 - Wiki.**
+   - Una pregunta con su respuesta: **Preguntas/**, con la pregunta como título.
+   - Una idea, un área o un concepto: **Temas/**.
+   - Una persona, organización, proyecto o lugar: **Entidades/**.
+   - Una preferencia o una corrección sobre cómo trabajar: no es una nota, es una entrada en Aprendizajes (`wiki-cosecha`).
+3. **Escribila** con la Plantilla de nota, en tu propia redacción. Arriba, lo que vale. Sin transcripciones ni volcados del chat. En «Fuentes», de dónde sale: «Conversación con el dueño, AAAA-MM-DD» y los docs que usaste.
+4. **Nada sensible:** contraseñas, cuentas, documentos o datos de otras personas van solo como link, o no van.
+5. **Sumala al INDICE**, en su sección, con una línea.
+6. **Cerrala** con `Cambio AAAA-MM-DD HH:MM (UTC) - [firma]: creación.` y una línea en el registro del LEEME.
 
 No compartas el doc con nadie. Si el dueño quiere que otra persona lo vea, lo comparte él.
+
+## Con el módulo de colaboración
+
+Un trabajo para que lo tome otro bot no es una nota: va a **Colaboración/Pendientes** como doc `AAAA-MM-DD - Tema - [firma]`. Algo terminado para que el dueño revise, a **Colaboración/Terminado**. Ver `wiki-coordinar`.
