@@ -1,30 +1,30 @@
-# La wiki en OneDrive
+# The wiki in OneDrive
 
-La wiki funciona igual en OneDrive que en Google Drive: mismas carpetas, mismos nombres, mismas reglas. Cambian el formato de los documentos, las herramientas y el script de revisión.
+The wiki works the same in OneDrive as in Google Drive: same folders, same names, same rules. What changes is the document format, the tools and the review script.
 
-## Formato
+## Format
 
-- **Documentos de Word (.docx)**, si el dueño usa Word o el bot trabaja con un conector de OneDrive en la nube. Es lo que arma `scripts/local/instalar.js` por defecto.
-- **Markdown (.md)**, si el bot trabaja sobre la carpeta sincronizada en la computadora (Claude Code, Claude Desktop con acceso a archivos, Codex, Gemini CLI). Es el formato de claude-obsidian y el más cómodo para un agente.
+- **Word documents (.docx)**, if the owner uses Word or the bot works with a cloud OneDrive connector. It is what `scripts/local/install.js` builds by default.
+- **Markdown (.md)**, if the bot works on the synced folder on the computer (Claude Code, Claude Desktop with file access, Codex, Gemini CLI). It is claude-obsidian's format and the easiest for an agent.
 
-No mezcles formatos sin que el dueño lo pida. Si ya hay notas en un formato, seguí con ese.
+Don't mix formats unless the owner asks. If there are already notes in one format, keep using it.
 
-## Herramientas
+## Tools
 
-- **Conector de OneDrive o Microsoft 365 en la nube.** Usalo para buscar y leer. Antes de prometer cambios, fijate si el conector puede escribir: algunos solo leen, y otros escriben solo en SharePoint o según lo que habilite el administrador de la cuenta. Si solo podés leer, decíselo al dueño.
-- **Carpeta sincronizada.** Si tenés acceso a archivos en la computadora del dueño, trabajá sobre la carpeta de la wiki dentro de la carpeta de OneDrive. La app de OneDrive sube los cambios sola.
-- **Archivos solo en la nube.** Si un archivo no se abre o se ve vacío desde la computadora, puede estar como «solo en línea». Pedile al dueño que marque la carpeta de la wiki con «Mantener siempre en este dispositivo».
+- **OneDrive or Microsoft 365 connector in the cloud.** Use it to search and read. Before promising changes, check whether the connector can write: some only read, and others write only to SharePoint or as far as the account's administrator allows. If you can only read, tell the owner.
+- **Synced folder.** If you have file access on the owner's computer, work on the wiki folder inside the OneDrive folder. The OneDrive app uploads the changes by itself.
+- **Online-only files.** If a file won't open or looks empty from the computer, it may be "online-only". Ask the owner to mark the wiki folder with "Always keep on this device".
 
 ## Links
 
-- Entre notas de la wiki, en markdown, usá rutas relativas: `[Riego](../Temas/Riego.md)`.
-- En Word, el link de compartir de OneDrive sirve, pero no crees links de compartir nuevos: eso es compartir, y solo lo decide el dueño.
-- Un link a una carpeta o archivo de OneDrive en el Mapa del Drive se escribe como el dueño lo ve en su navegador.
+- Between wiki notes, in markdown, use relative paths: `[Watering](../Topics/Watering.md)`.
+- In Word, a OneDrive share link works, but don't create new share links: that is sharing, and only the owner decides it.
+- A link to a OneDrive folder or file in the Drive map is written as the owner sees it in their browser.
 
-## Revisión semanal
+## Weekly review
 
-En lugar de `lint.gs`, el dueño corre `scripts/local/revisar.js` sobre la carpeta sincronizada (ver [docs/onedrive.md](../../../docs/onedrive.md)). El informe queda en la raíz de la wiki con el mismo nombre: `AAAA-MM-DD - Revisión semanal de la wiki - [Lint]`.
+Instead of `lint.gs`, the owner runs `scripts/local/review.js` on the synced folder (see [docs/onedrive.md](../../../docs/onedrive.md)). The report is left at the root of the wiki, named like the Drive one: `YYYY-MM-DD - Weekly wiki review - [Lint]` (in Spanish wikis, `Revisión semanal de la wiki`).
 
-## Cómo crear una nota nueva
+## Creating a new note
 
-Copiá **Plantilla de nota** a la subcarpeta que corresponde, renombrala con el título de la nota y completala. En Word, copiá el archivo; no lo armes de cero, así conserva los estilos.
+Copy **Note template** to the right subfolder, rename it with the note's title and fill it in. In Word, copy the file; don't build it from scratch, so it keeps its styles.

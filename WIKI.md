@@ -1,56 +1,58 @@
-# Esquema de la wiki
+# Wiki schema
 
-El esquema compacto de una wiki armada con este repo. El detalle operativo está en las skills y en `scripts/apps-script/`. El repo es el producto; la wiki de cada usuario, en su Google Drive u OneDrive, son sus datos. En Google Drive cada documento es un Google Doc; en OneDrive, un Word (.docx) o un markdown (.md).
+The compact schema of a wiki built with this repo. The operating detail is in the skills and in `scripts/apps-script/`. The repo is the product; each user's wiki, in their Google Drive or OneDrive, is their data. In Google Drive every document is a Google Doc; in OneDrive, a Word file (.docx) or markdown (.md).
 
-## Estructura
+## Structure
 
 ```text
-Mi wiki/
-├── LEEME                     reglas para el bot y registro de cambios
-├── 1 - Entrada/              lo que el dueño deja para procesar
-├── 2 - Fuentes/              originales procesados; no se editan
+My wiki/
+├── README                    rules for the bot and change log
+├── 1 - Inbox/                what the owner leaves to process
+├── 2 - Sources/              processed originals; never edited
 ├── 3 - Wiki/
-│   ├── Ahora                 contexto en una página; se reemplaza entera
-│   ├── INDICE                todas las notas, una línea cada una
-│   ├── Panorama              de qué trata la wiki
-│   ├── Reglas vigentes       Aprendizajes compilado
-│   ├── Aprendizajes          historial de correcciones; solo se agrega
-│   ├── Plantilla de nota
-│   ├── Mapa del Drive
-│   ├── Temas/
-│   ├── Entidades/
-│   ├── Resúmenes/            AAAA-MM-DD - Título de la fuente
-│   └── Preguntas/
-├── 4 - Archivo/              lo retirado
-└── AAAA-MM-DD - Revisión semanal de la wiki - [Lint]   (los crea lint.gs o revisar.js)
+│   ├── Now                   context on one page; replaced whole
+│   ├── INDEX                 every note, one line each
+│   ├── Overview              what the wiki is about
+│   ├── Current rules         Lessons, compiled
+│   ├── Lessons               log of corrections; append only
+│   ├── Note template
+│   ├── Drive map
+│   ├── Topics/
+│   ├── Entities/
+│   ├── Summaries/            YYYY-MM-DD - Source title
+│   └── Questions/
+├── 4 - Archive/              retired material
+└── YYYY-MM-DD - Weekly wiki review - [Lint]   (created by lint.gs or review.js)
 ```
 
-Con el módulo de colaboración se suman `Colaboración/` (LEEME de colaboración, Acuerdos, Pendientes, En curso, Terminado) y `3 - Wiki/Nota Colaboración`. Ver [docs/colaboracion.md](docs/colaboracion.md).
+With the collaboration module you also get `Collaboration/` (Collaboration README, Agreements, To do, In progress, Done) and `3 - Wiki/Collaboration note`. See [docs/collaboration.md](docs/collaboration.md).
 
-## Invariantes
+A wiki installed in Spanish has the same structure with Spanish names (Mi wiki, LEEME, 1 - Entrada, Ahora, INDICE…). The mapping is in [skills/wiki/SKILL.md](skills/wiki/SKILL.md).
 
-- Cada nota de 3 - Wiki empieza con su ficha: Estado, Actualizada, Verificada, Palabras clave, Fuentes, Mantenedor.
-- Toda nota vigente está en el INDICE.
-- Cada dato vive en una sola nota y cita su fuente.
-- Aprendizajes y el registro del LEEME solo crecen al final.
-- Nada se borra; lo retirado va a 4 - Archivo.
-- Ninguna nota copia datos sensibles: solo links.
-- Con el módulo: cada nota tiene un solo mantenedor, que es el único bot que la edita.
+## Invariants
 
-## Orden de lectura
+- Every note in 3 - Wiki starts with its header: Status, Updated, Verified, Keywords, Sources, Maintainer.
+- Every current note is in the INDEX.
+- Each fact lives in a single note and cites its source.
+- Lessons and the README log only grow at the end.
+- Nothing is deleted; retired material goes to 4 - Archive.
+- No note copies sensitive data: links only.
+- With the module: each note has a single maintainer, the only bot that edits it.
 
-Ahora → INDICE → notas que tocan. Antes de escribir: Reglas vigentes.
+## Reading order
 
-## Equivalencias con claude-obsidian
+Now → INDEX → the notes that matter. Before writing: Current rules.
+
+## Mapping to claude-obsidian
 
 | llm-wiki-drive | claude-obsidian |
 |---|---|
-| 1 - Entrada | `inbox/` |
-| 2 - Fuentes | `.raw/` |
-| Ahora | `wiki/hot.md` |
-| INDICE | `wiki/index.md` |
-| Panorama | `wiki/overview.md` |
-| Registro del LEEME | `wiki/log.md` |
-| Temas, Entidades, Resúmenes, Preguntas | `wiki/concepts/`, `entities/`, `sources/`, `questions/` |
-| Ficha | frontmatter YAML |
-| `lint.gs` o `revisar.js` | `wiki-lint` |
+| 1 - Inbox | `inbox/` |
+| 2 - Sources | `.raw/` |
+| Now | `wiki/hot.md` |
+| INDEX | `wiki/index.md` |
+| Overview | `wiki/overview.md` |
+| README log | `wiki/log.md` |
+| Topics, Entities, Summaries, Questions | `wiki/concepts/`, `entities/`, `sources/`, `questions/` |
+| Header | YAML frontmatter |
+| `lint.gs` or `review.js` | `wiki-lint` |

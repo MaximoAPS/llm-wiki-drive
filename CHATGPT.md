@@ -1,9 +1,9 @@
 # ChatGPT
 
-Para que un GPT o un proyecto de ChatGPT mantenga tu wiki:
+To have a GPT or a ChatGPT project maintain your wiki:
 
-1. Pegá el bloque de [docs/instrucciones-cortas.md](docs/instrucciones-cortas.md) en las instrucciones del GPT o del proyecto, con tus datos.
-2. Conectá Google Drive, o OneDrive si tu wiki está ahí ([docs/onedrive.md](docs/onedrive.md)). Fijate que el conector pueda **escribir**, no solo buscar: si solo lee, el bot va a poder contestar desde la wiki pero no procesar fuentes ni actualizar notas.
-3. En el chat: «Leé el LEEME de la carpeta `<nombre>` y decime qué entendiste de cómo trabajar».
+1. Paste the block from [docs/short-instructions.md](docs/short-instructions.md) into the GPT's or project's instructions, with your details.
+2. Connect Google Drive, or OneDrive if your wiki is there ([docs/onedrive.md](docs/onedrive.md)). Make sure the connector can **write**, not only search: if it can only read, the bot can answer from the wiki but can't process sources or update notes.
+3. In the chat: "Read the README in the `<name>` folder and tell me what you understood about how to work."
 
-Si el bot tiene tareas programadas, podés pedirle que procese 1 - Entrada a una hora fija.
+If the bot has scheduled tasks, you can ask it to process 1 - Inbox at a fixed time.

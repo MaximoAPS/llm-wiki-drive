@@ -1,102 +1,104 @@
-# La wiki en OneDrive
+# The wiki in OneDrive
 
-La wiki es la misma que en Google Drive: mismas carpetas, mismas notas, mismas reglas y las mismas skills. Lo que cambia es cómo se arma, en qué formato quedan los documentos y cómo corre la revisión semanal.
+The wiki is the same as in Google Drive: same folders, same notes, same rules and the same skills. What changes is how it is built, which format the documents are in and how the weekly review runs.
 
 | | Google Drive | OneDrive |
 |---|---|---|
-| Documentos | Google Docs | Word (.docx) o markdown (.md) |
-| Armar la wiki | `instalar.gs` (Apps Script) | `scripts/local/instalar.js` sobre la carpeta sincronizada |
-| Revisión semanal | `lint.gs` con disparador | `scripts/local/revisar.js` con el programador de tareas |
-| Dónde corre el script | En Google, sin tu computadora | En tu computadora |
+| Documents | Google Docs | Word (.docx) or markdown (.md) |
+| Building the wiki | `install.gs` (Apps Script) | `scripts/local/install.js` on the synced folder |
+| Weekly review | `lint.gs` with a trigger | `scripts/local/review.js` with the task scheduler |
+| Where the script runs | In Google, without your computer | On your computer |
 
-## Por qué en la computadora
+## Why on your computer
 
-OneDrive no tiene un equivalente directo de Apps Script para documentos de Word. Power Automate puede programar flujos sobre OneDrive, pero leer el texto de un Word desde un flujo depende de conectores que no están en todas las cuentas. Lo más simple y parejo para cualquiera es trabajar sobre la carpeta que la app de OneDrive sincroniza: lo que el script crea ahí, la app lo sube solo.
+OneDrive has no direct equivalent of Apps Script for Word documents. Power Automate can schedule flows on OneDrive, but reading the text of a Word file from a flow depends on connectors that not every account has. The simplest option that works the same for everyone is to work on the folder the OneDrive app syncs: whatever the script creates there, the app uploads by itself.
 
-Por lo mismo, estos scripts sirven igual con Dropbox, iCloud Drive o Google Drive para computadora.
+For the same reason, these scripts work just as well with Dropbox, iCloud Drive or Google Drive for desktop.
 
-## Qué necesitás
+## What you need
 
-- La app de OneDrive en tu computadora, con la sesión iniciada.
-- [Node.js](https://nodejs.org) 18 o más nuevo.
-- Este repo en tu computadora: en GitHub, **Code > Download ZIP**, o `git clone`.
+- The OneDrive app on your computer, signed in.
+- [Node.js](https://nodejs.org) 18 or newer.
+- This repo on your computer: on GitHub, **Code > Download ZIP**, or `git clone`.
 
-Los scripts no instalan nada ni se conectan a internet, salvo `revisar.js` con `--links-externos`.
+The scripts install nothing and don't connect to the internet, except `review.js` with `--external-links`.
 
-## Paso 1: armar la wiki
+## Step 1: build the wiki
 
-Abrí una terminal en la carpeta del repo y corré, con la ruta de tu OneDrive:
+Open a terminal in the repo's folder and run it with your OneDrive's path:
 
 ```bash
 # Windows
-node scripts/local/instalar.js "C:\Users\<tu usuario>\OneDrive"
+node scripts/local/install.js "C:\Users\<your user>\OneDrive"
 
 # macOS
-node scripts/local/instalar.js ~/Library/CloudStorage/OneDrive-Personal
+node scripts/local/install.js ~/Library/CloudStorage/OneDrive-Personal
 ```
 
-Crea **Mi wiki** con las carpetas y los documentos de [`templates/carpeta/`](../templates/carpeta/). Si ya existe una carpeta con ese nombre, se detiene sin tocar nada.
+The script asks which language to use for folder and document names: **1** for English (the default) or **2** for Spanish. You can skip the question with `--language en` or `--language es`. The bot answers you in your language either way.
 
-Opciones:
+It creates **My wiki** (or **Mi wiki**) with the folders and documents from [`templates/en/base/`](../templates/en/base/) or [`templates/es/base/`](../templates/es/base/). If a folder with that name already exists, it stops without touching anything.
 
-- `--nombre "Otro nombre"` para la carpeta.
-- `--formato md` para notas en markdown en vez de Word. Conviene si tu bot trabaja sobre la carpeta en la computadora (ver el paso 3).
-- `--colaboracion` para sumar el [módulo para varios bots](colaboracion.md) desde el principio, o `--solo-colaboracion` para sumarlo a una wiki que ya existe.
+Options:
 
-También la podés armar a mano: creá las carpetas y copiá cada plantilla a un documento de Word con el mismo nombre, como en la [guía de Google Drive](guia-instalacion.md#a-mano).
+- `--name "Another name"` for the folder.
+- `--format md` for markdown notes instead of Word. Worth it if your bot works on the folder on your computer (see step 3).
+- `--collaboration` to add the [module for several bots](collaboration.md) from the start, or `--only-collaboration` to add it to a wiki that already exists (it uses that wiki's language).
 
-En el Explorador de archivos (o el Finder), hacé clic derecho sobre **Mi wiki** y elegí **Mantener siempre en este dispositivo**. Así el script y los bots que trabajan en la computadora pueden leer todo.
+You can also build it by hand: create the folders and copy each template into a Word document with the same name, as in the [Google Drive guide](install.md#by-hand).
 
-## Paso 2: completar el LEEME y el Panorama
+In File Explorer (or the Finder), right-click **My wiki** and choose **Always keep on this device**. That way the script and the bots that work on your computer can read everything.
 
-Igual que en Google Drive: abrí **LEEME** y **3 - Wiki > Panorama**, y reemplazá lo que está entre `<>` con tus datos y los de tu bot.
+## Step 2: fill in the README and the Overview
 
-## Paso 3: conectar el bot
+Same as in Google Drive: open **README** and **3 - Wiki > Overview**, and replace what is between `<>` with your details and your bot's.
 
-Elegí según cómo usás tu bot:
+## Step 3: connect the bot
 
-- **Un bot que trabaja en tu computadora** (Claude Code, Claude Desktop con acceso a archivos, Codex, Gemini CLI u otro agente). Es el camino más completo: lee y escribe en la carpeta con cualquier tipo de cuenta de OneDrive. Dale acceso a la carpeta de la wiki y las [skills](../skills/wiki/SKILL.md). Con este camino, `--formato md` es lo más cómodo.
-- **Claude con el conector de Microsoft 365.** Lee y busca en OneDrive. Según la [documentación de Anthropic](https://claude.com/docs/connectors/microsoft/365), necesita una cuenta de trabajo o de estudio (no sirve una cuenta personal de outlook.com o hotmail.com), un administrador tiene que aprobarlo, y las escrituras van a SharePoint solo si el administrador las habilita.
-- **ChatGPT, Copilot u otro bot con conector de OneDrive.** Conectá OneDrive en el bot y fijate si el conector puede escribir o solo leer. Si solo lee, el bot puede contestar desde la wiki, pero procesar fuentes y actualizar notas te va a tocar a vos o a un bot en la computadora.
+Choose by how you use your bot:
 
-Para bots que no cargan skills, usá las [instrucciones cortas](instrucciones-cortas.md): sirven igual, porque los nombres de las carpetas y los documentos son los mismos.
+- **A bot that works on your computer** (Claude Code, Claude Desktop with file access, Codex, Gemini CLI or another agent). This is the most complete path: it reads and writes the folder with any kind of OneDrive account. Give it access to the wiki folder and the [skills](../skills/wiki/SKILL.md). On this path, `--format md` is the most convenient.
+- **Claude with the Microsoft 365 connector.** It reads and searches OneDrive. According to [Anthropic's documentation](https://claude.com/docs/connectors/microsoft/365), it needs a work or school account (a personal outlook.com or hotmail.com account won't do), an admin has to approve it, and writes go to SharePoint only if the admin allows them.
+- **ChatGPT, Copilot or another bot with a OneDrive connector.** Connect OneDrive in the bot and check whether the connector can write or only read. If it only reads, the bot can answer from the wiki, but processing sources and updating notes will be up to you or to a bot on your computer.
 
-## Paso 4: la revisión semanal
+For bots that don't load skills, use the [short instructions](short-instructions.md): they work the same, because the folder and document names are the same.
 
-Probala una vez a mano:
+## Step 4: the weekly review
+
+Try it once by hand:
 
 ```bash
-node scripts/local/revisar.js "C:\Users\<tu usuario>\OneDrive\Mi wiki"
+node scripts/local/review.js "C:\Users\<your user>\OneDrive\My wiki"
 ```
 
-Deja en la raíz de la wiki un documento `AAAA-MM-DD - Revisión semanal de la wiki - [Lint]` con lo mismo que revisa `lint.gs`: notas largas, fichas incompletas, notas sin verificar o viejas, archivadas, faltantes en el INDICE, links rotos y títulos repetidos. No edita ninguna nota. Además avisa si hay un documento que no pudo abrir.
+It leaves a document `YYYY-MM-DD - Weekly wiki review - [Lint]` at the wiki's root, in the wiki's language, with the same checks as `lint.gs`: long notes, incomplete headers, notes not verified or stale, archived notes, notes missing from the INDEX, broken links and repeated titles. It doesn't edit any note. It also warns about any document it couldn't open.
 
-Opciones: `--links-externos` comprueba también las páginas web, `--max-palabras N` cambia el largo máximo, `--formato docx|md` elige el formato del informe y `--sin-informe` solo lo muestra en pantalla. Los links de OneDrive, SharePoint y Google piden iniciar sesión, así que no se comprueban.
+Options: `--external-links` also checks web pages, `--max-words N` changes the longest a note can be, `--format docx|md` picks the report's format, `--language en|es` forces the language and `--no-report` only prints it. OneDrive, SharePoint and Google links ask for a sign-in, so they aren't checked.
 
-Para que corra solo una vez por semana:
+To make it run by itself once a week:
 
-- **Windows.** Creá un archivo `revisar-wiki.bat` con esta línea, cambiando las rutas:
-
-  ```bat
-  node "C:\ruta\a\llm-wiki-drive\scripts\local\revisar.js" "C:\Users\<tu usuario>\OneDrive\Mi wiki"
-  ```
-
-  Y programalo, por ejemplo los lunes a las 10:
+- **Windows.** Create a file `review-wiki.bat` with this line, changing the paths:
 
   ```bat
-  schtasks /Create /SC WEEKLY /D MON /ST 10:00 /TN "Revision de la wiki" /TR "C:\ruta\a\revisar-wiki.bat"
+  node "C:\path\to\llm-wiki-drive\scripts\local\review.js" "C:\Users\<your user>\OneDrive\My wiki"
   ```
 
-- **macOS o Linux.** Sumá una línea con `crontab -e`:
+  And schedule it, for example on Mondays at 10:
+
+  ```bat
+  schtasks /Create /SC WEEKLY /D MON /ST 10:00 /TN "Wiki review" /TR "C:\path\to\review-wiki.bat"
+  ```
+
+- **macOS or Linux.** Add a line with `crontab -e`:
 
   ```bash
-  0 10 * * 1 /usr/local/bin/node /ruta/a/llm-wiki-drive/scripts/local/revisar.js "$HOME/Library/CloudStorage/OneDrive-Personal/Mi wiki"
+  0 10 * * 1 /usr/local/bin/node /path/to/llm-wiki-drive/scripts/local/review.js "$HOME/Library/CloudStorage/OneDrive-Personal/My wiki"
   ```
 
-  Si macOS no deja que `cron` lea la carpeta de OneDrive, corré el comando a mano cada tanto, o pedile a tu bot la skill `wiki-lint`.
+  If macOS doesn't let `cron` read the OneDrive folder, run the command by hand now and then, or ask your bot for the `wiki-lint` skill.
 
-La computadora tiene que estar prendida a esa hora. Si no lo está, la tarea corre la próxima vez.
+The computer has to be on at that time. If it isn't, the task runs next time.
 
-## Pasar de Google Drive a OneDrive
+## Moving from Google Drive to OneDrive
 
-Descargá la carpeta de la wiki desde Google Drive (los Google Docs bajan como Word), copiala a tu carpeta de OneDrive y corré `revisar.js` para ver qué links quedaron apuntando a Google. Los links entre notas hay que rehacerlos a mano.
+Download the wiki folder from Google Drive (Google Docs download as Word), copy it to your OneDrive folder and run `review.js` to see which links still point to Google. Links between notes have to be redone by hand.

@@ -1,11 +1,13 @@
 # Gemini
 
-Gemini no carga las skills de este repo directamente. Para que un Gem mantenga tu wiki:
+Gemini doesn't load this repo's skills directly. To have a Gem maintain your wiki:
 
-1. Creá un Gem nuevo y, en sus instrucciones, pegá el bloque de [docs/instrucciones-cortas.md](docs/instrucciones-cortas.md), con tus datos.
-2. Activá el acceso a Google Drive y Docs (extensión de Google Workspace).
-3. En el chat: «Leé el LEEME de la carpeta `<nombre>` y decime qué entendiste de cómo trabajar».
+1. Create a new Gem and paste the block from [docs/short-instructions.md](docs/short-instructions.md) into its instructions, with your details.
+2. Turn on access to Google Drive and Docs (the Google Workspace extension).
+3. In the chat: "Read the README in the `<name>` folder and tell me what you understood about how to work."
 
-Si tu wiki está en OneDrive, usá Gemini CLI sobre la carpeta sincronizada en tu computadora: ver [docs/onedrive.md](docs/onedrive.md).
+If your wiki is in OneDrive, use Gemini CLI on the synced folder on your computer: see [docs/onedrive.md](docs/onedrive.md).
 
-Si usás Gemini CLI o un agente que sí lee `AGENTS.md`, empezá por [AGENTS.md](AGENTS.md) y las skills de `skills/`.
+If you use Gemini CLI or an agent that reads `AGENTS.md`, start with [AGENTS.md](AGENTS.md) and the skills in `skills/`.
+
+If your wiki uses Spanish names, the README is called LEEME. Write to the bot in your language and it will answer in it.

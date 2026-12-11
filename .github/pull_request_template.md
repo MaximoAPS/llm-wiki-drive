@@ -1,9 +1,9 @@
-**Antes:**
+**Before:**
 
-**Después:**
+**After:**
 
-**Cómo**
+**How**
 
-- [ ] `make test` pasa
-- [ ] Si toqué `templates/carpeta/`, corrí `make plantillas`
-- [ ] No hay datos reales: nombres, IDs de Drive, links a docs o mails
+- [ ] `make check` and `make test` pass
+- [ ] If I touched `templates/`, I ran `make templates` and kept `en/` and `es/` in step
+- [ ] There is no real data: names, Drive IDs, links to docs or emails

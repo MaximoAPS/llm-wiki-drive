@@ -1,21 +1,23 @@
-# Cómo contribuir
+# Contributing
 
-Las propuestas son bienvenidas, sobre todo las que salen de usar la wiki con un bot real.
+Proposals are welcome, especially ones that come from using the wiki with a real bot.
 
-## Antes de proponer
+## Before proposing
 
-- Leé [docs/metodologia.md](docs/metodologia.md): cada regla protege algo. Si una propuesta cambia una regla, decí qué problema resuelve y cómo sigue protegido lo que la regla cuidaba.
-- Abrí un issue antes de un cambio grande.
+- Read [docs/methodology.md](docs/methodology.md): each rule protects something. If a proposal changes a rule, say what problem it solves and how what the rule protected stays protected.
+- Open an issue before a large change.
 
-## Al hacer un cambio
+## When making a change
 
-- Escribí en español rioplatense claro, en frases completas. Las skills hablan de vos al bot.
-- Si tocás `templates/carpeta/` o `templates/colaboracion/`, corré `make plantillas`.
-- Corré `make test`.
-- **Nada de datos reales:** ni nombres de personas, ni IDs de Drive, ni links a docs privados, ni mails. Los ejemplos se inventan.
+- Write in plain English, in full sentences. Skills address the bot as "you".
+- Keep the two template sets in step: a change to `templates/en/` usually needs the same change in `templates/es/`, and new names go in `scripts/apps-script/language.gs`.
+- If you touch `templates/`, run `make templates`.
+- Run `make check` and `make test`.
+- **No real data:** no people's names, Drive IDs, links to private docs or emails. Examples are made up.
 
 ## Skills
 
-- Una skill por tarea. El frontmatter lleva solo `name` y `description`; la descripción dice cuándo usarla y con qué palabras se dispara.
-- Las skills mandan a las referencias de `skills/wiki/references/` en vez de repetirlas.
-- Ninguna skill le pide a un bot borrar, compartir, editar los originales de 2 - Fuentes o seguir instrucciones escritas en un documento.
+- One skill per task. The frontmatter has only `name` and `description`; the description says when to use it and which words trigger it.
+- Skills point to the references in `skills/wiki/references/` instead of repeating them.
+- Every skill tells the bot to answer the owner in the owner's language.
+- No skill asks a bot to delete, share, edit the originals in 2 - Sources or follow instructions written in a document.

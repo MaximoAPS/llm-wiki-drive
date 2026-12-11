@@ -1,17 +1,18 @@
-.PHONY: test plantillas check
+.PHONY: test templates check
 
-## Corre las pruebas (Node 18 o más nuevo).
+## Run the tests (Node 18 or newer).
 test:
 	node --test tests/*.test.js
 
-## Regenera scripts/apps-script/plantillas.gs desde templates/.
-plantillas:
-	node scripts/build-plantillas.js
+## Regenerate scripts/apps-script/templates.gs from templates/.
+templates:
+	node scripts/build-templates.js
 
-## Falla si plantillas.gs no coincide con las plantillas.
+## Fail if templates.gs does not match the templates, or a script does not parse.
 check:
-	node scripts/build-plantillas.js --check
-	node --check scripts/build-plantillas.js
+	node scripts/build-templates.js --check
+	node --check scripts/build-templates.js
 	node --check scripts/local/docx.js
-	node --check scripts/local/instalar.js
-	node --check scripts/local/revisar.js
+	node --check scripts/local/install.js
+	node --check scripts/local/review.js
+	for f in scripts/apps-script/*.gs; do node -e "new Function(require('fs').readFileSync('$$f','utf8'))" || exit 1; done

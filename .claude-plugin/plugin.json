@@ -1,7 +1,7 @@
 {
   "name": "llm-wiki-drive",
   "version": "0.1.0",
-  "description": "Agent Skills y plugin de Claude Code para que tu bot mantenga una wiki personal en Google Drive u OneDrive, al estilo de claude-obsidian: procesa tus documentos, los integra en notas por tema, contesta con fuentes y aprende de tus correcciones. Incluye scripts de instalación y revisión semanal (Apps Script para Drive, Node para OneDrive) y un módulo opcional para varios bots.",
+  "description": "Agent Skills and a Claude Code plugin so your bot keeps a personal wiki in Google Drive or OneDrive, like claude-obsidian: it processes your documents, folds them into notes by topic, answers with sources and learns from your corrections. Includes install and weekly review scripts (Apps Script for Drive, Node for OneDrive), templates with English or Spanish names, and an optional module for several bots.",
   "homepage": "https://github.com/MaximoAPS/llm-wiki-drive",
   "license": "MIT",
   "repository": "https://github.com/MaximoAPS/llm-wiki-drive",

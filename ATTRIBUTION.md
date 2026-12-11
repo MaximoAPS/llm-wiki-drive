@@ -1,5 +1,5 @@
-# Atribución
+# Attribution
 
-- **LLM wiki.** El patrón de una base de conocimiento en texto que mantiene un modelo es de Andrej Karpathy.
-- **claude-obsidian** ([AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), licencia MIT). La estructura de este repo (skills, agentes, plantillas, ejemplo, documentación, plugin de Claude Code) sigue la suya, adaptada a Google Drive, con un módulo opcional para varios bots. No se copió código de ese proyecto.
-- **Contributor Covenant**, para el código de conducta.
+- **LLM wiki.** The pattern of a text knowledge base maintained by a model is Andrej Karpathy's.
+- **claude-obsidian** ([AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), MIT license). This repo's layout (skills, agents, templates, example, docs, Claude Code plugin) follows its own, adapted to Google Drive and OneDrive, with an optional module for several bots. No code was copied from that project.
+- **Contributor Covenant**, for the code of conduct.

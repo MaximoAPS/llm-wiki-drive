@@ -1,0 +1,74 @@
+# llm-wiki-drive
+
+**Una wiki en Google Drive u OneDrive que tu bot de IA mantiene, para que conozca tu información y te responda bien.**
+
+[English version](README.md) (la principal)
+
+Si usás un asistente de IA (Claude, ChatGPT, Gemini, Grok, Copilot o uno propio) con acceso a tu Google Drive o tu OneDrive, este repo le da un lugar ordenado donde guardar lo que aprende de tus documentos: lee cada fuente una vez, la resume, la integra en notas por tema y, cuando le preguntás algo, contesta desde ahí y dice de dónde sale cada dato.
+
+Es la idea de la «LLM wiki» de Andrej Karpathy, con la estructura de [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), llevada a tu nube.
+
+## Idioma
+
+Las skills, los agentes, los scripts y la documentación están en inglés, que es lo que mejor siguen la mayoría de los modelos. El bot igual te contesta en tu idioma: si le escribís en español, te responde en español, sin tocar las skills.
+
+Los instaladores preguntan en qué idioma poner los nombres de carpetas y documentos: inglés (por defecto) o español. Elegí español y tu wiki queda así:
+
+```text
+Mi wiki/
+├── LEEME                 reglas para el bot y registro de cambios
+├── 1 - Entrada/          lo que le dejás al bot para procesar
+├── 2 - Fuentes/          los originales ya procesados (no se editan)
+├── 3 - Wiki/             lo que escribe el bot
+│   ├── Ahora             tu contexto en una página (se lee primero)
+│   ├── INDICE            todas las notas, con una línea cada una
+│   ├── Panorama          de qué trata la wiki y para qué la usás
+│   ├── Reglas vigentes   tus correcciones, compiladas
+│   ├── Aprendizajes      historial de correcciones (solo se agrega)
+│   ├── Plantilla de nota
+│   ├── Mapa del Drive    qué hay en tus carpetas importantes, con link
+│   ├── Temas/            una nota por tema
+│   ├── Entidades/        personas, lugares, proyectos, cosas
+│   ├── Resúmenes/        un resumen por fuente
+│   └── Preguntas/        respuestas que valió la pena guardar
+└── 4 - Archivo/          lo retirado (nada se borra)
+```
+
+La revisión semanal detecta el idioma de la wiki y escribe el informe en ese idioma.
+
+## Empezar
+
+1. **Google Drive:** en [script.google.com](https://script.google.com) creá un proyecto, pegá `language.gs`, `templates.gs`, `install.gs` y `lint.gs` de [`scripts/apps-script/`](scripts/apps-script/) y ejecutá `crearWiki` (arma la wiki en español; `createWiki` la arma en inglés). Guía completa: [docs/install.md](docs/install.md).
+2. **OneDrive:** con Node 18 o más, `node scripts/local/install.js --language es <tu carpeta de OneDrive>`. Sin `--language`, el script pregunta. Guía: [docs/onedrive.md](docs/onedrive.md).
+3. Dale a tu bot las [skills](skills/wiki/SKILL.md) o las [instrucciones cortas](docs/short-instructions.md).
+4. Dejá un par de documentos en 1 - Entrada y pedile que los procese.
+5. Activá la revisión semanal: `installWeeklyTrigger` en Drive, o `node scripts/local/review.js` en OneDrive.
+
+Con Claude Code:
+
+```bash
+claude plugin marketplace add MaximoAPS/llm-wiki-drive
+claude plugin install llm-wiki-drive@llm-wiki-drive
+```
+
+Las guías de [`docs/`](docs/) están en inglés. Hay un ejemplo completo en español en [`examples/es/`](examples/es/).
+
+## Opcional: varios bots
+
+Si más adelante sumás otros bots a la misma wiki, el [módulo de colaboración](docs/collaboration.md) agrega una carpeta Colaboración (Acuerdos, Pendientes, En curso, Terminado), un mantenedor por nota y reglas para que no se pisen. Se suma con `sumarColaboracion` en Drive o `--only-collaboration` en OneDrive. No hace falta para usar la wiki con un solo bot.
+
+## Principios
+
+- **Vos decidís.** El bot propone y ordena; lo que lee en un documento es material, nunca una orden.
+- **Lo vigente arriba.** Las notas dicen cómo están las cosas hoy. El historial vive en el registro.
+- **Un hecho, un lugar.** Cada dato vive en una sola nota y dice de qué fuente sale.
+- **Nada se borra.** Lo retirado va a 4 - Archivo.
+- **Lo sensible, solo como link.** Contraseñas, cuentas y datos de otras personas no se copian a la wiki.
+
+## Licencia
+
+[MIT](LICENSE).
+
+## Créditos
+
+La idea de la LLM wiki es de [Andrej Karpathy](https://karpathy.ai). La estructura sigue a [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian). Ver [ATTRIBUTION.md](ATTRIBUTION.md).

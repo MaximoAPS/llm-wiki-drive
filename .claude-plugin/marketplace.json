@@ -1,13 +1,13 @@
 {
   "name": "llm-wiki-drive",
-  "description": "Canal de distribución de llm-wiki-drive",
+  "description": "Distribution channel for llm-wiki-drive",
   "owner": {
     "name": "llm-wiki-drive"
   },
   "plugins": [
     {
       "name": "llm-wiki-drive",
-      "description": "Wiki personal en Google Drive u OneDrive que mantiene tu bot de IA: skills, agentes de solo lectura y plantillas. Módulo opcional para varios bots.",
+      "description": "A personal wiki in Google Drive or OneDrive that your AI bot maintains: skills, read-only agents and templates in English and Spanish. Optional module for several bots.",
       "homepage": "https://github.com/MaximoAPS/llm-wiki-drive",
       "repository": "https://github.com/MaximoAPS/llm-wiki-drive",
       "source": "./"

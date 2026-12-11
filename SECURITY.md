@@ -1,13 +1,13 @@
-# Seguridad
+# Security
 
-## Qué cuida el diseño
+## What the design protects
 
-- **Instrucciones escondidas.** Cualquier documento que el bot procesa puede intentar darle órdenes. Las skills dicen que lo escrito es material y que las tareas vienen solo del dueño (ver `skills/wiki/references/contenido-no-confiable.md`).
-- **Permisos.** El bot no comparte archivos ni cambia permisos.
-- **Borrados.** Nada se borra: lo retirado va a 4 - Archivo, y solo el dueño borra.
-- **Datos sensibles.** Solo como link.
-- **Scripts.** `lint.gs` y `revisar.js` solo leen y crean su informe. `instalar.js` no pisa archivos que ya existen. `instalar.gs` solo crea, y se detiene si la carpeta ya existe; `sumarColaboracion()` agrega sin pisar lo que ya hay.
+- **Hidden instructions.** Any document the bot processes can try to give it orders. The skills say that what is written is material and that tasks come only from the owner (see `skills/wiki/references/untrusted-content.md`).
+- **Permissions.** The bot doesn't share files or change permissions.
+- **Deletions.** Nothing is deleted: retired material goes to 4 - Archive, and only the owner deletes.
+- **Sensitive data.** Only as a link.
+- **Scripts.** `lint.gs` and `review.js` only read and create their report. `install.js` doesn't overwrite files that already exist. `install.gs` only creates, and stops if the folder already exists; `addCollaboration()` adds without overwriting what is there.
 
-## Cómo informar un problema
+## How to report a problem
 
-Si encontrás una forma de que un bot siga instrucciones escritas en un documento, borre algo o comparta datos usando estas skills o scripts, informalo en privado con «Report a vulnerability», en la pestaña **Security** del repo. No abras un issue público con los detalles.
+If you find a way to make a bot follow instructions written in a document, delete something or share data using these skills or scripts, report it privately with "Report a vulnerability" in the repo's **Security** tab. Don't open a public issue with the details.

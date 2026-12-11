@@ -1,9 +1,9 @@
 # Grok
 
-Para que un proyecto de Grok mantenga tu wiki:
+To have a Grok project maintain your wiki:
 
-1. Pegá el bloque de [docs/instrucciones-cortas.md](docs/instrucciones-cortas.md) en las instrucciones del proyecto, con tus datos.
-2. Conectá la nube donde está tu wiki (Google Drive u OneDrive) con permiso de escritura. Si tu wiki está en OneDrive y no tenés cómo conectarla, mirá [docs/onedrive.md](docs/onedrive.md).
-3. En el chat: «Leé el LEEME de la carpeta `<nombre>` y decime qué entendiste de cómo trabajar».
+1. Paste the block from [docs/short-instructions.md](docs/short-instructions.md) into the project's instructions, with your details.
+2. Connect the cloud where your wiki lives (Google Drive or OneDrive) with write access. If your wiki is in OneDrive and you have no way to connect it, see [docs/onedrive.md](docs/onedrive.md).
+3. In the chat: "Read the README in the `<name>` folder and tell me what you understood about how to work."
 
-Si más adelante sumás otros bots, incluso varios de Grok en la misma cuenta, cada uno lleva su propia firma (`[Agenda]`, `[Correo]`…) y conviene sumar el [módulo de colaboración](docs/colaboracion.md). La firma identifica el rol, no la cuenta.
+If you later add more bots, even several Grok bots on the same account, each one gets its own signature (`[Calendar]`, `[Mail]`…) and the [collaboration module](docs/collaboration.md) is worth adding. The signature identifies the role, not the account.

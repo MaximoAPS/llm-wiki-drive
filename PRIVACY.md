@@ -1,8 +1,8 @@
-# Privacidad
+# Privacy
 
-- **Este repo no recolecta datos.** No tiene servidor, telemetría ni cuentas.
-- **Tu wiki vive en tu Google Drive o tu OneDrive.** Los scripts de Apps Script corren con tu cuenta, dentro de Google. Los de `scripts/local/` corren en tu computadora y solo leen y escriben la carpeta que les indicás. Ninguno manda datos a un servidor de este proyecto.
-- **`revisar.js`** hace lo mismo que `lint.gs` sobre la carpeta local, y solo se conecta a internet con `--links-externos`.
-- **`lint.gs`** lee los docs de «3 - Wiki» y sus subcarpetas, y crea un informe en tu Drive. Si `REVISAR_LINKS_EXTERNOS` está activo, visita los links web que encuentra en las notas, para ver si responden. Si `ENVIAR_MAIL` está activo, te manda un mail a vos con el link del informe.
-- **Los bots** que conectes leen la wiki con sus propios conectores y bajo las condiciones de cada empresa (Anthropic, OpenAI, Google, xAI u otra). Lo que escribas en la wiki lo puede leer cualquier bot que tenga acceso.
-- **Por eso, lo sensible va solo como link.** Las plantillas y las skills piden no copiar contraseñas, cuentas, documentos ni datos de terceros a la wiki.
+- **This repo collects no data.** It has no server, telemetry or accounts.
+- **Your wiki lives in your Google Drive or your OneDrive.** The Apps Script scripts run under your account, inside Google. The ones in `scripts/local/` run on your computer and only read and write the folder you point them to. None of them sends data to a server of this project.
+- **`review.js`** does the same as `lint.gs` on the local folder, and only connects to the internet with `--external-links`.
+- **`lint.gs`** reads the docs in "3 - Wiki" and its subfolders, and creates a report in your Drive. If `CHECK_EXTERNAL_LINKS` is on, it visits the web links it finds in the notes to see whether they respond. If `SEND_EMAIL` is on, it emails you the link to the report.
+- **The bots** you connect read the wiki with their own connectors and under each company's terms (Anthropic, OpenAI, Google, xAI or another). Anything you write in the wiki can be read by any bot that has access.
+- **That's why sensitive data goes in only as a link.** The templates and skills ask that passwords, accounts, documents and other people's data are never copied into the wiki.

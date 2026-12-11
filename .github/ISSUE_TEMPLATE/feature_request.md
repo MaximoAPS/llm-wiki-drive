@@ -1,11 +1,11 @@
 ---
-name: Propuesta
-about: Una regla, una plantilla, una skill o un chequeo nuevo
+name: Proposal
+about: A new rule, template, skill or check
 labels: enhancement
 ---
 
-**Qué problema resuelve** (qué pasa hoy cuando varios bots trabajan en la carpeta)
+**What problem it solves** (what happens today when a bot works on the wiki)
 
-**Qué proponés**
+**What you propose**
 
-**Qué regla actual cambia, si alguna** (ver docs/metodologia.md)
+**Which current rule it changes, if any** (see docs/methodology.md)

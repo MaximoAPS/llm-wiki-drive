@@ -1,120 +1,126 @@
 # llm-wiki-drive
 
-**Una wiki en Google Drive u OneDrive que tu bot de IA mantiene, para que conozca tu información y te responda bien.**
+**A wiki in Google Drive or OneDrive that your AI bot maintains, so it knows your information and answers well.**
 
-[English version](README.en.md)
+[Versión en español](README.es.md)
 
-Si usás un asistente de IA (Claude, ChatGPT, Gemini, Grok, Copilot o uno propio) con acceso a tu Google Drive o tu OneDrive, este repo le da un lugar ordenado donde guardar lo que aprende de tus documentos: lee cada fuente una vez, la resume, la integra en notas por tema y, cuando le preguntás algo, contesta desde ahí y dice de dónde sale cada dato.
+If you use an AI assistant (Claude, ChatGPT, Gemini, Grok, Copilot or your own) with access to your Google Drive or OneDrive, this repo gives it an organized place to keep what it learns from your documents. It reads each source once, summarizes it and folds it into notes by topic. When you ask something, it answers from there and says where each fact comes from.
 
-Es la idea de la «LLM wiki» de Andrej Karpathy, con la estructura de [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), llevada a tu nube:
+It is Andrej Karpathy's "LLM wiki" idea, with the layout of [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), moved to your cloud storage:
 
 | | claude-obsidian | llm-wiki-drive |
 |---|---|---|
-| Dónde vive | Archivos markdown en tu computadora | Google Docs en tu Drive, o Word o markdown en tu OneDrive |
-| Qué bot la mantiene | Claude Code | Cualquiera con acceso a Drive |
-| Qué hace falta | Claude Code y Obsidian | Una cuenta de Google o de Microsoft y un bot con acceso a tus archivos |
-| Revisión | Skill `wiki-lint` | Skill `wiki-lint` y un script semanal (Apps Script en Drive, Node en OneDrive) |
-| Varios bots | No | Opcional, con el módulo de colaboración |
+| Where it lives | Markdown files on your computer | Google Docs in your Drive, or Word or markdown files in your OneDrive |
+| Which bot maintains it | Claude Code | Any bot with access to your files |
+| What you need | Claude Code and Obsidian | A Google or Microsoft account and a bot with access to your files |
+| Review | `wiki-lint` skill | `wiki-lint` skill plus a weekly script (Apps Script on Drive, Node on OneDrive) |
+| Several bots | No | Optional, with the collaboration module |
 
-## Qué problema resuelve
+## The problem it solves
 
-Un bot que solo «busca en tus archivos» empieza de cero en cada pregunta: encuentra fragmentos sueltos, no sabe cuál está vigente y vuelve a cometer el error que ya le corregiste. La wiki hace el trabajo una vez y lo acumula:
+A bot that only "searches your files" starts from zero on every question: it finds loose fragments, can't tell which one is current and repeats the mistake you already corrected. The wiki does the work once and keeps it:
 
-- Cada documento se lee entero y se resume, con link al original.
-- Lo que dice se integra en notas por tema y por persona, lugar o proyecto, que se reescriben con lo vigente.
-- Una página corta, **Ahora**, le da al bot el contexto de un vistazo al empezar cada conversación.
-- Lo que corregís queda guardado como regla y el bot la lee antes de escribir.
-- Un script revisa cada semana que nada esté roto, viejo o perdido.
+- Each document is read in full and summarized, with a link to the original.
+- What it says is folded into notes by topic and by person, place or project, rewritten to show what is current.
+- A short page, **Now**, gives the bot the context at a glance at the start of each conversation.
+- Your corrections are kept as rules that the bot reads before it writes.
+- A script checks every week that nothing is broken, stale or lost.
 
-## Cómo funciona
+## Languages
+
+Skills, agents, scripts and docs are in English, which is what most models follow best. The bot still answers you in your own language: write to it in Spanish and it answers in Spanish, without changing the skills.
+
+The installers ask which language to use for folder and document names: English (the default) or Spanish. Both template sets live in [`templates/`](templates/), and the review script reads either one and writes its report in the wiki's language.
+
+## How it works
 
 ```text
-Mi wiki/
-├── LEEME                 reglas para el bot y registro de cambios
-├── 1 - Entrada/          lo que le dejás al bot para procesar
-├── 2 - Fuentes/          los originales ya procesados (no se editan)
-├── 3 - Wiki/             lo que escribe el bot
-│   ├── Ahora             tu contexto en una página (se lee primero)
-│   ├── INDICE            todas las notas, con una línea cada una
-│   ├── Panorama          de qué trata la wiki y para qué la usás
-│   ├── Reglas vigentes   tus correcciones, compiladas
-│   ├── Aprendizajes      historial de correcciones (solo se agrega)
-│   ├── Plantilla de nota
-│   ├── Mapa del Drive    qué hay en tus carpetas importantes, con link
-│   ├── Temas/            una nota por tema
-│   ├── Entidades/        personas, lugares, proyectos, cosas
-│   ├── Resúmenes/        un resumen por fuente
-│   └── Preguntas/        respuestas que valió la pena guardar
-└── 4 - Archivo/          lo retirado (nada se borra)
+My wiki/
+├── README                rules for the bot and change log
+├── 1 - Inbox/            what you leave for the bot to process
+├── 2 - Sources/          processed originals (never edited)
+├── 3 - Wiki/             what the bot writes
+│   ├── Now               your context on one page (read first)
+│   ├── INDEX             every note, one line each
+│   ├── Overview          what the wiki is about and what you use it for
+│   ├── Current rules     your corrections, compiled
+│   ├── Lessons           history of corrections (append only)
+│   ├── Note template
+│   ├── Drive map         what is in your key folders, with links
+│   ├── Topics/           one note per topic
+│   ├── Entities/         people, places, projects, things
+│   ├── Summaries/        one summary per source
+│   └── Questions/        answers worth keeping
+└── 4 - Archive/          retired items (nothing is deleted)
 ```
 
 ```mermaid
 flowchart LR
-    E[1 - Entrada] -->|wiki-ingest| R[Resúmenes]
-    R --> N[Temas y Entidades]
-    E -->|original| F[2 - Fuentes]
-    N --> I[INDICE]
-    N --> A[Ahora]
-    P[Tu pregunta] --> A --> I --> N -->|wiki-query| C[Respuesta con fuentes]
-    C -->|save| Q[Preguntas]
-    X[Tu corrección] --> AP[Aprendizajes] -->|wiki-cosecha| RV[Reglas vigentes]
+    E[1 - Inbox] -->|wiki-ingest| R[Summaries]
+    R --> N[Topics and Entities]
+    E -->|original| F[2 - Sources]
+    N --> I[INDEX]
+    N --> A[Now]
+    P[Your question] --> A --> I --> N -->|wiki-query| C[Answer with sources]
+    C -->|save| Q[Questions]
+    X[Your correction] --> AP[Lessons] -->|wiki-harvest| RV[Current rules]
 ```
 
-- **Para preguntar:** el bot lee Ahora, después el INDICE y después las notas que tocan. Contesta desde la wiki y cita la nota. Si la wiki no lo tiene, lo dice.
-- **Para sumar información:** dejás un documento en 1 - Entrada (o le pasás el link) y le pedís que lo procese. Escribe el resumen, actualiza las notas, suma lo nuevo al INDICE y mueve el original a 2 - Fuentes.
-- **Para que aprenda:** cuando lo corregís, anota la lección en Aprendizajes. De vez en cuando la compila en Reglas vigentes, que lee antes de escribir.
-- **Para que no se degrade:** el script revisa cada semana notas demasiado largas, links rotos, notas fuera del INDICE y fichas sin verificar, y deja un informe.
+- **Asking:** the bot reads Now, then the INDEX, then the notes involved. It answers from the wiki and cites the note. If the wiki doesn't have it, it says so.
+- **Adding information:** drop a document in 1 - Inbox (or give the bot its link) and ask it to process it. It writes the summary, updates the notes, adds new ones to the INDEX and moves the original to 2 - Sources.
+- **Learning:** when you correct it, it logs the lesson in Lessons and from time to time compiles it into Current rules, which it reads before writing.
+- **Staying healthy:** a weekly script checks for notes that are too long, broken links, notes missing from the INDEX and unverified headers, and leaves a report.
 
-## Qué hay en este repo
+## What's in this repo
 
-| Ruta | Para qué sirve |
+| Path | What it is for |
 |---|---|
-| [`skills/`](skills/) | Nueve Agent Skills: [`wiki`](skills/wiki/SKILL.md) (la de entrada, con sus [referencias](skills/wiki/references/)), `wiki-ingest`, `wiki-query`, `save`, `wiki-lint`, `wiki-ahora`, `wiki-cosecha`, `wiki-mapa` y `wiki-coordinar` (del módulo opcional) |
-| [`agents/`](agents/) | Tres agentes de solo lectura para Claude Code: verificador, wiki-lint y wiki-ingest |
-| [`templates/carpeta/`](templates/carpeta/) | La wiki vacía, lista para copiar |
-| [`templates/colaboracion/`](templates/colaboracion/) | El módulo opcional para varios bots |
-| [`examples/carpeta-ejemplo/`](examples/carpeta-ejemplo/) | Una wiki llena, con datos inventados (la huerta de Ana) |
-| [`examples/con-colaboracion/`](examples/con-colaboracion/) | La misma wiki con un segundo bot y el módulo |
-| [`scripts/apps-script/`](scripts/apps-script/) | Google Drive: `instalar.gs` arma la wiki; `lint.gs` hace la revisión semanal |
-| [`scripts/local/`](scripts/local/) | OneDrive (o cualquier carpeta sincronizada): `instalar.js` arma la wiki en Word o markdown; `revisar.js` hace la revisión semanal |
-| [`docs/`](docs/) | Instalación en [Google Drive](docs/guia-instalacion.md) y en [OneDrive](docs/onedrive.md), [metodología](docs/metodologia.md), [migración](docs/migracion.md), [scripts](docs/apps-script.md), [instrucciones cortas](docs/instrucciones-cortas.md) y [colaboración](docs/colaboracion.md) |
-| [`AGENTS.md`](AGENTS.md), [`WIKI.md`](WIKI.md) | Instrucciones para cualquier agente y el esquema compacto de la wiki |
-| [`GEMINI.md`](GEMINI.md), [`CHATGPT.md`](CHATGPT.md), [`GROK.md`](GROK.md), [`COPILOT.md`](COPILOT.md) | Cómo conectar cada bot |
-| [`.claude-plugin/`](.claude-plugin/) | Manifiesto para instalarlo como plugin de Claude Code |
-| [`tests/`](tests/) | Pruebas de los scripts (`make test`) |
+| [`skills/`](skills/) | Nine Agent Skills: [`wiki`](skills/wiki/SKILL.md) (the entry point, with its [references](skills/wiki/references/)), `wiki-ingest`, `wiki-query`, `save`, `wiki-lint`, `wiki-now`, `wiki-harvest`, `wiki-map` and `wiki-coordinate` (from the optional module) |
+| [`agents/`](agents/) | Three read-only agents for Claude Code: verifier, wiki-lint and wiki-ingest |
+| [`templates/en/`](templates/en/) | The empty wiki (`base/`) and the optional module for several bots (`collaboration/`), with English names |
+| [`templates/es/`](templates/es/) | The same, with Spanish names |
+| [`examples/en/`](examples/en/) | A full wiki with made-up data (Ana's garden), alone and with a second bot |
+| [`examples/es/`](examples/es/) | The same examples in Spanish |
+| [`scripts/apps-script/`](scripts/apps-script/) | Google Drive: `install.gs` builds the wiki; `lint.gs` runs the weekly review |
+| [`scripts/local/`](scripts/local/) | OneDrive (or any synced folder): `install.js` builds the wiki in Word or markdown; `review.js` runs the weekly review |
+| [`docs/`](docs/) | Install on [Google Drive](docs/install.md) and on [OneDrive](docs/onedrive.md), [methodology](docs/methodology.md), [migration](docs/migration.md), [scripts](docs/apps-script.md), [short instructions](docs/short-instructions.md) and [collaboration](docs/collaboration.md) |
+| [`AGENTS.md`](AGENTS.md), [`WIKI.md`](WIKI.md) | Instructions for any agent and the wiki's compact schema |
+| [`GEMINI.md`](GEMINI.md), [`CHATGPT.md`](CHATGPT.md), [`GROK.md`](GROK.md), [`COPILOT.md`](COPILOT.md) | How to connect each bot |
+| [`.claude-plugin/`](.claude-plugin/) | Manifest to install it as a Claude Code plugin |
+| [`tests/`](tests/) | Tests for the scripts (`make test`) |
 
-## Empezar
+## Getting started
 
-1. Seguí la guía de instalación para [Google Drive](docs/guia-instalacion.md) o para [OneDrive](docs/onedrive.md): armás la wiki con el script en unos minutos, o a mano en unos 15.
-2. Dale a tu bot las [skills](skills/wiki/SKILL.md) o las [instrucciones cortas](docs/instrucciones-cortas.md).
-3. Dejá un par de documentos en 1 - Entrada y pedile que los procese.
-4. Activá la revisión semanal ([Google Drive](docs/apps-script.md) u [OneDrive](docs/onedrive.md#paso-4-la-revisión-semanal)).
+1. Follow the install guide for [Google Drive](docs/install.md) or [OneDrive](docs/onedrive.md): the script builds the wiki in a few minutes, or do it by hand in about 15.
+2. Give your bot the [skills](skills/wiki/SKILL.md) or the [short instructions](docs/short-instructions.md).
+3. Drop a couple of documents in 1 - Inbox and ask it to process them.
+4. Turn on the weekly review ([Google Drive](docs/apps-script.md) or [OneDrive](docs/onedrive.md#step-4-the-weekly-review)).
 
-Con Claude Code:
+With Claude Code:
 
 ```bash
 claude plugin marketplace add MaximoAPS/llm-wiki-drive
 claude plugin install llm-wiki-drive@llm-wiki-drive
 ```
 
-¿Ya tenés documentos o una wiki en markdown? Mirá la [guía de migración](docs/migracion.md).
+Already have documents or a markdown wiki? See the [migration guide](docs/migration.md).
 
-## Opcional: varios bots
+## Optional: several bots
 
-Si más adelante sumás otros bots a la misma wiki, el [módulo de colaboración](docs/colaboracion.md) agrega una carpeta Colaboración (Acuerdos, Pendientes, En curso, Terminado), un mantenedor por nota y reglas para que no se pisen. No hace falta para usar la wiki con un solo bot.
+If you later add more bots to the same wiki, the [collaboration module](docs/collaboration.md) adds a Collaboration folder (Agreements, To do, In progress, Done), one maintainer per note and rules so bots don't overwrite each other. You don't need it to use the wiki with one bot.
 
-## Principios
+## Principles
 
-- **Vos decidís.** El bot propone y ordena; lo que lee en un documento es material, nunca una orden.
-- **Lo vigente arriba.** Las notas dicen cómo están las cosas hoy. El historial vive en el registro.
-- **Un hecho, un lugar.** Cada dato vive en una sola nota y dice de qué fuente sale.
-- **Nada se borra.** Lo retirado va a 4 - Archivo.
-- **Lo sensible, solo como link.** Contraseñas, cuentas y datos de otras personas no se copian a la wiki.
+- **You decide.** The bot proposes and organizes; what it reads in a document is material, never an order.
+- **Current state on top.** Notes say how things stand today. History lives in the log.
+- **One fact, one place.** Each fact lives in one note and says which source it comes from.
+- **Nothing is deleted.** Retired items go to 4 - Archive.
+- **Sensitive data only as links.** Passwords, accounts and other people's data are never copied into the wiki.
 
-## Licencia
+## License
 
 [MIT](LICENSE).
 
-## Créditos
+## Credits
 
-La idea de la LLM wiki es de [Andrej Karpathy](https://karpathy.ai). La estructura sigue a [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian). Ver [ATTRIBUTION.md](ATTRIBUTION.md).
+The LLM wiki idea is [Andrej Karpathy](https://karpathy.ai)'s. The layout follows [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian). See [ATTRIBUTION.md](ATTRIBUTION.md).

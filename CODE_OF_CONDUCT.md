@@ -1,5 +1,5 @@
-# Código de conducta
+# Code of conduct
 
-Este proyecto sigue el [Contributor Covenant, versión 2.1](https://www.contributor-covenant.org/es/version/2/1/code_of_conduct/).
+This project follows the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
 
-En corto: tratá a los demás con respeto, discutí ideas y no personas, y no publiques datos de otros. Los problemas de conducta se informan en privado a quien mantiene el repo, por los medios que figuran en su perfil de GitHub.
+In short: treat others with respect, discuss ideas and not people, and don't publish other people's data. Conduct problems are reported privately to the repo's maintainer, through the contact details on their GitHub profile.

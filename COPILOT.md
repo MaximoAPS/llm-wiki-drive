@@ -1,9 +1,9 @@
 # Microsoft Copilot
 
-Copilot es el asistente que más fácil llega a una wiki en OneDrive, porque ya vive dentro de Microsoft 365. Para que la use:
+Copilot is the assistant that reaches a OneDrive wiki most easily, because it already lives inside Microsoft 365. To have it use the wiki:
 
-1. Armá la wiki en tu OneDrive siguiendo [docs/onedrive.md](docs/onedrive.md). Con Copilot conviene el formato Word (el que arma el script por defecto).
-2. Si tu Copilot admite instrucciones personalizadas o agentes propios, pegá ahí el bloque de [docs/instrucciones-cortas.md](docs/instrucciones-cortas.md), con tus datos. Si no, pegáselo al empezar la conversación.
-3. En el chat: «Leé el LEEME de la carpeta `<nombre>` de mi OneDrive y decime qué entendiste de cómo trabajar».
+1. Build the wiki in your OneDrive following [docs/onedrive.md](docs/onedrive.md). With Copilot, the Word format (the script's default) works best.
+2. If your Copilot supports custom instructions or its own agents, paste the block from [docs/short-instructions.md](docs/short-instructions.md) there, with your details. If not, paste it at the start of the conversation.
+3. In the chat: "Read the README in the `<name>` folder of my OneDrive and tell me what you understood about how to work."
 
-Lo que Copilot puede leer y escribir en OneDrive depende de tu cuenta y tu plan. Si solo lee, va a poder contestar desde la wiki, pero procesar fuentes y actualizar notas te va a tocar a vos o a un bot que trabaje sobre la carpeta en tu computadora.
+What Copilot can read and write in OneDrive depends on your account and plan. If it can only read, it can answer from the wiki, but processing sources and updating notes will be up to you or to a bot that works on the folder on your computer.

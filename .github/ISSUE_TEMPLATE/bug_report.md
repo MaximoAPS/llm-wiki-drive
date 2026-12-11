@@ -1,23 +1,24 @@
 ---
-name: Algo no funciona
-about: Un error en un script, una skill o una plantilla
+name: Something doesn't work
+about: A bug in a script, a skill or a template
 labels: bug
 ---
 
-**Qué pasó**
+**What happened**
 
-**Qué esperabas que pasara**
+**What you expected to happen**
 
-**Cómo reproducirlo**
+**How to reproduce it**
 1.
 2.
 
-**Dónde**
-- [ ] `lint.gs` / `instalar.gs`
-- [ ] Una skill (¿cuál?)
-- [ ] Una plantilla (¿cuál?)
-- [ ] La documentación
+**Where**
+- [ ] `lint.gs` / `install.gs` (Google Drive)
+- [ ] `install.js` / `review.js` (OneDrive or a local folder)
+- [ ] A skill (which one?)
+- [ ] A template (which one, and English or Spanish?)
+- [ ] The docs
 
-**Qué bot usás** (Claude, ChatGPT, Gemini, Grok, otro)
+**Which bot you use** (Claude, ChatGPT, Gemini, Grok, Copilot, other)
 
-No pegues contenido de tus docs, IDs de Drive ni datos personales: con un ejemplo inventado alcanza.
+Don't paste content from your docs, Drive IDs or personal data: a made-up example is enough.
