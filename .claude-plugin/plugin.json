@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Agent Skills y plugin de Claude Code para una wiki compartida en Google Drive que mantienen varios bots de IA a la vez: orden de lectura fijo, una nota por proyecto con su mantenedor, aprendizajes compilados en reglas, y una revisión semanal con Google Apps Script.",
   "homepage": "https://github.com/MaximoAPS/llm-wiki-drive",
+  "license": "MIT",
   "repository": "https://github.com/MaximoAPS/llm-wiki-drive",
   "keywords": [
     "google-drive",

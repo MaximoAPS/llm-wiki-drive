@@ -8,3 +8,4 @@
 - Apps Script: `crearCarpeta()` arma la carpeta; `revisarMemoria()` hace la revisión semanal con disparador.
 - Carpeta de ejemplo con datos inventados.
 - Guías de instalación, metodología, migración y scripts.
+- Licencia MIT.

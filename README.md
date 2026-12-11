@@ -103,7 +103,7 @@ claude plugin install llm-wiki-drive@llm-wiki-drive
 
 ## Licencia
 
-Todavía sin elegir.
+[MIT](LICENSE).
 
 ## Créditos
 

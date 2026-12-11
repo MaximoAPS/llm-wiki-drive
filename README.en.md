@@ -54,7 +54,7 @@ claude plugin install llm-wiki-drive@llm-wiki-drive
 
 ## License
 
-Not chosen yet.
+[MIT](LICENSE).
 
 ## Credits
 
