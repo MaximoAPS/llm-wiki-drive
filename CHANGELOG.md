@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Lessons say where the fix goes.** Each entry in Lessons (Aprendizajes) now has two more fields: *Rule already there* (no / yes: which) and *Fix type* (rule / skill / measure / model). `wiki-harvest` classifies each new lesson and routes it: only rules go into Current rules; skill, measure and model fixes are proposed in Now, and the harvest log counts lessons by type. Every fix, small ones included, is proposed in the entry's *Proposed fix* field and routed by the harvest, never applied loose from the entry. Older entries are classified at harvest time without editing them. See the new section in [docs/methodology.md](docs/methodology.md).
 - **English first.** Skills, agents, references, docs, script messages and templates are now in English. Each skill tells the bot to answer in the owner's language. The Spanish README is kept as [README.es.md](README.es.md).
 - **Two template sets.** `templates/en/` (default) and `templates/es/`, each with `base/` and `collaboration/`. The installers ask which language to use for folder and document names: `createWiki()` / `crearWiki()` in Apps Script, `--language en|es` (or a prompt) in `scripts/local/install.js`.
 - **Review in either language.** `lint.gs` and `scripts/local/review.js` detect the wiki's language from its document names and write the report in that language. Names live in `scripts/apps-script/language.gs`.

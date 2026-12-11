@@ -34,6 +34,19 @@ Status, Updated, Verified, Keywords, Sources and Maintainer are the minimum to k
 
 The owner's corrections are the most valuable thing daily use produces, and the most easily lost: each bot's own memory is limited and changes with every model. Lessons keeps them all, with dates. Since a log grows and repeats itself, now and then it is compiled into Current rules, which is short and read before writing.
 
+## A rule does not fix every mistake
+
+A rule only helps when nobody told the bot something it had to follow. Many mistakes have another origin: the rule was there and wasn't read, a tool failed, a step skipped its check, nothing showed the mistake, or the task was beyond the model. Adding a rule for those fixes nothing, and every extra rule makes the set longer, which is what makes rules go unread in the first place.
+
+So each lesson is classified by **where it gets fixed**, not by its symptom:
+
+- **rule:** what the bot reads or knows. The rule is missing, contradicts another, or sits where it isn't read. Write, move or delete a line in Current rules.
+- **skill:** how the bot acts. The procedure, the use of a tool, or a missing check of the result. Change the skill, the instructions or the script.
+- **measure:** nothing showed the mistake. Add a check, a field or a count, so the next one is seen.
+- **model:** beyond what the model does reliably, even with the rule present and read. Split the task, or hand the exact part to a deterministic tool.
+
+The field "Rule already there" is what tells them apart: if the same mistake comes back with the rule present and read, a second rule won't help; the fix is in the skill or, failing that, in the task's size. Every fix is proposed in the entry's Proposed fix field, small and operational ones included, and the harvest is the one step that routes it: a fix is never applied loose from the entry. The harvest routes each lesson to its place and counts them by type, so the owner can see whether the problem is in what the bot is told or in how it works.
+
 ## Nothing is deleted
 
 A deletion by mistake is hard to notice and to undo. Moving to 4 - Archive can be reversed and leaves a trace. Only the owner deletes.

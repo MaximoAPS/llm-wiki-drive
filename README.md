@@ -68,7 +68,7 @@ flowchart LR
 
 - **Asking:** the bot reads Now, then the INDEX, then the notes involved. It answers from the wiki and cites the note. If the wiki doesn't have it, it says so.
 - **Adding information:** drop a document in 1 - Inbox (or give the bot its link) and ask it to process it. It writes the summary, updates the notes, adds new ones to the INDEX and moves the original to 2 - Sources.
-- **Learning:** when you correct it, it logs the lesson in Lessons and from time to time compiles it into Current rules, which it reads before writing.
+- **Learning:** when you correct it, it logs the lesson in Lessons, with where the fix belongs: a rule, a skill, a measure or the model's limit. From time to time it compiles the rules into Current rules, which it reads before writing, and proposes the other fixes to you instead of piling up rules.
 - **Staying healthy:** a weekly script checks for notes that are too long, broken links, notes missing from the INDEX and unverified headers, and leaves a report.
 
 ## What's in this repo

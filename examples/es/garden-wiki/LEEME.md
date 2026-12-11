@@ -35,5 +35,5 @@ Al empezar, el bot lee **3 - Wiki > Ahora** y después el **INDICE**. Antes de e
 - 2026-03-05 23:40 (UTC) - [Asistente] - Ana me corrigió el horario de riego; lo anoto - Aprendizajes
 - 2026-03-12 21:30 (UTC) - [Asistente] - Guardé la respuesta sobre la siembra de habas - Cuándo sembrar habas
 - 2026-03-15 13:05 (UTC) - [Asistente] - Ana decidió regar tres veces por semana; actualicé la nota - Riego
-- 2026-03-16 12:00 (UTC) - [Asistente] - Cosecha semanal de Aprendizajes - Reglas vigentes
+- 2026-03-16 12:00 (UTC) - [Asistente] - Cosecha semanal de Aprendizajes (2 regla, 0 skill, 0 medida, 0 modelo) - Reglas vigentes
 - 2026-03-18 23:50 (UTC) - [Asistente] - Reescribí Ahora - Ahora
