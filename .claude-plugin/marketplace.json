@@ -1,0 +1,16 @@
+{
+  "name": "llm-wiki-drive",
+  "description": "Canal de distribución de llm-wiki-drive",
+  "owner": {
+    "name": "llm-wiki-drive"
+  },
+  "plugins": [
+    {
+      "name": "llm-wiki-drive",
+      "description": "Wiki compartida en Google Drive para varios bots de IA: skills, agentes de solo lectura y plantillas.",
+      "homepage": "https://github.com/MaximoAPS/llm-wiki-drive",
+      "repository": "https://github.com/MaximoAPS/llm-wiki-drive",
+      "source": "./"
+    }
+  ]
+}

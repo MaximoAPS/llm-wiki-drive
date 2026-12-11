@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+# clasp (si usás la herramienta de línea de comandos de Apps Script)
+.clasp.json
+.clasprc.json
