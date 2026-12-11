@@ -1,6 +1,6 @@
 ---
 name: wiki-ingest
-description: "Procesar una fuente nueva y llevarla a la wiki en Google Drive: un PDF, un doc, una página, una nota rápida o lo que haya en 1 - Entrada. Escribe el resumen de la fuente, actualiza o crea las notas de temas y entidades, y pone al día el INDICE, Ahora y el registro. También sirve para llevar a la wiki un dato o una decisión nueva. Disparadores: procesá esto, ingerí, sumalo a la wiki, leé lo que dejé en Entrada, actualizá la wiki con, esto ya se decidió."
+description: "Procesar una fuente nueva y llevarla a la wiki en Google Drive u OneDrive: un PDF, un doc, una página, una nota rápida o lo que haya en 1 - Entrada. Escribe el resumen de la fuente, actualiza o crea las notas de temas y entidades, y pone al día el INDICE, Ahora y el registro. También sirve para llevar a la wiki un dato o una decisión nueva. Disparadores: procesá esto, ingerí, sumalo a la wiki, leé lo que dejé en Entrada, actualizá la wiki con, esto ya se decidió."
 ---
 
 # Llevar algo nuevo a la wiki

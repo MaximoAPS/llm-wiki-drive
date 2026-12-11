@@ -17,7 +17,7 @@ Mi wiki/
     └── Terminado/              listo para que el dueño revise
 ```
 
-Se instala con `sumarColaboracion()` de `scripts/apps-script/instalar.gs`, o copiando `templates/colaboracion/` a mano. La Nota Colaboración se suma al INDICE, en Páginas base.
+Se instala con `sumarColaboracion()` de `scripts/apps-script/instalar.gs`, con `node scripts/local/instalar.js <carpeta> --solo-colaboracion` en OneDrive, o copiando `templates/colaboracion/` a mano. La Nota Colaboración se suma al INDICE, en Páginas base.
 
 ## Reglas que cambian
 

@@ -1,24 +1,24 @@
 # llm-wiki-drive
 
-**Una wiki en Google Drive que tu bot de IA mantiene, para que conozca tu información y te responda bien.**
+**Una wiki en Google Drive u OneDrive que tu bot de IA mantiene, para que conozca tu información y te responda bien.**
 
 [English version](README.en.md)
 
-Si usás un asistente de IA (Claude, ChatGPT, Gemini, Grok o uno propio) con acceso a tu Google Drive, este repo le da un lugar ordenado donde guardar lo que aprende de tus documentos: lee cada fuente una vez, la resume, la integra en notas por tema y, cuando le preguntás algo, contesta desde ahí y dice de dónde sale cada dato.
+Si usás un asistente de IA (Claude, ChatGPT, Gemini, Grok, Copilot o uno propio) con acceso a tu Google Drive o tu OneDrive, este repo le da un lugar ordenado donde guardar lo que aprende de tus documentos: lee cada fuente una vez, la resume, la integra en notas por tema y, cuando le preguntás algo, contesta desde ahí y dice de dónde sale cada dato.
 
-Es la idea de la «LLM wiki» de Andrej Karpathy, con la estructura de [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), llevada a Google Drive:
+Es la idea de la «LLM wiki» de Andrej Karpathy, con la estructura de [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), llevada a tu nube:
 
 | | claude-obsidian | llm-wiki-drive |
 |---|---|---|
-| Dónde vive | Archivos markdown en tu computadora | Google Docs en tu Drive |
+| Dónde vive | Archivos markdown en tu computadora | Google Docs en tu Drive, o Word o markdown en tu OneDrive |
 | Qué bot la mantiene | Claude Code | Cualquiera con acceso a Drive |
-| Qué hace falta | Claude Code y Obsidian | Una cuenta de Google y un bot con acceso a Drive |
-| Revisión | Skill `wiki-lint` | Skill `wiki-lint` y un script semanal de Apps Script |
+| Qué hace falta | Claude Code y Obsidian | Una cuenta de Google o de Microsoft y un bot con acceso a tus archivos |
+| Revisión | Skill `wiki-lint` | Skill `wiki-lint` y un script semanal (Apps Script en Drive, Node en OneDrive) |
 | Varios bots | No | Opcional, con el módulo de colaboración |
 
 ## Qué problema resuelve
 
-Un bot que solo «busca en tu Drive» empieza de cero en cada pregunta: encuentra fragmentos sueltos, no sabe cuál está vigente y vuelve a cometer el error que ya le corregiste. La wiki hace el trabajo una vez y lo acumula:
+Un bot que solo «busca en tus archivos» empieza de cero en cada pregunta: encuentra fragmentos sueltos, no sabe cuál está vigente y vuelve a cometer el error que ya le corregiste. La wiki hace el trabajo una vez y lo acumula:
 
 - Cada documento se lee entero y se resume, con link al original.
 - Lo que dice se integra en notas por tema y por persona, lugar o proyecto, que se reescriben con lo vigente.
@@ -75,19 +75,20 @@ flowchart LR
 | [`templates/colaboracion/`](templates/colaboracion/) | El módulo opcional para varios bots |
 | [`examples/carpeta-ejemplo/`](examples/carpeta-ejemplo/) | Una wiki llena, con datos inventados (la huerta de Ana) |
 | [`examples/con-colaboracion/`](examples/con-colaboracion/) | La misma wiki con un segundo bot y el módulo |
-| [`scripts/apps-script/`](scripts/apps-script/) | `instalar.gs` arma la wiki en tu Drive; `lint.gs` hace la revisión semanal |
-| [`docs/`](docs/) | [Instalación](docs/guia-instalacion.md), [metodología](docs/metodologia.md), [migración](docs/migracion.md), [scripts](docs/apps-script.md), [instrucciones cortas](docs/instrucciones-cortas.md) y [colaboración](docs/colaboracion.md) |
+| [`scripts/apps-script/`](scripts/apps-script/) | Google Drive: `instalar.gs` arma la wiki; `lint.gs` hace la revisión semanal |
+| [`scripts/local/`](scripts/local/) | OneDrive (o cualquier carpeta sincronizada): `instalar.js` arma la wiki en Word o markdown; `revisar.js` hace la revisión semanal |
+| [`docs/`](docs/) | Instalación en [Google Drive](docs/guia-instalacion.md) y en [OneDrive](docs/onedrive.md), [metodología](docs/metodologia.md), [migración](docs/migracion.md), [scripts](docs/apps-script.md), [instrucciones cortas](docs/instrucciones-cortas.md) y [colaboración](docs/colaboracion.md) |
 | [`AGENTS.md`](AGENTS.md), [`WIKI.md`](WIKI.md) | Instrucciones para cualquier agente y el esquema compacto de la wiki |
-| [`GEMINI.md`](GEMINI.md), [`CHATGPT.md`](CHATGPT.md), [`GROK.md`](GROK.md) | Cómo conectar cada bot |
+| [`GEMINI.md`](GEMINI.md), [`CHATGPT.md`](CHATGPT.md), [`GROK.md`](GROK.md), [`COPILOT.md`](COPILOT.md) | Cómo conectar cada bot |
 | [`.claude-plugin/`](.claude-plugin/) | Manifiesto para instalarlo como plugin de Claude Code |
 | [`tests/`](tests/) | Pruebas de los scripts (`make test`) |
 
 ## Empezar
 
-1. Seguí la [guía de instalación](docs/guia-instalacion.md): armás la wiki con el script en unos minutos, o a mano en unos 15.
+1. Seguí la guía de instalación para [Google Drive](docs/guia-instalacion.md) o para [OneDrive](docs/onedrive.md): armás la wiki con el script en unos minutos, o a mano en unos 15.
 2. Dale a tu bot las [skills](skills/wiki/SKILL.md) o las [instrucciones cortas](docs/instrucciones-cortas.md).
 3. Dejá un par de documentos en 1 - Entrada y pedile que los procese.
-4. Activá la [revisión semanal](docs/apps-script.md).
+4. Activá la revisión semanal ([Google Drive](docs/apps-script.md) u [OneDrive](docs/onedrive.md#paso-4-la-revisión-semanal)).
 
 Con Claude Code:
 

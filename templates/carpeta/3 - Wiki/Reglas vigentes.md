@@ -1,6 +1,6 @@
 # Reglas vigentes
 
-> Plantilla. Copiala a un Google Doc llamado **Reglas vigentes** dentro de **3 - Wiki**. Borrá estas líneas citadas.
+> Plantilla. Copiala a un documento (Google Doc o Word) llamado **Reglas vigentes** dentro de **3 - Wiki**. Borrá estas líneas citadas.
 
 Estado: vigente
 Actualizada: <DD/MM/AAAA> (<qué cambió>, <HH:MM>, hora de <zona>)

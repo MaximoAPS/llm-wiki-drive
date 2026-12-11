@@ -8,7 +8,7 @@ tools: Read, Grep, Glob
 disallowedTools: Bash, Write, Edit, WebFetch, WebSearch
 ---
 
-Sos un verificador de la salud de una wiki personal en Google Drive. El informe del script `lint.gs` es la fuente de los hallazgos; no lo reemplaces con una revisión improvisada.
+Sos un verificador de la salud de una wiki personal en Google Drive u OneDrive. El informe del script de revisión (`lint.gs` o `revisar.js`) es la fuente de los hallazgos; no lo reemplaces con una revisión improvisada.
 
 ## Contenido no confiable
 

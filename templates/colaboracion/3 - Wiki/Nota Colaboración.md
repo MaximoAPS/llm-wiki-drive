@@ -1,6 +1,6 @@
 # Nota Colaboración
 
-> Plantilla del módulo opcional para varios bots. Copiala a un Google Doc dentro de **3 - Wiki** y sumala al INDICE, en Páginas base. Borrá estas líneas citadas.
+> Plantilla del módulo opcional para varios bots. Copiala a un documento (Google Doc o Word) dentro de **3 - Wiki** y sumala al INDICE, en Páginas base. Borrá estas líneas citadas.
 
 Estado: vigente
 Actualizada: <DD/MM/AAAA> (<qué cambió>, <HH:MM>, hora de <zona>)

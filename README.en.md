@@ -1,19 +1,19 @@
 # llm-wiki-drive
 
-**A wiki in Google Drive that your AI bot maintains, so it knows your information and answers well.**
+**A wiki in Google Drive or OneDrive that your AI bot maintains, so it knows your information and answers well.**
 
 [Versión en español](README.md)
 
-If you use an AI assistant (Claude, ChatGPT, Gemini, Grok or your own) with access to your Google Drive, this repo gives it an organized place to keep what it learns from your documents: it reads each source once, summarizes it, folds it into notes by topic, and when you ask something it answers from there and says where each fact comes from.
+If you use an AI assistant (Claude, ChatGPT, Gemini, Grok, Copilot or your own) with access to your Google Drive or OneDrive, this repo gives it an organized place to keep what it learns from your documents: it reads each source once, summarizes it, folds it into notes by topic, and when you ask something it answers from there and says where each fact comes from.
 
-It is Andrej Karpathy's "LLM wiki" idea, with the layout of [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), moved to Google Drive:
+It is Andrej Karpathy's "LLM wiki" idea, with the layout of [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), moved to your cloud storage:
 
 | | claude-obsidian | llm-wiki-drive |
 |---|---|---|
-| Where it lives | Markdown files on your computer | Google Docs in your Drive |
+| Where it lives | Markdown files on your computer | Google Docs in your Drive, or Word or markdown files in your OneDrive |
 | Which bot maintains it | Claude Code | Any bot with Drive access |
-| What you need | Claude Code and Obsidian | A Google account and a bot with Drive access |
-| Review | `wiki-lint` skill | `wiki-lint` skill plus a weekly Apps Script |
+| What you need | Claude Code and Obsidian | A Google or Microsoft account and a bot with access to your files |
+| Review | `wiki-lint` skill | `wiki-lint` skill plus a weekly script (Apps Script on Drive, Node on OneDrive) |
 | Several bots | No | Optional, with the collaboration module |
 
 The skills, templates and folder names are in Spanish. Bots handle that fine; if you want another language, rename the folders and docs and keep the rules.
@@ -57,10 +57,10 @@ Mi wiki/
 
 ## Getting started
 
-1. Follow the [install guide](docs/guia-instalacion.md) (Spanish): the script builds the wiki in a few minutes, or do it by hand in about 15.
+1. Follow the install guide for [Google Drive](docs/guia-instalacion.md) or [OneDrive](docs/onedrive.md) (Spanish): the script builds the wiki in a few minutes, or do it by hand in about 15. On OneDrive, `node scripts/local/instalar.js <your OneDrive folder>` builds it in the synced folder as Word files (or markdown with `--formato md`), and `scripts/local/revisar.js` runs the weekly review.
 2. Give your bot the [skills](skills/wiki/SKILL.md) or the [short instructions](docs/instrucciones-cortas.md).
 3. Drop a couple of documents in 1 - Entrada and ask it to process them.
-4. Turn on the [weekly review](docs/apps-script.md).
+4. Turn on the weekly review ([Google Drive](docs/apps-script.md) or [OneDrive](docs/onedrive.md)).
 
 With Claude Code:
 

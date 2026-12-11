@@ -31,8 +31,12 @@ Si ya tenés una carpeta compartida con bots trabajando, armá la wiki base al l
 | Frontmatter YAML | La ficha de la nota |
 | `/wiki-lint` | `lint.gs` + skill `wiki-lint` |
 
-Para pasar notas: subí cada `.md` a Drive y abrilo con Documentos de Google (Drive convierte el markdown). Reemplazá el frontmatter por la ficha y los `[[wikilinks]]` por links a los docs.
+Para pasar notas a Google Drive: subí cada `.md` y abrilo con Documentos de Google (Drive convierte el markdown). En OneDrive podés dejarlos como `.md` (ver [onedrive.md](onedrive.md)). Reemplazá el frontmatter por la ficha y los `[[wikilinks]]` por links a los docs.
+
+## Entre Google Drive y OneDrive
+
+Ver [onedrive.md](onedrive.md#pasar-de-google-drive-a-onedrive). En el otro sentido: subí los `.docx` a Google Drive y abrilos con Documentos de Google; los nombres de carpetas y documentos son los mismos.
 
 ## Hacia otra herramienta
 
-Todo es Google Docs. Desde Drive se puede descargar cada doc como `.md` (Archivo > Descargar > Markdown) o la carpeta entera con Google Takeout.
+En Google Drive, cada doc se descarga como `.md` (Archivo > Descargar > Markdown) o la carpeta entera con Google Takeout. En OneDrive son archivos comunes de Word o markdown.

@@ -1,6 +1,6 @@
 ---
 name: save
-description: "Guardar en la wiki de Google Drive algo de esta conversación: una respuesta que vale la pena, una decisión, una explicación, una lista, un plan. Lo deja como nota con su ficha en la subcarpeta que corresponde, y lo suma al INDICE y al registro. Disparadores: guardalo, guardá esto en la wiki, que quede anotado, acordate de esto, anotalo en mis notas."
+description: "Guardar en la wiki de Google Drive u OneDrive algo de esta conversación: una respuesta que vale la pena, una decisión, una explicación, una lista, un plan. Lo deja como nota con su ficha en la subcarpeta que corresponde, y lo suma al INDICE y al registro. Disparadores: guardalo, guardá esto en la wiki, que quede anotado, acordate de esto, anotalo en mis notas."
 ---
 
 # Guardar algo de la conversación

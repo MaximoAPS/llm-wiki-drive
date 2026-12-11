@@ -1,6 +1,6 @@
 # Ahora
 
-> Plantilla. Copiala a un Google Doc llamado **Ahora** dentro de **3 - Wiki**. El bot la reemplaza entera cada vez que la actualiza. Borrá estas líneas citadas.
+> Plantilla. Copiala a un documento (Google Doc o Word) llamado **Ahora** dentro de **3 - Wiki**. El bot la reemplaza entera cada vez que la actualiza. Borrá estas líneas citadas.
 
 Estado: vigente
 Actualizada: <DD/MM/AAAA> (<HH:MM>, hora de <zona>)

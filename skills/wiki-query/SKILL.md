@@ -1,6 +1,6 @@
 ---
 name: wiki-query
-description: "Contestar una pregunta con lo que sabe la wiki en Google Drive, citando la nota y la fuente de cada dato, sin editar nada. Si la respuesta vale la pena, ofrece guardarla en Preguntas. Disparadores: qué sabés de, qué dice la wiki de, en qué quedó, qué decidí sobre, buscá en mi wiki, según mis notas."
+description: "Contestar una pregunta con lo que sabe la wiki en Google Drive u OneDrive, citando la nota y la fuente de cada dato, sin editar nada. Si la respuesta vale la pena, ofrece guardarla en Preguntas. Disparadores: qué sabés de, qué dice la wiki de, en qué quedó, qué decidí sobre, buscá en mi wiki, según mis notas."
 ---
 
 # Contestar desde la wiki

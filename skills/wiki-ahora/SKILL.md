@@ -1,6 +1,6 @@
 ---
 name: wiki-ahora
-description: "Reescribir la página Ahora de la wiki en Google Drive: en qué está el dueño, qué cambió hace poco y qué queda abierto, en una página, para que el bot arranque cada conversación sin releer todo. Disparadores: actualizá Ahora, en qué estoy, qué cambió, resumí el estado."
+description: "Reescribir la página Ahora de la wiki en Google Drive u OneDrive: en qué está el dueño, qué cambió hace poco y qué queda abierto, en una página, para que el bot arranque cada conversación sin releer todo. Disparadores: actualizá Ahora, en qué estoy, qué cambió, resumí el estado."
 ---
 
 # Mantener la página Ahora

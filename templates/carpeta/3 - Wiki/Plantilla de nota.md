@@ -1,6 +1,6 @@
 # Plantilla de nota
 
-> Copiá esta plantilla a un Google Doc llamado **Plantilla de nota** dentro de **3 - Wiki**. Para crear una nota nueva, el bot hace una copia de ese doc, la pone en la subcarpeta que corresponde (Temas, Entidades, Resúmenes o Preguntas) y la completa.
+> Copiá esta plantilla a un documento (Google Doc o Word) llamado **Plantilla de nota** dentro de **3 - Wiki**. Para crear una nota nueva, el bot hace una copia de ese doc, la pone en la subcarpeta que corresponde (Temas, Entidades, Resúmenes o Preguntas) y la completa.
 
 Modelo para una nota nueva. Las notas son cortas (una o dos páginas). Lo vigente va arriba; lo que ya no rige se resume o se apunta con un link, y no se borra.
 
@@ -43,7 +43,7 @@ Lo que hace falta para contestar bien, con la fuente de cada dato.
 | Estado | Vigente: se usa. En revisión: se está rehaciendo. Archivada: ya no rige y va a 4 - Archivo |
 | Actualizada | Fecha, hora y qué cambió en la última edición |
 | Verificada | Fecha en que se contrastó la nota con sus fuentes. Si nadie lo hizo: «sin verificar» |
-| Palabras clave | Para encontrarla buscando en Drive |
+| Palabras clave | Para encontrarla buscando en tu nube |
 | Fuentes | Los docs de donde sale lo que dice la nota |
 | Mantenedor | La firma del bot que la edita |
 

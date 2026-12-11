@@ -27,4 +27,4 @@ Mantenedor: [Asistente]
 - Una nota `archivada` no se queda en 3 - Wiki: va a 4 - Archivo y sale del INDICE.
 - Las fechas van como `DD/MM/AAAA` (o `AAAA-MM-DD`). El script de revisión toma la primera fecha que encuentra en el campo.
 - Con un solo bot, el mantenedor de todas las notas es ese bot. Con el módulo de colaboración, cada nota tiene uno y solo ese bot la edita.
-- Si cambiás los nombres de los campos, cambialos también en `CAMPOS_FICHA` de `scripts/apps-script/lint.gs`.
+- Si cambiás los nombres de los campos, cambialos también en `CAMPOS_FICHA` de `scripts/apps-script/lint.gs` y de `scripts/local/revisar.js`.

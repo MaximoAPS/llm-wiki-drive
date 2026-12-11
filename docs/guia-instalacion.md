@@ -1,5 +1,7 @@
 # Guía de instalación
 
+Esta guía es para Google Drive. Si usás OneDrive, seguí [onedrive.md](onedrive.md): la wiki es la misma y cambian el formato y los scripts.
+
 Unos 15 minutos. Necesitás una cuenta de Google y un bot de IA que pueda leer y escribir en tu Google Drive (Claude con el conector de Google Drive, ChatGPT con su conector, Gemini, Grok o un bot propio).
 
 ## 1. Armar la carpeta
@@ -53,9 +55,9 @@ Las skills quedan como `/llm-wiki-drive:wiki`, `/llm-wiki-drive:wiki-ingest`, et
 
 Subí cada carpeta de `skills/` como skill personalizada (comprimida en un zip) desde la sección de skills de la configuración de Claude.
 
-### ChatGPT, Gemini y Grok
+### ChatGPT, Gemini, Grok y Copilot
 
-Ver [CHATGPT.md](../CHATGPT.md), [GEMINI.md](../GEMINI.md) y [GROK.md](../GROK.md).
+Ver [CHATGPT.md](../CHATGPT.md), [GEMINI.md](../GEMINI.md), [GROK.md](../GROK.md) y [COPILOT.md](../COPILOT.md).
 
 ## 4. Llenarla
 

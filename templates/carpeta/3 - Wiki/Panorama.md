@@ -1,6 +1,6 @@
 # Panorama
 
-> Plantilla. Copiala a un Google Doc llamado **Panorama** dentro de **3 - Wiki**. Borrá estas líneas citadas.
+> Plantilla. Copiala a un documento (Google Doc o Word) llamado **Panorama** dentro de **3 - Wiki**. Borrá estas líneas citadas.
 
 Estado: vigente
 Actualizada: <DD/MM/AAAA> (<qué cambió>, <HH:MM>, hora de <zona>)
@@ -19,7 +19,7 @@ Mantenedor: [<firma>]
 
 ## Cómo se conectan
 
-(En texto: los diagramas no se ven bien en Google Docs.)
+(En texto: los diagramas no se ven bien en un documento.)
 
 - <Tema A> → <Tema B>: <cómo se relacionan>.
 

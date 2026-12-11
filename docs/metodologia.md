@@ -4,7 +4,7 @@ Conocer el porqué ayuda a adaptar las reglas sin romper lo que protegen.
 
 ## La idea de base
 
-Andrej Karpathy propuso que un modelo mantenga una **wiki en texto** sobre lo que le importa a una persona, en vez de buscar cada vez en fragmentos sueltos: el conocimiento se acumula, se corrige y se enlaza. claude-obsidian lo llevó a un vault de Obsidian mantenido por Claude. llm-wiki-drive lo lleva a Google Drive, donde mucha gente ya tiene sus documentos y donde cualquier bot con un conector de Drive puede leer y escribir: Claude, ChatGPT, Gemini, Grok o uno propio.
+Andrej Karpathy propuso que un modelo mantenga una **wiki en texto** sobre lo que le importa a una persona, en vez de buscar cada vez en fragmentos sueltos: el conocimiento se acumula, se corrige y se enlaza. claude-obsidian lo llevó a un vault de Obsidian mantenido por Claude. llm-wiki-drive lo lleva a la nube donde mucha gente ya tiene sus documentos, Google Drive u OneDrive, para que cualquier bot con acceso a esos archivos la lea y la mantenga: Claude, ChatGPT, Gemini, Grok, Copilot o uno propio.
 
 ## Por qué una wiki y no solo «buscar en mi Drive»
 
@@ -20,7 +20,7 @@ Un bot tiene un límite de contexto y suele empezar cada conversación sin recor
 
 ## Estado vigente, no diario
 
-Una nota que crece como diario obliga a leer todo para saber cómo están las cosas hoy, y lo viejo contradice a lo nuevo. Por eso la nota se reescribe en su lugar y el historial queda en el registro del LEEME y en el historial de versiones de Google Docs.
+Una nota que crece como diario obliga a leer todo para saber cómo están las cosas hoy, y lo viejo contradice a lo nuevo. Por eso la nota se reescribe en su lugar y el historial queda en el registro del LEEME y en el historial de versiones de Google Docs u OneDrive.
 
 ## Un hecho, un lugar
 
@@ -48,7 +48,7 @@ Copiar una contraseña o un dato personal a una nota lo multiplica: lo lee el bo
 
 ## Revisión semanal automática
 
-Una wiki se degrada sola: notas que crecen, links que se rompen, fichas que nadie verifica. Un script determinista encuentra esos problemas sin gastar el contexto del bot, y el bot solo interpreta y arregla.
+Una wiki se degrada sola: notas que crecen, links que se rompen, fichas que nadie verifica. Un script determinista (`lint.gs` en Google Drive, `revisar.js` en OneDrive) encuentra esos problemas sin gastar el contexto del bot, y el bot solo interpreta y arregla.
 
 ## Varios bots (opcional)
 

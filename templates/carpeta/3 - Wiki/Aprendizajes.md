@@ -1,6 +1,6 @@
 # Aprendizajes
 
-> Plantilla. Copiala a un Google Doc llamado **Aprendizajes** dentro de **3 - Wiki**. Borrá estas líneas citadas.
+> Plantilla. Copiala a un documento (Google Doc o Word) llamado **Aprendizajes** dentro de **3 - Wiki**. Borrá estas líneas citadas.
 
 Estado: vigente
 Actualizada: <DD/MM/AAAA>

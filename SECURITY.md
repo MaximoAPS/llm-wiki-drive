@@ -6,7 +6,7 @@
 - **Permisos.** El bot no comparte archivos ni cambia permisos.
 - **Borrados.** Nada se borra: lo retirado va a 4 - Archivo, y solo el dueño borra.
 - **Datos sensibles.** Solo como link.
-- **Scripts.** `lint.gs` solo lee y crea su informe. `instalar.gs` solo crea, y se detiene si la carpeta ya existe; `sumarColaboracion()` agrega sin pisar lo que ya hay.
+- **Scripts.** `lint.gs` y `revisar.js` solo leen y crean su informe. `instalar.js` no pisa archivos que ya existen. `instalar.gs` solo crea, y se detiene si la carpeta ya existe; `sumarColaboracion()` agrega sin pisar lo que ya hay.
 
 ## Cómo informar un problema
 

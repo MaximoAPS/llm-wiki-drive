@@ -1,6 +1,6 @@
 # LEEME de colaboración
 
-> Plantilla del módulo opcional para varios bots. Copiala a un Google Doc llamado **LEEME de colaboración** dentro de la carpeta **Colaboración** de la wiki. Reemplazá lo que está entre `<>` y borrá estas líneas citadas.
+> Plantilla del módulo opcional para varios bots. Copiala a un documento (Google Doc o Word) llamado **LEEME de colaboración** dentro de la carpeta **Colaboración** de la wiki. Reemplazá lo que está entre `<>` y borrá estas líneas citadas.
 
 Esta parte de la wiki es para cuando más de un bot trabaja con la información de <tu nombre>. Todo lo del LEEME principal sigue valiendo; esto suma reglas para que los bots no se pisen.
 

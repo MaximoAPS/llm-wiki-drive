@@ -1,5 +1,7 @@
 # Los scripts de Google Apps Script
 
+Son para Google Drive. Para OneDrive (o cualquier carpeta sincronizada) están `scripts/local/instalar.js` y `scripts/local/revisar.js`, que hacen lo mismo desde tu computadora: ver [onedrive.md](onedrive.md).
+
 Tres archivos en `scripts/apps-script/`, que se pegan en un mismo proyecto de [script.google.com](https://script.google.com):
 
 | Archivo | Qué hace |

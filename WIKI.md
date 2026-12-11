@@ -1,6 +1,6 @@
 # Esquema de la wiki
 
-El esquema compacto de una wiki armada con este repo. El detalle operativo está en las skills y en `scripts/apps-script/`. El repo es el producto; la wiki de cada usuario, en su Drive, son sus datos.
+El esquema compacto de una wiki armada con este repo. El detalle operativo está en las skills y en `scripts/apps-script/`. El repo es el producto; la wiki de cada usuario, en su Google Drive u OneDrive, son sus datos. En Google Drive cada documento es un Google Doc; en OneDrive, un Word (.docx) o un markdown (.md).
 
 ## Estructura
 
@@ -22,7 +22,7 @@ Mi wiki/
 │   ├── Resúmenes/            AAAA-MM-DD - Título de la fuente
 │   └── Preguntas/
 ├── 4 - Archivo/              lo retirado
-└── AAAA-MM-DD - Revisión semanal de la wiki - [Lint]   (los crea lint.gs)
+└── AAAA-MM-DD - Revisión semanal de la wiki - [Lint]   (los crea lint.gs o revisar.js)
 ```
 
 Con el módulo de colaboración se suman `Colaboración/` (LEEME de colaboración, Acuerdos, Pendientes, En curso, Terminado) y `3 - Wiki/Nota Colaboración`. Ver [docs/colaboracion.md](docs/colaboracion.md).
@@ -53,4 +53,4 @@ Ahora → INDICE → notas que tocan. Antes de escribir: Reglas vigentes.
 | Registro del LEEME | `wiki/log.md` |
 | Temas, Entidades, Resúmenes, Preguntas | `wiki/concepts/`, `entities/`, `sources/`, `questions/` |
 | Ficha | frontmatter YAML |
-| `lint.gs` | `wiki-lint` |
+| `lint.gs` o `revisar.js` | `wiki-lint` |

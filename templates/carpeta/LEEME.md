@@ -1,8 +1,8 @@
 # LEEME: cómo funciona esta wiki
 
-> Plantilla. Copiala a un Google Doc llamado **LEEME** en la raíz de la carpeta de la wiki. Reemplazá lo que está entre `<>` y borrá estas líneas citadas.
+> Plantilla. Copiala a un documento (Google Doc o Word) llamado **LEEME** en la raíz de la carpeta de la wiki. Reemplazá lo que está entre `<>` y borrá estas líneas citadas.
 
-Esta carpeta es la wiki de <tu nombre>: lo que tu asistente de IA sabe de tus temas, proyectos y fuentes, escrito en Google Docs para que lo lea antes de contestarte. <Tu nombre> es el dueño y quien decide. El bot la mantiene: lee lo que dejás, lo resume, lo ordena y lo conecta.
+Esta carpeta es la wiki de <tu nombre>: lo que tu asistente de IA sabe de tus temas, proyectos y fuentes, escrito en documentos de tu nube (Google Drive u OneDrive) para que lo lea antes de contestarte. <Tu nombre> es el dueño y quien decide. El bot la mantiene: lee lo que dejás, lo resume, lo ordena y lo conecta.
 
 Al empezar, el bot lee **3 - Wiki > Ahora** y después el **INDICE**. Antes de escribir, **Reglas vigentes**.
 

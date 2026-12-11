@@ -1,11 +1,11 @@
 ---
 name: wiki-lint
-description: "Revisar la salud de la wiki en Google Drive: notas demasiado largas, fichas incompletas, notas sin verificar o viejas, notas que faltan en el INDICE, links rotos, títulos repetidos y notas huérfanas. Lee el informe del script de Apps Script o hace los mismos chequeos a mano. Disparadores: lint, revisión semanal, revisá la wiki, links rotos, salud de la wiki."
+description: "Revisar la salud de la wiki en Google Drive u OneDrive: notas demasiado largas, fichas incompletas, notas sin verificar o viejas, notas que faltan en el INDICE, links rotos, títulos repetidos y notas huérfanas. Lee el informe del script de Apps Script o hace los mismos chequeos a mano. Disparadores: lint, revisión semanal, revisá la wiki, links rotos, salud de la wiki."
 ---
 
 # Revisar la salud de la wiki
 
-El chequeo lo hace el script `scripts/apps-script/lint.gs`, que corre solo una vez por semana y deja en la raíz de la wiki un doc `AAAA-MM-DD - Revisión semanal de la wiki - [Lint]`. Esta skill lee ese informe, confirma cada hallazgo y arregla lo que corresponde.
+El chequeo lo hace un script que corre una vez por semana (`scripts/apps-script/lint.gs` en Google Drive, `scripts/local/revisar.js` en OneDrive) y deja en la raíz de la wiki un doc `AAAA-MM-DD - Revisión semanal de la wiki - [Lint]`. Esta skill lee ese informe, confirma cada hallazgo y arregla lo que corresponde.
 
 ## Con el script instalado
 

@@ -1,6 +1,6 @@
 # INDICE
 
-> Plantilla. Copiala a un Google Doc llamado **INDICE** dentro de **3 - Wiki**. Reemplazá lo que está entre `<>` y borrá estas líneas citadas.
+> Plantilla. Copiala a un documento (Google Doc o Word) llamado **INDICE** dentro de **3 - Wiki**. Reemplazá lo que está entre `<>` y borrá estas líneas citadas.
 
 Estado: vigente
 Actualizada: <DD/MM/AAAA> (<qué cambió>, <HH:MM>, hora de <zona>)
