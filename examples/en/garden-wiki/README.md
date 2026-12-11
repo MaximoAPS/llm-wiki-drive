@@ -36,5 +36,5 @@ At the start, the bot reads **3 - Wiki > Now** and then the **INDEX**. Before wr
 - 2026-03-05 23:40 (UTC) - [Assistant] - Ana corrected my watering time; logged it - Lessons
 - 2026-03-12 21:30 (UTC) - [Assistant] - Saved the answer on sowing fava beans - When to sow fava beans
 - 2026-03-15 13:05 (UTC) - [Assistant] - Ana decided to water three times a week; updated the note - Watering
-- 2026-03-16 12:00 (UTC) - [Assistant] - Weekly harvest of Lessons - Current rules
+- 2026-03-16 12:00 (UTC) - [Assistant] - Weekly harvest of Lessons (2 rule, 0 skill, 0 measure, 0 model) - Current rules
 - 2026-03-18 23:50 (UTC) - [Assistant] - Rewrote Now - Now
