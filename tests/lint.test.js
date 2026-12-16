@@ -105,3 +105,72 @@ test('checkNotes and reportMarkdown work in the wiki\'s language', () => {
   const s = L.reportMarkdown({ notes: es, findings: g }, ES, { signature: 'Lint', localTime: '15/01/2026 10:00', zone: 'UTC', utcTime: '2026-01-15 10:00' });
   assert.match(s.text, /## Faltan en el INDICE \(1\)/);
 });
+
+test('the report lists the most serious checks first, with their id and severity', () => {
+  const today = new Date(2026, 0, 15);
+  const notes = [
+    note('INDEX', '- Soil'),
+    note('Soil', 'Status: current\nUpdated: 2020-01-01\nVerified: 2026-01-10\nKeywords: soil\nSources: x\nMaintainer: [A]', 'Topics'),
+    note('Frost', 'Status: current\nUpdated: 2026-01-10\nVerified: 2026-01-10\nKeywords: frost\nSources: x\nMaintainer: [A]', 'Topics'),
+  ];
+  const f = L.checkNotes(notes, { lang: EN, today, maxWords: 1200, daysUpdated: 30, daysVerified: 60 });
+  const r = L.reportMarkdown({ notes, findings: f }, EN, { signature: 'Lint', localTime: 'x', zone: 'UTC', utcTime: '2026-01-15 10:00' });
+  const high = r.text.indexOf('## Missing from the INDEX (1) · severity high · missing-from-index');
+  const low = r.text.indexOf('## Not updated for a while (1) · severity low · stale');
+  assert.ok(high !== -1 && low !== -1 && high < low, r.text);
+  assert.match(r.text, /Health: 92\/100 \(no earlier review/);
+  assert.match(r.text, /Nothing found in: .*Broken links/);
+  assert.strictEqual(r.data.score, 92);
+  assert.strictEqual(r.data.counts['missing-from-index'], 1);
+  assert.strictEqual(r.data.findings[0].rule, 'missing-from-index');
+});
+
+test('accepted exceptions are read from Current rules and skipped', () => {
+  const rules = 'Current rules\nAccepted exceptions\nFindings the owner accepted.\n' +
+    'too-long: Soil — it has a table\n- *: Topics/Frost\n- stale: Gone note\n- <too-long>: <placeholder>';
+  const ex = L.parseExceptions(rules, EN);
+  assert.deepStrictEqual(ex.map(e => e.rule + '|' + e.target), ['too-long|Soil', '*|Topics/Frost', 'stale|Gone note']);
+  assert.deepStrictEqual(L.parseExceptions('no section here\ntoo-long: Soil', EN), []);
+
+  const soil = note('Soil', 'x', 'Topics');
+  const frost = note('Frost', 'x', 'Topics');
+  const f = { long: [{ note: soil, detail: '1500 words' }], stale: [{ note: frost, detail: '' }, { note: soil, detail: '' }] };
+  L.applyExceptions(f, ex);
+  assert.strictEqual(f.long.length, 0);
+  assert.deepStrictEqual(f.stale.map(i => i.note.title), ['Soil']);
+  assert.strictEqual(f.exceptions.skipped, 2);
+  assert.deepStrictEqual(f.exceptions.unused, ['stale: Gone note']);
+
+  const link = { brokenLinks: [{ note: soil, detail: 'https://example.org/x — responded 404' }] };
+  L.applyExceptions(link, L.parseExceptions('Accepted exceptions\nbroken-link: https://example.org/x — the page is gone on purpose', EN));
+  assert.strictEqual(link.brokenLinks.length, 0);
+});
+
+test('the data line survives being written as markdown and is read back for the next comparison', () => {
+  const soil = Object.assign(note('Soil [draft]', '**bold** `code`', 'Topics'), { links: ['a', 'b', 'c'] });
+  const notes = [note('INDICE', '- Soil [draft]'), soil];
+  const f = L.checkNotes(notes, { lang: ES, today: new Date(2026, 0, 15), maxWords: 1200, daysUpdated: 30, daysVerified: 60 });
+  const opts = { signature: 'Lint', localTime: 'x', zone: 'UTC', utcTime: '2026-01-15 10:00' };
+  const first = L.reportMarkdown({ notes, findings: f }, ES, opts);
+  const line = first.text.split('\n').find(l => l.startsWith('lint-data:'));
+  assert.strictEqual(require('../scripts/apps-script/install.gs').parseInline(line).text, line);
+  const previous = L.parseReportData(first.text);
+  assert.strictEqual(previous.linkCounts['Topics/Soil [draft]'], 3);
+
+  soil.links = ['a'];
+  const g = L.checkNotes(notes, { lang: ES, today: new Date(2026, 0, 22), maxWords: 1200, daysUpdated: 30, daysVerified: 60 });
+  L.checkLinksLost(g, notes, previous, ES);
+  assert.strictEqual(g.linksLost[0].detail, 'tenía 3 links en la revisión anterior, ahora 1');
+  const second = L.reportMarkdown({ notes, findings: g, previous }, ES, opts);
+  assert.match(second.text, /## Notas que perdieron links \(1, antes 0\) · gravedad media · links-lost/);
+  assert.match(second.text, /Salud: \d+\/100 \(revisión anterior: \d+, -2\)/);
+  assert.strictEqual(L.parseReportData('nothing'), null);
+  assert.strictEqual(L.parseReportData('lint-data: {broken'), null);
+});
+
+test('compactData drops details first to fit a size limit', () => {
+  const data = { score: 90, findings: [{ detail: 'x'.repeat(500) }], linkCounts: { a: 1 } };
+  assert.strictEqual(JSON.parse(L.compactData(data, 10000)).findings.length, 1);
+  const small = JSON.parse(L.compactData(data, 100));
+  assert.deepStrictEqual([small.findings.length, small.linkCounts.a], [0, 1]);
+});

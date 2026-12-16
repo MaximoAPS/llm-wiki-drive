@@ -113,3 +113,27 @@ test('review finds what is missing in a Word wiki, in Spanish', async () => {
     assert.ok(r.notes.length >= 10);
   });
 });
+
+test('review compares with the last report and skips accepted exceptions', async () => {
+  const dir = tmp();
+  const { wiki } = install({ target: dir, format: 'md', language: 'es' });
+  const notePath = path.join(wiki, '3 - Wiki', 'Temas', 'Suelo.md');
+  fs.writeFileSync(notePath, 'Estado: vigente\nActualizada: 01/01/2020\nFuentes: https://example.org/a https://example.org/b\n');
+  const day1 = new Date(2026, 0, 15);
+  const first = await review(wiki, {}, day1);
+  assert.strictEqual(first.previous, null);
+  fs.writeFileSync(path.join(wiki, '2026-01-15 - Revisión semanal de la wiki - [Lint].md'), report(first, {}, day1).text);
+
+  fs.writeFileSync(notePath, 'Estado: vigente\nActualizada: 01/01/2020\nFuentes: https://example.org/a\n');
+  const rules = path.join(wiki, '3 - Wiki', 'Reglas vigentes.md');
+  fs.appendFileSync(rules, '\n- stale: Suelo — es una nota de referencia\n');
+  const day2 = new Date(2026, 0, 22);
+  const second = await review(wiki, {}, day2);
+  assert.ok(second.previous && typeof second.previous.score === 'number');
+  assert.deepStrictEqual(titles(second.findings.linksLost), ['Suelo']);
+  assert.ok(!titles(second.findings.stale).includes('Suelo'));
+  assert.ok(second.findings.exceptions.skipped >= 1);
+  const text = report(second, {}, day2).text;
+  assert.match(text, /revisión anterior: \d+/);
+  assert.match(text, /Excepciones aceptadas salteadas: \d+ \(están en «Reglas vigentes»\)/);
+});

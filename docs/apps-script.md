@@ -29,8 +29,24 @@ It works out the wiki's language from its document names (INDEX or INDICE) and w
 | Broken links to Drive | Doc deleted, in the trash or without access |
 | Broken links to the web | `CHECK_EXTERNAL_LINKS`, up to `MAX_EXTERNAL_LINKS` per run |
 | Repeated titles | — |
+| Notes that lost links since the last review | — |
 
 The Note template is left out of the header and INDEX checks.
+
+### How the report reads
+
+- **Check ids and severity.** Each check has a fixed id, the same in every language, and a severity. The report lists high first, then medium, then low; checks with nothing to report go in one line at the end.
+
+  | Severity | Checks |
+  |---|---|
+  | high | `broken-link`, `missing-from-index`, `unreadable` (OneDrive only) |
+  | medium | `links-lost`, `archived-in-wiki`, `incomplete-header`, `not-verified`, `duplicate-title` |
+  | low | `too-long`, `stale`, `unchecked-link` |
+
+- **Health score.** 100 minus 5 points per high finding, 2 per medium and 1 per low, never below 0, with the change since the last review. Each section also says how many it had last time.
+- **Accepted exceptions.** A finding the owner decided is fine (a long note with a table, a page that is gone on purpose) goes in the **Accepted exceptions** section at the end of Current rules (Reglas vigentes), one line each: `<check id>: <note title or link> — <why>`. `*` accepts every check for that note. The review skips them and only says how many it skipped, and lists exceptions that no longer match anything. To read them from another document, set `EXCEPTIONS_DOC` in `CONFIG`.
+- **Data for bots.** The report ends with a `lint-data:` line: the same findings as JSON (check id, severity, note, detail), the score and the number of links in each note. Other bots read it instead of parsing the text.
+- **Last review.** The script keeps the last review's data in the project's script properties (`LINT_DATA_Lint`), so the comparison works even if someone moves the old reports. The first run after updating has nothing to compare with.
 
 ## Permissions it asks for
 

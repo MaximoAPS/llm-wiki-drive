@@ -26,3 +26,9 @@ Cada regla lleva la fecha de la lección de donde sale. Si una lección se repit
 ## Duplicados y reemplazos
 
 - <Qué entradas de Aprendizajes se juntaron en una sola regla, o cuáles quedaron reemplazadas.>
+
+## Excepciones aceptadas
+
+Hallazgos de la revisión semanal que el dueño ya aceptó: el script los saltea y el informe solo dice cuántos. Una línea por excepción: `<chequeo>: <título de la nota o link> — <por qué>`. Los chequeos son: broken-link, missing-from-index, links-lost, archived-in-wiki, incomplete-header, not-verified, duplicate-title, too-long, stale, unchecked-link; `*` acepta todos para esa nota. Esta sección va última.
+
+- <too-long>: <Nota con una tabla larga> — <la tabla no se puede partir>

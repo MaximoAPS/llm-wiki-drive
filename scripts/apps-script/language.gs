@@ -19,6 +19,8 @@ const LANGUAGES = {
     archiveFolder: '4 - Archive',
     readme: 'README',
     index: 'INDEX',
+    rulesDoc: 'Current rules',
+    exceptionsHeading: 'Accepted exceptions',
     excluded: ['Note template'],
     fields: {
       status: 'Status',
@@ -48,6 +50,18 @@ const LANGUAGES = {
       updatedAgo: d => 'updated ' + d + ' days ago',
       moveToArchive: archive => 'move to ' + archive,
       sameTitle: n => n + ' documents with this title',
+      linksLost: (before, now) => 'had ' + before + ' links in the last review, now ' + now,
+      severity: { high: 'high', medium: 'medium', low: 'low' },
+      severityLabel: 'severity',
+      before: n => 'was ' + n,
+      health: (score, prev) => 'Health: ' + score + '/100' +
+        (prev === null ? ' (no earlier review to compare with).' : ' (last review: ' + prev + ', ' + (score - prev >= 0 ? '+' : '') + (score - prev) + ').'),
+      healthHow: 'It starts at 100 and loses 5 points per high finding, 2 per medium and 1 per low.',
+      exceptions: (skipped, doc) => 'Accepted exceptions skipped: ' + skipped + ' (they are listed in "' + doc + '").',
+      unusedExceptions: list => 'Exceptions that no longer match anything (they can be removed): ' + list + '.',
+      clean: list => 'Nothing found in: ' + list + '.',
+      dataHeading: 'Data for bots',
+      dataNote: 'The same findings as one line of JSON, so other bots can read them without parsing the text above.',
       sections: {
         long: ['Notes that are too long', 'Split it into smaller notes that link to each other.'],
         incompleteHeader: ['Incomplete headers', 'Fill in the header as in the Note template.'],
@@ -59,6 +73,7 @@ const LANGUAGES = {
         uncheckedLinks: ['Links I could not check', 'Check them by hand.'],
         duplicates: ['Repeated titles', 'Merge or rename.'],
         unreadable: ['Documents I could not open', 'Open them in Word, save them again or convert them to .docx.'],
+        linksLost: ['Notes that lost links', 'Check that no source was dropped by mistake in the last edit; put it back or say in the note why it went.'],
       },
       links: {
         trashed: 'it is in the trash',
@@ -87,6 +102,8 @@ const LANGUAGES = {
     archiveFolder: '4 - Archivo',
     readme: 'LEEME',
     index: 'INDICE',
+    rulesDoc: 'Reglas vigentes',
+    exceptionsHeading: 'Excepciones aceptadas',
     excluded: ['Plantilla de nota'],
     fields: {
       status: 'Estado',
@@ -116,6 +133,18 @@ const LANGUAGES = {
       updatedAgo: d => 'actualizada hace ' + d + ' días',
       moveToArchive: archive => 'mover a ' + archive,
       sameTitle: n => n + ' documentos con este título',
+      linksLost: (before, now) => 'tenía ' + before + ' links en la revisión anterior, ahora ' + now,
+      severity: { high: 'alta', medium: 'media', low: 'baja' },
+      severityLabel: 'gravedad',
+      before: n => 'antes ' + n,
+      health: (score, prev) => 'Salud: ' + score + '/100' +
+        (prev === null ? ' (no hay revisión anterior para comparar).' : ' (revisión anterior: ' + prev + ', ' + (score - prev >= 0 ? '+' : '') + (score - prev) + ').'),
+      healthHow: 'Arranca en 100 y resta 5 puntos por hallazgo de gravedad alta, 2 por media y 1 por baja.',
+      exceptions: (skipped, doc) => 'Excepciones aceptadas salteadas: ' + skipped + ' (están en «' + doc + '»).',
+      unusedExceptions: list => 'Excepciones que ya no coinciden con nada (se pueden borrar): ' + list + '.',
+      clean: list => 'Sin hallazgos en: ' + list + '.',
+      dataHeading: 'Datos para bots',
+      dataNote: 'Los mismos hallazgos en una línea de JSON, para que otros bots los lean sin interpretar el texto de arriba.',
       sections: {
         long: ['Notas demasiado largas', 'Partirla en notas más chicas, linkeadas entre sí.'],
         incompleteHeader: ['Fichas incompletas', 'Completar la ficha según la Plantilla de nota.'],
@@ -127,6 +156,7 @@ const LANGUAGES = {
         uncheckedLinks: ['Links que no pude comprobar', 'Revisar a mano.'],
         duplicates: ['Títulos repetidos', 'Unificar o renombrar.'],
         unreadable: ['Documentos que no pude abrir', 'Abrirlos en Word, guardarlos de nuevo o pasarlos a .docx.'],
+        linksLost: ['Notas que perdieron links', 'Revisar que la última edición no haya sacado una fuente por error; volver a ponerla o decir en la nota por qué se fue.'],
       },
       links: {
         trashed: 'está en la papelera',
