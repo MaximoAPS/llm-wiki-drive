@@ -71,7 +71,7 @@ Try it once by hand:
 node scripts/local/review.js "C:\Users\<your user>\OneDrive\My wiki"
 ```
 
-It leaves a document `YYYY-MM-DD - Weekly wiki review - [Lint]` at the wiki's root, in the wiki's language, with the same checks as `lint.gs`: long notes, incomplete headers, notes not verified or stale, archived notes, notes missing from the INDEX, broken links and repeated titles. It doesn't edit any note. It also warns about any document it couldn't open.
+It leaves a document `YYYY-MM-DD - Weekly wiki review - [Lint]` at the wiki's root, in the wiki's language, with the same checks as `lint.gs`: long notes, incomplete headers, notes not verified or stale, archived notes, notes missing from the INDEX, broken links, repeated titles and notes that lost links since the last report. It doesn't edit any note. It also warns about any document it couldn't open. Like `lint.gs`, it orders the findings by severity, gives a health score compared with the last report it left at the wiki's root, skips the findings listed under Accepted exceptions in Current rules and ends with a `lint-data:` line of JSON for other bots (see [apps-script.md](apps-script.md#how-the-report-reads)).
 
 Options: `--external-links` also checks web pages, `--max-words N` changes the longest a note can be, `--format docx|md` picks the report's format, `--language en|es` forces the language and `--no-report` only prints it. OneDrive, SharePoint and Google links ask for a sign-in, so they aren't checked.
 

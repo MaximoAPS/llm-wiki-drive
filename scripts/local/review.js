@@ -19,6 +19,9 @@
  *   --external-links     also check web pages (makes requests to the internet)
  *   --format docx|md     report format (default: the one the wiki uses most)
  *   --no-report          only print the result
+ *
+ * Like lint.gs, it skips the findings listed under "Accepted exceptions" in
+ * Current rules, and compares with the last report it left at the wiki's root.
  */
 
 const fs = require('fs');
@@ -27,6 +30,7 @@ const { readDocx, markdownToDocx } = require('./docx');
 const { LANGUAGES, getLanguage, detectLanguage } = require('../apps-script/language.gs');
 const {
   checkNotes, addLinkFinding, linkResultFromStatus, reportMarkdown, reportName, countWords, extractUrls, isGoogle,
+  checkLinksLost, parseExceptions, applyExceptions, parseReportData, normalize,
 } = require('../apps-script/lint.gs');
 
 const CONFIG = {
@@ -165,7 +169,32 @@ async function review(root, config, today) {
       addLinkFinding(findings, note, url, r);
     }
   }
-  return { notes, findings, externalChecked, lang };
+
+  const previous = previousReportData(root, lang, config.SIGNATURE);
+  checkLinksLost(findings, notes, previous, lang);
+  const rulesNote = notes.find(n => !n.path && normalize(n.title) === normalize(lang.rulesDoc));
+  applyExceptions(findings, parseExceptions(rulesNote ? rulesNote.text : '', lang));
+  return { notes, findings, externalChecked, lang, previous };
+}
+
+/**
+ * The data of the most recent report this script left at the wiki's root
+ * ("YYYY-MM-DD - <report name> - [<signature>]"), or null.
+ */
+function previousReportData(root, lang, signature) {
+  const suffix = ' - ' + lang.text.reportName + ' - [' + signature + ']';
+  const reports = fs.readdirSync(root)
+    .filter(n => /^\d{4}-\d{2}-\d{2} - /.test(n) && /\.(docx|md)$/i.test(n) && n.replace(/\.(docx|md)$/i, '').endsWith(suffix))
+    .sort();
+  for (let i = reports.length - 1; i >= 0; i--) {
+    try {
+      const data = parseReportData(readNote(path.join(root, reports[i])).text);
+      if (data) return data;
+    } catch (e) {
+      // An unreadable report is skipped: the comparison is optional.
+    }
+  }
+  return null;
 }
 
 // ─── Report ─────────────────────────────────────────────────────────────────
@@ -189,6 +218,7 @@ function report(result, config, today) {
     localTime,
     zone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'local time',
     utcTime: today.toISOString().slice(0, 16).replace('T', ' '),
+    exceptionsDoc: result.lang.rulesDoc,
   });
 }
 
@@ -241,4 +271,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { review, report, readNotes, parseArgs, CONFIG };
+module.exports = { review, report, readNotes, parseArgs, previousReportData, CONFIG };

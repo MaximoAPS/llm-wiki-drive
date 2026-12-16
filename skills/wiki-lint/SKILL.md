@@ -9,14 +9,31 @@ The check is done by a script that runs once a week (`scripts/apps-script/lint.g
 
 Tell the owner what you found in their language, whatever language the report is in.
 
+## Two modes: review and fix
+
+- **Review** (the default, and always when the owner says "review", "check" or "how is the wiki"): you read the report and the notes and say what you found. You change nothing.
+- **Fix**: only when the owner asks you to fix, or a routine they set up says so. You fix what is mechanical and propose the rest.
+
+Before anything that changes the shape of the wiki (merging notes, splitting one, archiving, deleting, moving out of 3 - Wiki), write a five-line direction and wait for the owner's yes:
+
+```text
+What: <merge / split / archive> <notes>
+Why: <the finding, with its check id>
+What stays: <the facts and sources that are kept, and where>
+What goes: <what leaves the wiki, and where it ends up>
+How to undo: <document history, archive folder>
+```
+
 ## With the script installed
 
 1. Find the most recent report at the root of the wiki.
 2. If it is more than a week old, tell the owner the trigger may not be running.
-3. For each finding, open the note and confirm it. The script reads text; you can see whether a "broken link" is really a moved document, or whether a long note has a reason to be long.
-4. Fix what is mechanical: add a note to the INDEX, complete a header, replace a link that moved, split a long note.
-5. What only the owner decides (archiving a note, merging two, deleting something) goes to Now, under "What is still open".
-6. Log the review.
+3. Read the report in its order: the sections go from severity high to low, and each one names its check id (`broken-link`, `missing-from-index`, `links-lost`...). The first lines give the health score and its change since the last review. The last line, `lint-data:`, has the same findings as JSON: read it when you need the list without parsing the text.
+4. For each finding, open the note and confirm it. The script reads text; you can see whether a "broken link" is really a moved document, or whether a long note has a reason to be long.
+5. In fix mode, fix what is mechanical: add a note to the INDEX, complete a header, replace a link that moved, put back a source that a `links-lost` finding shows was dropped by mistake.
+6. What only the owner decides (archiving a note, merging two, splitting one, deleting something) goes to them as a five-line direction, and to Now, under "What is still open".
+7. When the owner says a finding is fine as it is, propose a line for **Accepted exceptions** at the end of Current rules: `<check id>: <note title or link> — <why>`. The script skips it from then on. Add it only with their yes. If the report says an exception no longer matches anything, propose removing it.
+8. Log the review.
 
 ## Without the script
 
@@ -32,6 +49,7 @@ Run the same checks by reading every document in 3 - Wiki and its subfolders:
 | INDEX | The note is not in the INDEX |
 | Links | A link to a document that won't open, is in the trash or returns an error |
 | Duplicates | Two notes with the same title or about the same thing |
+| Lost links | A note with fewer links than in the last review |
 | Orphans | A note no other note links to (you see this; the script does not check it) |
 
 The thresholds are changed in the script's `CONFIG` (or with options in `review.js`).
