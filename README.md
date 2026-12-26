@@ -6,7 +6,11 @@
 
 [![An example wiki drawn as a 3D garden. Someone asks "Which days do I water?", the notes Now, INDEX, Watering and Back garden light up in turn, and the answer appears.](docs/demo/garden-en.gif)](https://maximoaps.github.io/llm-wiki-drive/demo/#en)
 
-The example wiki, Ana's garden: each vegetable is a note and each stem a link. Ask something and the notes light up in the order the bot reads them. **[Try it in 3D](https://maximoaps.github.io/llm-wiki-drive/demo/#en)**, on your phone too.
+The example wiki, Ana's garden: each vegetable is a note and each stem a link. Ask something and the notes light up in the order the bot reads them. **[Try it in 3D](https://maximoaps.github.io/llm-wiki-drive/demo/#en)**, on your phone too, as a garden, a galaxy or plain dots.
+
+**It can be your own wiki.** Ask your bot to draw it, or run one command, and you get a private page with your notes in the style you choose. It shows titles, dates and links, not what the notes say: [how to draw yours](docs/graph.md).
+
+![The example wiki in the three styles: garden, galaxy and plain](docs/demo/styles-en.jpg)
 
 If you use an AI assistant (Claude, ChatGPT, Gemini, Grok, Copilot or your own) with access to your Google Drive or OneDrive, this repo gives it an organized place to keep what it learns from your documents. It reads each source once, summarizes it and folds it into notes by topic. When you ask something, it answers from there and says where each fact comes from.
 
@@ -80,7 +84,7 @@ flowchart LR
 
 | Path | What it is for |
 |---|---|
-| [`skills/`](skills/) | Ten Agent Skills: [`wiki`](skills/wiki/SKILL.md) (the entry point, with its [references](skills/wiki/references/)), `wiki-ingest`, [`wiki-correct`](skills/wiki-correct/SKILL.md), `wiki-query`, `save`, `wiki-lint`, `wiki-now`, `wiki-harvest`, `wiki-map` and `wiki-coordinate` (from the optional module) |
+| [`skills/`](skills/) | Eleven Agent Skills: [`wiki`](skills/wiki/SKILL.md) (the entry point, with its [references](skills/wiki/references/)), `wiki-ingest`, [`wiki-correct`](skills/wiki-correct/SKILL.md), `wiki-query`, `save`, `wiki-lint`, `wiki-now`, `wiki-harvest`, `wiki-map`, [`wiki-graph`](skills/wiki-graph/SKILL.md) and `wiki-coordinate` (from the optional module) |
 | [`agents/`](agents/) | Three read-only agents for Claude Code: verifier, wiki-lint and wiki-ingest |
 | [`templates/en/`](templates/en/) | The empty wiki (`base/`) and the optional module for several bots (`collaboration/`), with English names |
 | [`templates/es/`](templates/es/) | The same, with Spanish names |
@@ -88,11 +92,12 @@ flowchart LR
 | [`examples/es/`](examples/es/) | The same examples in Spanish |
 | [`scripts/apps-script/`](scripts/apps-script/) | Google Drive: `install.gs` builds the wiki; `lint.gs` runs the weekly review |
 | [`scripts/local/`](scripts/local/) | OneDrive (or any synced folder): `install.js` builds the wiki in Word or markdown; `review.js` runs the weekly review; `test-questions.js` checks a bot's answers |
-| [`docs/`](docs/) | Install on [Google Drive](docs/install.md) and on [OneDrive](docs/onedrive.md), [methodology](docs/methodology.md), [migration](docs/migration.md), [scripts](docs/apps-script.md), [short instructions](docs/short-instructions.md), [test questions](docs/test-questions.md) and [collaboration](docs/collaboration.md) |
+| [`scripts/graph/`](scripts/graph/) | `draw.js` draws your wiki in 3D, in one private page |
+| [`docs/`](docs/) | Install on [Google Drive](docs/install.md) and on [OneDrive](docs/onedrive.md), [methodology](docs/methodology.md), [migration](docs/migration.md), [scripts](docs/apps-script.md), [short instructions](docs/short-instructions.md), [test questions](docs/test-questions.md), [your wiki in 3D](docs/graph.md) and [collaboration](docs/collaboration.md) |
 | [`AGENTS.md`](AGENTS.md), [`WIKI.md`](WIKI.md) | Instructions for any agent and the wiki's compact schema |
 | [`GEMINI.md`](GEMINI.md), [`CHATGPT.md`](CHATGPT.md), [`GROK.md`](GROK.md), [`COPILOT.md`](COPILOT.md) | How to connect each bot |
 | [`.claude-plugin/`](.claude-plugin/) | Manifest to install it as a Claude Code plugin |
-| [`docs/demo/`](docs/demo/) | The 3D garden above: a page without libraries, with made-up notes. It illustrates the idea; the bot doesn't need it |
+| [`docs/demo/`](docs/demo/) | The 3D garden above, drawn with `scripts/graph/` and made-up notes |
 | [`tests/`](tests/) | Tests for the scripts (`make test`) |
 
 ## Getting started

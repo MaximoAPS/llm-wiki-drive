@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="<!--LANG-->" data-style="<!--STYLE-->">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--TITLE--></title>
+<!--HEAD-->
+<style>
+:root{color-scheme:light;--ink:#163020;--soft:#3d5a47;--paper:#fbfdf8;--line:#c3d5c1;--go:#b3261a;--sky:#c4dac6;--ask:#163020;--on:#1c76be;--hover:#e6f0e3;--focus:#0f5c9c}
+[data-style=galaxy]{color-scheme:dark;--ink:#e6edfb;--soft:#aebbd8;--paper:#121a33;--line:#34426a;--go:#ff9a80;--sky:#0a1023;--ask:#1d2a50;--on:#2f6fd0;--hover:#1c2747;--focus:#9cc4ff}
+[data-style=plain]{--ink:#1e222a;--soft:#555c68;--paper:#fff;--line:#d3d6da;--go:#b3261a;--sky:#f8f8f6;--ask:#1e222a;--on:#1c68c4;--hover:#eef1f5;--focus:#1c68c4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--sky);color:var(--ink);font:16px/1.45 ui-rounded,"SF Pro Rounded",Nunito,system-ui,"Segoe UI",Roboto,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+canvas:active{cursor:grabbing}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{position:fixed;top:0;left:0;right:0;padding:16px 16px 0;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+header>*{pointer-events:auto}
+h1{margin:0;font-size:clamp(24px,4.2vw,38px);line-height:1.05;letter-spacing:-.01em}
+header p{margin:6px 0 0;max-width:34ch;color:var(--soft)}
+#language{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--paper)}
+#types{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;color:var(--soft);max-width:420px}
+#types li{display:flex;align-items:center;gap:6px}
+#types i{width:11px;height:11px;border-radius:50%}
+#styles{display:inline-flex;margin:10px 0 0;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--paper);overflow:hidden}
+#styles button{min-height:44px;padding:0 14px;border:0;background:none}
+#styles button[aria-pressed=true]{background:var(--ask);color:#fff;font-weight:600}
+#styles button:focus-visible{outline-offset:-4px}
+#open-note{display:inline-flex;align-items:center;min-height:44px;color:var(--focus);font-weight:600}
+#find{width:calc(100% - 40px);margin:12px 20px 0;min-height:44px;padding:0 14px;font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--sky);color:inherit}
+footer{position:fixed;left:0;right:0;bottom:0;padding:0 0 max(12px,env(safe-area-inset-bottom));pointer-events:none}
+footer>*{pointer-events:auto}
+#card{margin:0 16px 12px;padding:14px 52px 14px 16px;background:var(--paper);border-radius:16px;box-shadow:0 6px 24px rgba(30,60,36,.18);max-width:460px;position:relative}
+#card h2{margin:0 0 4px;font-size:18px;line-height:1.25}
+#card p{margin:0}
+#card .meta{margin-top:6px;font-size:14px;color:var(--soft)}
+#card .due{color:var(--go);font-weight:700}
+#close{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;font-size:22px;line-height:1}
+#ask{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:none}
+#ask::-webkit-scrollbar{display:none}
+#ask button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:24px;background:var(--ask);color:#fff;font-weight:600}
+#ask button[aria-pressed=true]{background:var(--on)}
+.more{margin:0 16px;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;font-size:14px;color:var(--ink)}
+.more a,.more button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:min(80vh,680px);color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:rgba(20,44,28,.45)}
+dialog form{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+dialog h2{margin:0;font-size:20px}
+dialog form button{min-height:44px;padding:0 14px;border:0;background:none;text-decoration:underline}
+dialog h3{margin:16px 20px 2px;font-size:15px;color:var(--soft)}
+dialog ul{list-style:none;margin:0;padding:0 12px 8px}
+dialog li button{width:100%;min-height:44px;padding:8px;border:0;border-radius:10px;background:none;text-align:start}
+dialog li button:hover{background:var(--hover)}
+dialog li span{display:block;font-size:14px;color:var(--soft)}
+[hidden]{display:none!important}
+@media(min-width:760px){header{padding:28px 32px 0}#card,.more{margin-left:32px}#ask{padding-inline:32px;flex-wrap:wrap}}
+@media(max-height:560px){#types,header p{display:none}}
+</style>
+</head>
+<body>
+<canvas id="graph" tabindex="0" role="img"></canvas>
+<header>
+  <div>
+    <h1 data-t="title"></h1>
+    <p data-t="intro"></p>
+    <ul id="types"></ul>
+    <div id="styles" role="group"></div>
+  </div>
+  <button id="language" type="button"></button>
+</header>
+<footer>
+  <section id="card" aria-live="polite" hidden>
+    <h2></h2><p></p><p class="meta"></p><a id="open-note" target="_blank" rel="noopener" data-t="open"></a>
+    <button id="close" type="button">×</button>
+  </section>
+  <div id="ask"></div>
+  <div class="more">
+    <button id="open-list" type="button" data-t="list"></button>
+    <a id="repo" href="https://github.com/MaximoAPS/llm-wiki-drive" data-t="repo"></a>
+    <span data-t="about"></span>
+  </div>
+</footer>
+<dialog id="list" aria-labelledby="list-title">
+  <form method="dialog"><h2 id="list-title" data-t="list"></h2><button data-t="back"></button></form>
+  <input id="find" type="search">
+  <div id="notes"></div>
+</dialog>
+<script>
+/*WIKI*/
+</script>
+<script>
+/*GRAPH*/
+</script>
+<script>
+{
+  // Texts in every language the page knows. WIKI.text, by language, replaces or adds to them.
+  const TEXT = {
+    en: {
+      intro: { garden: 'Each vegetable is a note. Each stem is a link.', galaxy: 'Each star is a note. Each line is a link.', plain: 'Each dot is a note. Each line is a link.' },
+      styles: { garden: 'Garden', galaxy: 'Galaxy', plain: 'Plain', label: 'Style' },
+      list: 'All the notes', find: 'Search by title', repo: 'Make your own wiki', back: 'Close', open: 'Open the note',
+      links: k => (k === 1 ? '1 link' : k + ' links'), review: d => 'Review by ' + d, due: d => 'Review date was ' + d,
+      unverified: 'Not verified', read: 'The bot reads: ',
+      types: { topic: ['Topic', 'Topics'], entity: ['Entity', 'Entities'], summary: ['Summary', 'Summaries'], question: ['Question', 'Questions'], base: ['Base page', 'Base pages'] },
+      canvas: n => 'A 3D graph of ' + n + ' notes. Drag to turn it, pinch to zoom and tap a note to open it. The same notes are under "All the notes".',
+    },
+    es: {
+      intro: { garden: 'Cada verdura es una nota. Cada tallo, un enlace.', galaxy: 'Cada estrella es una nota. Cada línea, un enlace.', plain: 'Cada punto es una nota. Cada línea, un enlace.' },
+      styles: { garden: 'Huerta', galaxy: 'Galaxia', plain: 'Sobrio', label: 'Estilo' },
+      list: 'Todas las notas', find: 'Buscar por título', repo: 'Armá tu propia wiki', back: 'Cerrar', open: 'Abrir la nota',
+      links: k => (k === 1 ? '1 enlace' : k + ' enlaces'), review: d => 'Revisar antes del ' + d, due: d => 'Había que revisarla el ' + d,
+      unverified: 'Sin verificar', read: 'El bot lee: ',
+      types: { topic: ['Tema', 'Temas'], entity: ['Entidad', 'Entidades'], summary: ['Resumen', 'Resúmenes'], question: ['Pregunta', 'Preguntas'], base: ['Página base', 'Páginas base'] },
+      canvas: n => 'Un grafo en 3D de ' + n + ' notas. Arrastrá para girarlo, acercá con dos dedos y tocá una nota para abrirla. Las mismas notas están en «Todas las notas».',
+    },
+  };
+  const NAMES = { en: 'English', es: 'Español' };
+  const $ = s => document.querySelector(s);
+  const canvas = $('#graph');
+  const ctx = canvas.getContext('2d');
+  const card = $('#card');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NOTES = WIKI.notes;
+  const saved = key => { try { return localStorage.getItem(key); } catch (e) { return null; /* private mode */ } };
+  const save = (key, value) => { try { localStorage.setItem(key, value); } catch (e) { /* private mode */ } };
+  // The address can say the language, the style or both: #es, #galaxy, #es-galaxy.
+  const asked = location.hash.slice(1).split('-');
+  const pick = (options, ...wanted) => wanted.find(x => options.includes(x)) || options[0];
+  let lang = pick(WIKI.languages, ...asked, saved('wiki-graph-language'), (navigator.language || '').slice(0, 2).toLowerCase());
+  let style = pick(Object.keys(STYLES), ...asked, saved('wiki-graph-style'), WIKI.style);
+  const t = () => Object.assign({}, TEXT[lang], (WIKI.text || {})[lang]);
+  const say = x => (x && typeof x === 'object' ? x[lang] : x) || '';
+  const short = x => (x.length > 36 ? x.slice(0, 34).replace(/\s+\S*$/, '') + '…' : x);
+  let open = null; // what the card shows: { note } or { question }
+
+  const graph = new WikiGraph(NOTES, { title: note => short(say(note.title)), style, still });
+  const byId = Object.fromEntries(NOTES.map(x => [x.id, x]));
+  const date = iso => new Date(iso + 'T12:00').toLocaleDateString(lang === 'es' ? 'es-AR' : 'en-US', { day: 'numeric', month: 'long' });
+
+  function measure() {
+    const w = innerWidth;
+    const h = innerHeight;
+    const wide = w >= 760;
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    // Changing the size of a canvas erases it, so only when it did change.
+    if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
+      canvas.width = Math.round(w * ratio);
+      canvas.height = Math.round(h * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    // The garden uses the space the texts leave free.
+    graph.resize({
+      w, h, left: wide ? w * 0.2 : 0, right: 0,
+      top: wide ? 40 : $('header').getBoundingClientRect().bottom * 0.72,
+      bottom: wide ? 110 : innerHeight - $('footer').getBoundingClientRect().top - 24,
+    });
+    wake();
+  }
+
+  // Draws only while something moves, and never in a hidden tab.
+  let last = 0;
+  let pending = 0;
+  let awakeUntil = 0;
+  function wake(ms) {
+    awakeUntil = Math.max(awakeUntil, performance.now() + (ms || 1500));
+    if (!pending) { last = 0; pending = requestAnimationFrame(loop); }
+  }
+  function loop(now) {
+    pending = 0;
+    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016;
+    last = now;
+    graph.tick(dt);
+    graph.draw(ctx);
+    if (!document.hidden && (!still || now < awakeUntil)) pending = requestAnimationFrame(loop);
+  }
+
+  function show() {
+    card.hidden = !open;
+    document.querySelectorAll('#ask button').forEach(b => b.setAttribute('aria-pressed', String(!!open && open.question === b.dataset.id)));
+    if (open) {
+      const [body, meta] = card.querySelectorAll('p');
+      const text = t();
+      const link = $('#open-note');
+      link.hidden = true;
+      let due = false;
+      if (open.note) {
+        const note = byId[open.note];
+        const type = text.types[note.type][0];
+        const late = !!note.reviewBy && note.reviewBy <= WIKI.today;
+        const warning = say(note.why) || (note.unverified ? text.unverified : '');
+        due = late || !!warning;
+        card.querySelector('h2').textContent = say(note.title);
+        body.textContent = say(note.line) || [type, note.by, note.date ? date(note.date) : ''].filter(Boolean).join(' · ');
+        meta.textContent = [
+          note.line ? type : '', text.links(graph.degree[graph.index[note.id]]), warning,
+          note.reviewBy && !note.why ? text[late ? 'due' : 'review'](date(note.reviewBy)) : '',
+        ].filter(Boolean).join(' · ');
+        if (/^https:/.test(note.url || '')) { link.href = note.url; link.hidden = false; }
+      } else {
+        const q = WIKI.questions.find(x => x.id === open.question);
+        card.querySelector('h2').textContent = say(q.ask);
+        body.textContent = say(q.answer);
+        meta.textContent = q.path ? text.read + q.path.map(id => say(byId[id].title)).join(' → ') : '';
+      }
+      meta.classList.toggle('due', due);
+    }
+    measure();
+  }
+
+  function openNote(id) { open = { note: id }; graph.select(id); graph.spin = 0.25; show(); wake(); }
+  function ask(id) {
+    const q = WIKI.questions.find(x => x.id === id);
+    open = { question: id };
+    if (q.path) graph.walk(q.path); else graph.mark(q.marks);
+    graph.spin = 0.25;
+    show();
+    wake();
+  }
+  function close() { open = null; graph.clear(); graph.spin = 1; show(); }
+
+  function write() {
+    const text = t();
+    const other = WIKI.languages.find(x => x !== lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.style = style;
+    document.title = text.docTitle || text.title;
+    document.querySelectorAll('[data-t]').forEach(el => {
+      const value = text[el.dataset.t] || '';
+      el.textContent = typeof value === 'object' ? value[style] : value;
+    });
+    $('#language').hidden = !other;
+    $('#language').textContent = NAMES[other] || '';
+    $('#language').lang = other || lang;
+    $('#repo').hidden = !WIKI.repo;
+    $('#close').setAttribute('aria-label', text.back);
+    $('#find').placeholder = text.find;
+    $('#find').setAttribute('aria-label', text.find);
+    $('#styles').setAttribute('aria-label', text.styles.label);
+    canvas.setAttribute('aria-label', text.canvas(NOTES.length));
+    const el = (tag, content, props) => Object.assign(document.createElement(tag), { textContent: content }, props);
+    const used = Object.keys(text.types).filter(k => NOTES.some(x => x.type === k));
+    $('#types').replaceChildren(...used.map(k => {
+      const li = el('li', '');
+      const dot = el('i', '');
+      dot.style.background = 'rgb(' + STYLES[style].palette[k] + ')';
+      li.append(dot, text.types[k][1]);
+      return li;
+    }));
+    $('#styles').replaceChildren(...Object.keys(STYLES).map(k => {
+      const b = el('button', text.styles[k], { type: 'button', onclick: () => { restyle(k); [...$('#styles').children].find(x => x.dataset.id === k).focus(); } });
+      b.dataset.id = k;
+      b.setAttribute('aria-pressed', String(k === style));
+      return b;
+    }));
+    $('#ask').replaceChildren(...WIKI.questions.map(q => {
+      const b = el('button', say(q.ask), { type: 'button', onclick: () => ask(q.id) });
+      b.dataset.id = q.id;
+      return b;
+    }));
+    $('#notes').replaceChildren(...used.map(k => {
+      const part = el('section', '');
+      const ul = el('ul', '');
+      NOTES.filter(x => x.type === k).forEach(x => {
+        const b = el('button', say(x.title), { type: 'button', onclick: () => { $('#list').close(); openNote(x.id); canvas.focus(); } });
+        const under = say(x.line) || [x.by, x.date ? date(x.date) : ''].filter(Boolean).join(' · ');
+        if (under) b.append(el('span', under));
+        const li = el('li', '');
+        li.append(b);
+        ul.append(li);
+      });
+      part.append(el('h3', text.types[k][1]), ul);
+      return part;
+    }));
+    filter();
+    show();
+  }
+
+  function restyle(name) {
+    style = name;
+    save('wiki-graph-style', style);
+    graph.setStyle(style);
+    write();
+  }
+
+  /** Hides from the list the titles that don't have what was typed. */
+  function filter() {
+    const plain = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const wanted = plain($('#find').value.trim());
+    document.querySelectorAll('#notes section').forEach(part => {
+      let any = false;
+      part.querySelectorAll('li').forEach(li => { li.hidden = !plain(li.textContent).includes(wanted); any = any || !li.hidden; });
+      part.hidden = !any;
+    });
+  }
+
+  // ─── Touch, mouse and keyboard ────────────────────────────────────────────
+
+  const fingers = new Map();
+  let moved = 0;
+  let gap = 0;
+  const turn = (dx, dy) => {
+    graph.cam.yaw -= dx;
+    if (graph.goal) delete graph.goal.yaw;
+    graph.cam.pitch = Math.max(-0.05, Math.min(1.25, graph.cam.pitch + dy));
+    wake();
+  };
+  const zoom = k => {
+    const base = graph.goal ? graph.goal.zoom : graph.cam.zoom;
+    graph.goal = Object.assign({ x: graph.cam.x, y: graph.cam.y, z: graph.cam.z }, graph.goal, { zoom: Math.max(0.7, Math.min(3, base * k)) });
+    wake();
+  };
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (fingers.size === 1) moved = 0;
+    gap = 0;
+    graph.spin = 0;
+  });
+  canvas.addEventListener('pointermove', e => {
+    const was = fingers.get(e.pointerId);
+    if (!was) return;
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    const dx = e.clientX - was[0];
+    const dy = e.clientY - was[1];
+    moved += Math.abs(dx) + Math.abs(dy);
+    if (fingers.size === 1) {
+      if (moved > 6) turn(dx * 0.007, dy * 0.005);
+    } else {
+      const [a, b] = [...fingers.values()];
+      const now = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (gap) zoom(now / gap);
+      gap = now;
+    }
+  });
+  const release = e => {
+    const alone = fingers.size === 1;
+    fingers.delete(e.pointerId);
+    gap = 0;
+    if (fingers.size) { moved = 99; return; }
+    graph.spin = open ? 0.25 : 1;
+    if (e.type === 'pointerup' && alone && moved <= 6) {
+      const id = graph.hit(e.clientX, e.clientY);
+      if (id) openNote(id); else if (open) close();
+    }
+  };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * 0.0012)); }, { passive: false });
+  canvas.addEventListener('keydown', e => {
+    const act = {
+      ArrowLeft: () => turn(-0.15, 0), ArrowRight: () => turn(0.15, 0), ArrowUp: () => turn(0, 0.1), ArrowDown: () => turn(0, -0.1),
+      '+': () => zoom(1.15), '=': () => zoom(1.15), '-': () => zoom(1 / 1.15), Escape: () => open && close(),
+    }[e.key];
+    if (act) { act(); e.preventDefault(); }
+  });
+  $('#close').onclick = close;
+  $('#open-list').onclick = () => $('#list').showModal();
+  $('#language').onclick = () => {
+    lang = WIKI.languages.find(x => x !== lang);
+    save('wiki-graph-language', lang);
+    write();
+  };
+  $('#find').oninput = filter;
+  addEventListener('resize', measure);
+  document.addEventListener('visibilitychange', () => wake());
+  write();
+}
+</script>
+</body>
+</html>

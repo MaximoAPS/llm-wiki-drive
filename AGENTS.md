@@ -7,7 +7,7 @@ llm-wiki-drive is a set of Agent Skills and a Claude Code plugin that lets a bot
 - This repo is the product. It is nobody's wiki.
 - The wiki lives in the user's cloud (Google Drive or OneDrive). Their data is there; the repo never stores it.
 - `templates/en/base/` is the seed that gets copied; `templates/en/collaboration/` is the optional module for several bots. `templates/es/` holds the same templates with Spanish names.
-- `examples/en/` and `examples/es/` hold example wikis with made-up data. `docs/demo/` draws the garden in 3D, with more made-up notes that exist only there.
+- `examples/en/` and `examples/es/` hold example wikis with made-up data. `docs/demo/` draws the garden in 3D, with more made-up notes that exist only there; its `index.html` is built with `make demo`.
 
 ## Language
 
@@ -37,6 +37,7 @@ All in `skills/<name>/SKILL.md`, with `name` and `description` frontmatter.
 | `wiki-now` | Rewrite the Now page |
 | `wiki-harvest` | Lessons and Current rules |
 | `wiki-map` | The Drive map |
+| `wiki-graph` | Draw the wiki as a private 3D page |
 | `wiki-coordinate` | Collaboration module only: tasks, requests and agreements between bots |
 
 ## Scripts
@@ -44,6 +45,7 @@ All in `skills/<name>/SKILL.md`, with `name` and `description` frontmatter.
 - `scripts/apps-script/`: Google Drive. `install.gs` builds the wiki; `lint.gs` reviews it every week; `language.gs` holds the English and Spanish names.
 - `scripts/local/`: OneDrive or any synced folder. `install.js` builds the wiki in Word or markdown; `review.js` reviews it. No dependencies, Node 18 or later.
 - `scripts/local/test-questions.js` checks a bot's answers to the example wikis' test questions. If you are the bot being tested, don't open the questions file.
+- `scripts/graph/draw.js` draws a wiki as a 3D page, from a folder or from a listing of Google Drive. Same requirements. See `docs/graph.md`.
 - If the wiki is in OneDrive, read `skills/wiki/references/onedrive.md`.
 
 ## Read-only agents (Claude Code)
