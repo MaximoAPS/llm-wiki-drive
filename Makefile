@@ -15,4 +15,6 @@ check:
 	node --check scripts/local/docx.js
 	node --check scripts/local/install.js
 	node --check scripts/local/review.js
+	node --check docs/demo/notes.js
+	node --check docs/demo/graph.js
 	for f in scripts/apps-script/*.gs; do node -e "new Function(require('fs').readFileSync('$$f','utf8'))" || exit 1; done

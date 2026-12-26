@@ -4,6 +4,10 @@
 
 [English version](README.md) (la principal)
 
+[![Una wiki de ejemplo dibujada como una huerta en 3D. Alguien pregunta «¿Qué días riego?», se encienden una por una las notas Ahora, INDICE, Riego y Huerta del fondo, y aparece la respuesta.](docs/demo/garden-es.gif)](https://maximoaps.github.io/llm-wiki-drive/demo/#es)
+
+La wiki de ejemplo, la huerta de Ana: cada verdura es una nota y cada tallo, un enlace. Preguntale algo y las notas se encienden en el orden en que las lee el bot. **[Probala en 3D](https://maximoaps.github.io/llm-wiki-drive/demo/#es)**, también desde el celular.
+
 Si usás un asistente de IA (Claude, ChatGPT, Gemini, Grok, Copilot o uno propio) con acceso a tu Google Drive o tu OneDrive, este repo le da un lugar ordenado donde guardar lo que aprende de tus documentos: lee cada fuente una vez, la resume, la integra en notas por tema y, cuando le preguntás algo, contesta desde ahí y dice de dónde sale cada dato.
 
 Es la idea de la «LLM wiki» de Andrej Karpathy, con la estructura de [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), llevada a tu nube.
