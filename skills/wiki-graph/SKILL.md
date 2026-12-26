@@ -11,6 +11,8 @@ You need to run Node 18 or later and to have the repo (as a plugin, or cloned). 
 
 Talk to the owner in their language.
 
+The commands below are written from the repo's root. You will usually be in another folder, so use the script's full path: this skill is in `skills/wiki-graph/`, and the script two levels up from there, in `scripts/graph/draw.js`. In Claude Code, with the plugin installed, that is `${CLAUDE_PLUGIN_ROOT}/scripts/graph/draw.js`. Save the page where the owner can find it, not inside the plugin.
+
 ## Before drawing
 
 Tell the owner in one line what the page will show: the titles of all their notes, their dates and how they link, and not what the notes say. If a title holds something private (a person's name, an illness, an amount), say which ones and ask whether to go on.
