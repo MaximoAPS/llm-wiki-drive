@@ -1,4 +1,4 @@
-.PHONY: test templates check
+.PHONY: test templates demo check
 
 ## Run the tests (Node 18 or newer).
 test:
@@ -8,12 +8,18 @@ test:
 templates:
 	node scripts/build-templates.js
 
-## Fail if templates.gs does not match the templates, or a script does not parse.
+## Regenerate docs/demo/index.html from its notes and scripts/graph/.
+demo:
+	node scripts/build-demo.js
+
+## Fail if templates.gs or the demo does not match what it is built from, or a script does not parse.
 check:
 	node scripts/build-templates.js --check
 	node --check scripts/build-templates.js
 	node --check docs/demo/notes.js
-	node --check docs/demo/graph.js
+	node scripts/build-demo.js --check
+	node --check scripts/graph/graph.js
+	node --check scripts/graph/draw.js
 	node --check scripts/local/docx.js
 	node --check scripts/local/install.js
 	node --check scripts/local/review.js

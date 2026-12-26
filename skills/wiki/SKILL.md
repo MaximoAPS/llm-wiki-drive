@@ -94,6 +94,7 @@ The full structure is in [structure.md](references/structure.md).
 | Rewriting the Now page | `wiki-now` |
 | Logging a correction from the owner or compiling Current rules | `wiki-harvest` |
 | Building or updating the Drive map | `wiki-map` |
+| Drawing the wiki as a 3D graph for the owner to look at | `wiki-graph` |
 | Working with other bots on the same wiki (optional module) | `wiki-coordinate` |
 
 ## If several bots work on it
