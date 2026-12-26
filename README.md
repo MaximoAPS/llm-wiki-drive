@@ -4,6 +4,10 @@
 
 [Versión en español](README.es.md)
 
+[![An example wiki drawn as a 3D garden. Someone asks "Which days do I water?", the notes Now, INDEX, Watering and Back garden light up in turn, and the answer appears.](docs/demo/garden-en.gif)](https://maximoaps.github.io/llm-wiki-drive/demo/#en)
+
+The example wiki, Ana's garden: each vegetable is a note and each stem a link. Ask something and the notes light up in the order the bot reads them. **[Try it in 3D](https://maximoaps.github.io/llm-wiki-drive/demo/#en)**, on your phone too.
+
 If you use an AI assistant (Claude, ChatGPT, Gemini, Grok, Copilot or your own) with access to your Google Drive or OneDrive, this repo gives it an organized place to keep what it learns from your documents. It reads each source once, summarizes it and folds it into notes by topic. When you ask something, it answers from there and says where each fact comes from.
 
 It is Andrej Karpathy's "LLM wiki" idea, with the layout of [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), moved to your cloud storage:
@@ -88,6 +92,7 @@ flowchart LR
 | [`AGENTS.md`](AGENTS.md), [`WIKI.md`](WIKI.md) | Instructions for any agent and the wiki's compact schema |
 | [`GEMINI.md`](GEMINI.md), [`CHATGPT.md`](CHATGPT.md), [`GROK.md`](GROK.md), [`COPILOT.md`](COPILOT.md) | How to connect each bot |
 | [`.claude-plugin/`](.claude-plugin/) | Manifest to install it as a Claude Code plugin |
+| [`docs/demo/`](docs/demo/) | The 3D garden above: a page without libraries, with made-up notes. It illustrates the idea; the bot doesn't need it |
 | [`tests/`](tests/) | Tests for the scripts (`make test`) |
 
 ## Getting started

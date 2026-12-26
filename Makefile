@@ -12,6 +12,8 @@ templates:
 check:
 	node scripts/build-templates.js --check
 	node --check scripts/build-templates.js
+	node --check docs/demo/notes.js
+	node --check docs/demo/graph.js
 	node --check scripts/local/docx.js
 	node --check scripts/local/install.js
 	node --check scripts/local/review.js

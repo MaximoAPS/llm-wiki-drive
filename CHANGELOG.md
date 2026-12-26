@@ -19,6 +19,7 @@
 - OneDrive: `scripts/local/install.js` builds the wiki in the synced folder, as Word or markdown, and `scripts/local/review.js` runs the weekly review. No dependencies. Guide in `docs/onedrive.md` and a reference for bots in `skills/wiki/references/onedrive.md`.
 - The main goal is now a wiki for a single bot, like claude-obsidian: 1 - Inbox, 2 - Sources, 3 - Wiki (with Topics, Entities, Summaries and Questions) and 4 - Archive.
 - Work between several bots is now an optional module (`templates/*/collaboration/`, `docs/collaboration.md`).
+- **3D demo.** `docs/demo/` draws the example wiki as a garden you can turn, touch and ask, in English and Spanish. It is plain canvas, with no libraries and nothing loaded from other sites. The README shows a short animation of it.
 
 ## 0.1.0 — first version
 

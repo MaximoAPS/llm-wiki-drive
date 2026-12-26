@@ -7,7 +7,7 @@ llm-wiki-drive is a set of Agent Skills and a Claude Code plugin that lets a bot
 - This repo is the product. It is nobody's wiki.
 - The wiki lives in the user's cloud (Google Drive or OneDrive). Their data is there; the repo never stores it.
 - `templates/en/base/` is the seed that gets copied; `templates/en/collaboration/` is the optional module for several bots. `templates/es/` holds the same templates with Spanish names.
-- `examples/en/` and `examples/es/` hold example wikis with made-up data.
+- `examples/en/` and `examples/es/` hold example wikis with made-up data. `docs/demo/` draws the garden in 3D, with more made-up notes that exist only there.
 
 ## Language
 
