@@ -13,6 +13,7 @@ Proposals are welcome, especially ones that come from using the wiki with a real
 - Keep the two template sets in step: a change to `templates/en/` usually needs the same change in `templates/es/`, and new names go in `scripts/apps-script/language.gs`.
 - If you touch `templates/`, run `make templates`.
 - Run `make check` and `make test`.
+- If you change a skill, ask a bot the [test questions](docs/test-questions.md) before and after, and say in the pull request how many it got right each time.
 - **No real data:** no people's names, Drive IDs, links to private docs or emails. Examples are made up.
 
 ## Skills

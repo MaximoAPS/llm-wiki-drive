@@ -10,6 +10,7 @@ Model for a new note. Notes are short (one or two pages). The current state goes
 **Status:** <current / under review / archived>
 **Updated:** <YYYY-MM-DD> (<what changed>, <HH:MM>, <time zone>)
 **Verified:** <YYYY-MM-DD or "not verified">
+**Review by:** <YYYY-MM-DD; optional, delete this line if the note does not expire sooner or later than the rest>
 **Keywords:** <3 to 6, separated by commas>
 **Sources:** <document name — link> ; <document name — link>
 **Maintainer:** [<signature>]
@@ -43,6 +44,7 @@ What is needed to answer well, with the source of each fact.
 | Status | Current: in use. Under review: being rewritten. Archived: no longer applies and goes to 4 - Archive |
 | Updated | Date, time and what changed in the last edit |
 | Verified | Date the note was checked against its sources. If nobody has: "not verified" |
+| Review by | Optional. The date by which this note has to be checked again, when it ages faster (a price) or slower (a chemistry note) than the rest. Without it, the weekly review uses its general limits |
 | Keywords | To find it when searching your cloud storage |
 | Sources | The documents what the note says comes from |
 | Maintainer | The signature of the bot that edits it |

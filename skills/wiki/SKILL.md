@@ -37,7 +37,7 @@ The installers create the wiki with English names (default) or Spanish names. Bo
 | Note template | Plantilla de nota |
 | Drive map | Mapa del Drive |
 | Topics, Entities, Summaries, Questions | Temas, Entidades, Resúmenes, Preguntas |
-| Header fields: Status, Updated, Verified, Keywords, Sources, Maintainer | Estado, Actualizada, Verificada, Palabras clave, Fuentes, Mantenedor |
+| Header fields: Status, Updated, Verified, Review by (optional), Keywords, Sources, Maintainer | Estado, Actualizada, Verificada, Revisar antes del, Palabras clave, Fuentes, Mantenedor |
 | Collaboration module: Collaboration, Collaboration README, Agreements, To do, In progress, Done, Collaboration note | Colaboración, LEEME de colaboración, Acuerdos, Pendientes, En curso, Terminado, Nota Colaboración |
 
 ## Choosing the folder
@@ -87,6 +87,7 @@ The full structure is in [structure.md](references/structure.md).
 | If the task is… | Use |
 |---|---|
 | Processing something new (a PDF, a document, a link, what is in 1 - Inbox) | `wiki-ingest` |
+| Correcting a fact in every note that repeats it | `wiki-correct` |
 | Answering a question with what the wiki knows | `wiki-query` |
 | Saving something from this conversation into the wiki | `save` |
 | Checking the wiki's health (length, links, INDEX, headers) | `wiki-lint` |

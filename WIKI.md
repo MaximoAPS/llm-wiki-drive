@@ -31,7 +31,7 @@ A wiki installed in Spanish has the same structure with Spanish names (Mi wiki, 
 
 ## Invariants
 
-- Every note in 3 - Wiki starts with its header: Status, Updated, Verified, Keywords, Sources, Maintainer.
+- Every note in 3 - Wiki starts with its header: Status, Updated, Verified, Keywords, Sources, Maintainer. A note that ages at its own pace adds an optional Review by date after Verified.
 - Every current note is in the INDEX.
 - Each fact lives in a single note and cites its source.
 - Lessons and the README log only grow at the end.

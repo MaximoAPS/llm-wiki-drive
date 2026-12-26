@@ -43,7 +43,8 @@ Run the same checks by reading every document in 3 - Wiki and its subfolders:
 |---|---|
 | Length | More than two pages (about 1200 words) |
 | Header | One of these is missing: Status, Updated, Verified, Keywords, Sources, Maintainer |
-| Verified | Says "not verified" or is more than 60 days old |
+| Review by | The note has this optional field and its date has arrived, or it holds something that is not a date |
+| Verified | Says "not verified", is earlier than Updated, or is more than 60 days old |
 | Updated | More than 30 days without changes |
 | Archived | Status "archived" and still in 3 - Wiki |
 | INDEX | The note is not in the INDEX |
@@ -51,6 +52,8 @@ Run the same checks by reading every document in 3 - Wiki and its subfolders:
 | Duplicates | Two notes with the same title or about the same thing |
 | Lost links | A note with fewer links than in the last review |
 | Orphans | A note no other note links to (you see this; the script does not check it) |
+
+A note with a valid "Review by" date follows that date instead of the 30 and 60 days ([header.md](../wiki/references/header.md#review-by)). If the same note keeps showing up as `stale` or `not-verified` although nothing in it changes, propose a later "Review by" instead of an exception.
 
 The thresholds are changed in the script's `CONFIG` (or with options in `review.js`).
 

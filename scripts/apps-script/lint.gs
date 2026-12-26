@@ -10,7 +10,8 @@
  * What it checks:
  *   1. Notes that are too long (more than CONFIG.MAX_WORDS words).
  *   2. Incomplete headers (fields of the Note template missing).
- *   3. Notes not verified, or verified more than CONFIG.DAYS_VERIFIED days ago.
+ *   3. Notes not verified, edited after they were verified, or verified more
+ *      than CONFIG.DAYS_VERIFIED days ago.
  *   4. Notes not updated in CONFIG.DAYS_UPDATED days.
  *   5. Archived notes still in the wiki.
  *   6. Notes that are not in the INDEX.
@@ -19,6 +20,8 @@
  *   8. Notes with the same title.
  *   9. Notes that have fewer links than in the last review (a source may have
  *      been dropped by mistake while editing).
+ *  10. Notes whose own "Review by" date has arrived. The field is optional: a
+ *      note that has it follows its date instead of the limits in 3 and 4.
  *
  * Each check has a fixed id (broken-link, missing-from-index...) and a
  * severity, and the report lists the most serious first. Findings the owner
@@ -48,7 +51,8 @@ const CONFIG = {
   // A Google Docs page in 11 pt type holds about 500 to 600 words.
   MAX_WORDS: 1200,
 
-  // Days without changes in "Updated" before warning.
+  // Days without changes in "Updated" before warning. A note with its own
+  // "Review by" date follows that date instead of this limit and the next one.
   DAYS_UPDATED: 30,
 
   // Days since "Verified" before warning.
@@ -262,7 +266,7 @@ function checkNotes(notes, opts) {
   const index = notes.find(n => !n.path && normalize(n.title) === normalize(lang.index));
   const findings = {
     long: [], incompleteHeader: [], notVerified: [], stale: [], archived: [],
-    missingFromIndex: [], brokenLinks: [], uncheckedLinks: [], duplicates: [], linksLost: [],
+    missingFromIndex: [], brokenLinks: [], uncheckedLinks: [], duplicates: [], linksLost: [], reviewDue: [],
     noIndex: !index,
   };
   const excluded = lang.excluded.map(normalize);
@@ -271,25 +275,35 @@ function checkNotes(notes, opts) {
     if (note.words > opts.maxWords) findings.long.push({ note, detail: lang.text.words(note.words) });
     if (excluded.indexOf(normalize(note.title)) !== -1) return;
 
-    const header = parseHeader(note.text, fieldList);
+    const header = parseHeader(note.text, fieldList.concat(f.reviewBy));
     const missing = fieldList.filter(c => !header[c]);
     if (missing.length) findings.incompleteHeader.push({ note, detail: lang.text.missing(missing.join(', ')) });
 
+    // A note with its own date follows it, not the general limits. A date that
+    // can't be read is reported and the general limits stay in force.
+    const reviewBy = header[f.reviewBy];
+    const due = reviewBy ? parseDate(reviewBy, lang.dayFirst) : null;
+    if (reviewBy && !due) {
+      findings.reviewDue.push({ note, detail: lang.text.noReviewDate(f.reviewBy + ': ' + reviewBy) });
+    } else if (due && daysBetween(due, today) >= 0) {
+      findings.reviewDue.push({ note, detail: lang.text.reviewWasDue(daysBetween(due, today)) });
+    }
+
     const verified = header[f.verified];
+    const updated = header[f.updated];
+    const updatedOn = updated ? parseDate(updated, lang.dayFirst) : null;
     if (verified) {
       const d = parseDate(verified, lang.dayFirst);
       if (lang.notVerified.test(verified) || !d) {
         findings.notVerified.push({ note, detail: f.verified + ': ' + verified });
-      } else if (daysBetween(d, today) > opts.daysVerified) {
+      } else if (updatedOn && updatedOn > d) {
+        findings.notVerified.push({ note, detail: lang.text.editedAfterVerified });
+      } else if (!due && daysBetween(d, today) > opts.daysVerified) {
         findings.notVerified.push({ note, detail: lang.text.verifiedAgo(daysBetween(d, today)) });
       }
     }
-    const updated = header[f.updated];
-    if (updated) {
-      const d = parseDate(updated, lang.dayFirst);
-      if (d && daysBetween(d, today) > opts.daysUpdated) {
-        findings.stale.push({ note, detail: lang.text.updatedAgo(daysBetween(d, today)) });
-      }
+    if (!due && updatedOn && daysBetween(updatedOn, today) > opts.daysUpdated) {
+      findings.stale.push({ note, detail: lang.text.updatedAgo(daysBetween(updatedOn, today)) });
     }
     const status = header[f.status];
     if (status && lang.archived.test(status)) {
@@ -335,6 +349,7 @@ const RULES = {
   linksLost: { id: 'links-lost', severity: 'medium' },
   archived: { id: 'archived-in-wiki', severity: 'medium' },
   incompleteHeader: { id: 'incomplete-header', severity: 'medium' },
+  reviewDue: { id: 'review-due', severity: 'medium' },
   notVerified: { id: 'not-verified', severity: 'medium' },
   duplicates: { id: 'duplicate-title', severity: 'medium' },
   long: { id: 'too-long', severity: 'low' },

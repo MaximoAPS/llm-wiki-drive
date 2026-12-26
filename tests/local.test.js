@@ -110,6 +110,9 @@ test('review finds what is missing in a Word wiki, in Spanish', async () => {
     assert.strictEqual(r.findings.incompleteHeader.length, 0);
     assert.strictEqual(r.findings.brokenLinks.length, 0);
     assert.strictEqual(r.findings.notVerified.length, 1, 'only the nursery note is unverified');
+    assert.strictEqual(r.findings.reviewDue.length, 0);
+    const later = await review(example, {}, new Date(2026, 4, 2));
+    assert.strictEqual(later.findings.reviewDue.length, 1, 'the watering note asks to be reviewed on May 1');
     assert.ok(r.notes.length >= 10);
   });
 });

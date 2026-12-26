@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Correct a fact everywhere.** New skill `wiki-correct`: finds every note that repeats the old value, shows each change before writing, corrects the main note, updates or links the copies, and leaves dated records (sources, summaries, lessons, log, past decisions) as they were. `wiki-ingest` hands corrections over to it.
+- **Each note can have its own review date.** New optional header field *Review by* (`Revisar antes del`), after Verified. A note that has it follows its own date instead of the general limits, and the new check `review-due` flags it when the date arrives. Existing wikis need no change: notes without the field are reviewed as before.
+- **Editing after verifying counts as not verified.** `not-verified` now also flags notes whose Updated date is later than Verified. The first review after updating the script may find more notes and give a lower health score, although nothing in the wiki got worse.
+- **Test questions.** Ten questions about the example wiki with known answers, in English and Spanish, and `scripts/local/test-questions.js`, which checks a bot's answers and compares two runs. Guide in [docs/test-questions.md](docs/test-questions.md).
 - **A report that is easier to act on.** `lint.gs` and `review.js` now give each check a fixed id (`broken-link`, `missing-from-index`, `too-long`...) and a severity, and list the most serious first. The report opens with a health score out of 100 and its change since the last review, says how many findings each check had last time, and ends with a `lint-data:` line of JSON for other bots. See [docs/apps-script.md](docs/apps-script.md#how-the-report-reads).
 - **Accepted exceptions.** Findings the owner decided are fine go in a new section at the end of Current rules (`<check id>: <note> — <why>`). The review skips them, says how many, and lists the ones that no longer match anything.
 - **Lost links.** A new check, `links-lost`, flags a note with fewer links than in the last review. `wiki-ingest` writes down a note's links before editing it and compares them after; its agent lists any link a change would drop.

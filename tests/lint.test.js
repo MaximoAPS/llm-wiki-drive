@@ -174,3 +174,57 @@ test('compactData drops details first to fit a size limit', () => {
   const small = JSON.parse(L.compactData(data, 100));
   assert.deepStrictEqual([small.findings.length, small.linkCounts.a], [0, 1]);
 });
+
+const dated = (title, fields) => note(title, Object.entries(Object.assign({
+  Status: 'current', Updated: '2026-01-10', Verified: '2026-01-10', Keywords: 'x', Sources: 'x', Maintainer: '[A]',
+}, fields)).map(([k, v]) => k + ': ' + v).join('\n'), 'Topics');
+const checkOn = (notes, today) => L.checkNotes(notes, { lang: EN, today, maxWords: 1200, daysUpdated: 30, daysVerified: 60 });
+const byNote = list => Object.fromEntries(list.map(i => [i.note.title, i.detail]));
+
+test('a note with its own review date follows it instead of the general limits', () => {
+  const old = { Updated: '2025-06-01', Verified: '2025-06-01' };
+  const f = checkOn([
+    dated('Seed prices', { 'Review by': '2026-01-12' }),
+    dated('Today', { 'Review by': '2026-01-15' }),
+    dated('Tomorrow', { 'Review by': '2026-01-16' }),
+    dated('Soil chemistry', Object.assign({ 'Review by': '2026-06-01 (a method)' }, old)),
+    dated('No field', old),
+  ], new Date(2026, 0, 15, 10, 30));
+  assert.deepStrictEqual(byNote(f.reviewDue), { 'Seed prices': 'review was due 3 days ago', Today: 'review is due today' });
+  assert.deepStrictEqual(Object.keys(byNote(f.stale)), ['No field']);
+  assert.deepStrictEqual(Object.keys(byNote(f.notVerified)), ['No field']);
+});
+
+test('a review date that cannot be read is reported and the general limits stay in force', () => {
+  const f = checkOn([
+    dated('Vague', { 'Review by': 'next spring', Updated: '2025-06-01', Verified: '2025-06-01' }),
+    dated('Unfilled', { 'Review by': '<YYYY-MM-DD; optional>' }),
+  ], new Date(2026, 0, 15));
+  assert.deepStrictEqual(byNote(f.reviewDue), { Vague: 'Review by: next spring (I could not read a date)' });
+  assert.deepStrictEqual(Object.keys(byNote(f.stale)), ['Vague']);
+  assert.deepStrictEqual(Object.keys(byNote(f.notVerified)), ['Vague']);
+  assert.strictEqual(f.incompleteHeader.length, 0, 'the field is optional');
+});
+
+test('a note edited after it was verified counts as not verified, once', () => {
+  const f = checkOn([
+    dated('Edited', { Updated: '2026-01-12' }),
+    dated('Edited long ago', { Updated: '2025-07-01', Verified: '2025-06-01' }),
+    dated('Own date', { Updated: '2026-01-12', 'Review by': '2026-06-01' }),
+    dated('Same day', {}),
+  ], new Date(2026, 0, 15));
+  assert.deepStrictEqual(f.notVerified.map(i => i.note.title), ['Edited', 'Edited long ago', 'Own date']);
+  assert.strictEqual(byNote(f.notVerified).Edited, 'edited after it was verified');
+});
+
+test('the Spanish field is read day first and accepted exceptions reach it', () => {
+  const es = note('Precios', 'Estado: vigente\nActualizada: 10/01/2026\nVerificada: 10/01/2026\nRevisar antes del: 05/02/2026', 'Temas');
+  const at = d => L.checkNotes([es], { lang: ES, today: d, maxWords: 1200, daysUpdated: 30, daysVerified: 60 });
+  assert.strictEqual(at(new Date(2026, 1, 4)).reviewDue.length, 0);
+  const f = at(new Date(2026, 1, 6));
+  assert.strictEqual(f.reviewDue[0].detail, 'había que revisarla hace 1 día');
+  const r = L.reportMarkdown({ notes: [es], findings: f }, ES, { signature: 'Lint', localTime: 'x', zone: 'UTC', utcTime: '2026-02-06 10:00' });
+  assert.match(r.text, /## Llegó su fecha de revisión \(1\) · gravedad media · review-due/);
+  L.applyExceptions(f, L.parseExceptions('Excepciones aceptadas\nreview-due: Precios — lista cerrada', ES));
+  assert.strictEqual(f.reviewDue.length, 0);
+});

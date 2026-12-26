@@ -3,6 +3,7 @@
 **Status:** current
 **Updated:** 2026-03-15 (three times a week, 10:05, Montevideo time)
 **Verified:** 2026-03-15
+**Review by:** 2026-05-01
 **Keywords:** watering, water, autumn, schedule
 **Sources:** 2026-03-02 - Nursery autumn watering guide — (link) ; Watering sheet — (link)
 **Maintainer:** [Assistant]

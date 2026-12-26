@@ -29,6 +29,6 @@ Each rule carries the date of the lesson it comes from. If a lesson was repeated
 
 ## Accepted exceptions
 
-Findings of the weekly review that the owner already accepted: the script skips them and the report only says how many. One line per exception: `<check>: <note title or link> — <why>`. The checks are: broken-link, missing-from-index, links-lost, archived-in-wiki, incomplete-header, not-verified, duplicate-title, too-long, stale, unchecked-link; `*` accepts all of them for that note. Keep this section last.
+Findings of the weekly review that the owner already accepted: the script skips them and the report only says how many. One line per exception: `<check>: <note title or link> — <why>`. The checks are: broken-link, missing-from-index, links-lost, archived-in-wiki, incomplete-header, review-due, not-verified, duplicate-title, too-long, stale, unchecked-link; `*` accepts all of them for that note. Keep this section last.
 
 - <too-long>: <Note with a long table> — <the table can't be split>

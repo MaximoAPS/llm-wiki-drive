@@ -13,7 +13,7 @@ Talk to the owner in their language. Write the note in the language the wiki's n
    - An idea, an area or a concept: **Topics/**.
    - A person, organization, project or place: **Entities/**.
    - A preference or a correction about how to work: it is not a note, it is an entry in Lessons (`wiki-harvest`).
-3. **Write it** with the Note template, in your own words. What holds goes on top. No transcripts or chat dumps. In "Sources", where it comes from: "Conversation with the owner, YYYY-MM-DD" and the documents you used.
+3. **Write it** with the Note template, in your own words. What holds goes on top. No transcripts or chat dumps. In "Sources", where it comes from: "Conversation with the owner, YYYY-MM-DD" and the documents you used. If the answer will stop being true on a known date, set "Review by" ([header.md](../wiki/references/header.md#review-by)).
 4. **Nothing sensitive:** passwords, accounts, identity documents or other people's data go only as links, or not at all.
 5. **Add it to the INDEX**, in its section, with one line.
 6. **Close it** with `Change YYYY-MM-DD HH:MM (UTC) - [signature]: created.` and a line in the README's log.

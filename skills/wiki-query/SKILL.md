@@ -13,7 +13,7 @@ Answer in the owner's language, whatever language the wiki's folder and document
 2. If not, read the **INDEX** and pick the notes on the subject: topics, entities, summaries and earlier questions.
 3. Read those notes in full. If you need the detail, open the original source the note links to.
 4. Answer briefly and say where each fact comes from: "According to the Watering note (updated 2026-03-18), which comes from the nursery's guide…".
-5. If the header says "not verified" or "Verified" is old, say so.
+5. If the header says "not verified", "Updated" is later than "Verified", or the "Review by" date has passed, say so along with the answer.
 6. If two notes contradict each other, show both, with their dates and sources, and don't choose yourself.
 7. If the wiki does not have the answer, say so. You can answer from general knowledge, but make clear it **does not come from the wiki**, and offer to look for a source to add with `wiki-ingest`.
 8. If the answer took work and will be useful again, offer to save it in **Questions/** with `save`.

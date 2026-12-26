@@ -30,6 +30,7 @@ All in `skills/<name>/SKILL.md`, with `name` and `description` frontmatter.
 |---|---|
 | `wiki` | Entry point: build or adopt the wiki, reading order, ground rules, which sub-skill to use |
 | `wiki-ingest` | Process a source: summary, notes, INDEX, Now |
+| `wiki-correct` | Correct a fact in every note that repeats it, showing the changes first |
 | `wiki-query` | Answer from the wiki, with sources, without editing |
 | `save` | Save an answer or a fact to the wiki |
 | `wiki-lint` | Check the wiki's health |
@@ -42,6 +43,7 @@ All in `skills/<name>/SKILL.md`, with `name` and `description` frontmatter.
 
 - `scripts/apps-script/`: Google Drive. `install.gs` builds the wiki; `lint.gs` reviews it every week; `language.gs` holds the English and Spanish names.
 - `scripts/local/`: OneDrive or any synced folder. `install.js` builds the wiki in Word or markdown; `review.js` reviews it. No dependencies, Node 18 or later.
+- `scripts/local/test-questions.js` checks a bot's answers to the example wikis' test questions. If you are the bot being tested, don't open the questions file.
 - If the wiki is in OneDrive, read `skills/wiki/references/onedrive.md`.
 
 ## Read-only agents (Claude Code)
