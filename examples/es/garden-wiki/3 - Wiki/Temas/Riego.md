@@ -3,6 +3,7 @@
 **Estado:** vigente
 **Actualizada:** 15/03/2026 (tres veces por semana, 10:05, hora de Montevideo)
 **Verificada:** 15/03/2026
+**Revisar antes del:** 01/05/2026
 **Palabras clave:** riego, agua, otoño, horarios
 **Fuentes:** 2026-03-02 - Guía de riego de otoño del vivero — (link) ; Planilla de riego — (link)
 **Mantenedor:** [Asistente]

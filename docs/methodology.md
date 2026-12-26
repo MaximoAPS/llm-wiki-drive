@@ -26,9 +26,13 @@ A note that grows like a diary forces you to read all of it to know how things s
 
 If a fact is in three notes, it gets corrected in one and stays stale in two. With a single place and links, one correction is enough.
 
+In practice copies appear anyway, so a correction is its own procedure (`wiki-correct`) with three protections. The owner sees every change before it is written, because a search for the old value also finds sentences that only look like it. Copies become links where they can, so the next correction is shorter. And dated records are never touched: a summary says what its source said and a past decision says what was decided that day, so "correcting" them would erase why the fact changed.
+
 ## The header
 
-Status, Updated, Verified, Keywords, Sources and Maintainer are the minimum to know, without reading the note, whether it can be trusted. Keeping "Updated" separate from "Verified" matters: editing is not checking.
+Status, Updated, Verified, Keywords, Sources and Maintainer are the minimum to know, without reading the note, whether it can be trusted. Keeping "Updated" separate from "Verified" matters: editing is not checking. For the same reason, a note edited after its last check counts as not verified until someone checks the new text.
+
+"Review by" is optional and exists because notes age at different speeds. With one limit for all, a price is wrong for weeks before anyone looks, while a chemistry note is flagged every two months for nothing, and warnings that are usually wrong stop being read.
 
 ## Lessons and Current rules
 

@@ -68,22 +68,23 @@ flowchart LR
 
 - **Asking:** the bot reads Now, then the INDEX, then the notes involved. It answers from the wiki and cites the note. If the wiki doesn't have it, it says so.
 - **Adding information:** drop a document in 1 - Inbox (or give the bot its link) and ask it to process it. It writes the summary, updates the notes, adds new ones to the INDEX and moves the original to 2 - Sources.
+- **Correcting a fact:** when something changed or was wrong, the bot looks for every note that repeats the old value and shows you each change before writing. It fixes the note where the fact lives, updates or links the copies, and leaves dated records as they were.
 - **Learning:** when you correct it, it logs the lesson in Lessons, with where the fix belongs: a rule, a skill, a measure or the model's limit. From time to time it compiles the rules into Current rules, which it reads before writing, and proposes the other fixes to you instead of piling up rules.
-- **Staying healthy:** a weekly script checks for notes that are too long, broken links, notes missing from the INDEX and unverified headers, and leaves a report.
+- **Staying healthy:** a weekly script checks for notes that are too long, broken links, notes missing from the INDEX and unverified headers, and leaves a report. A note that ages faster or slower than the rest can carry its own review date.
 
 ## What's in this repo
 
 | Path | What it is for |
 |---|---|
-| [`skills/`](skills/) | Nine Agent Skills: [`wiki`](skills/wiki/SKILL.md) (the entry point, with its [references](skills/wiki/references/)), `wiki-ingest`, `wiki-query`, `save`, `wiki-lint`, `wiki-now`, `wiki-harvest`, `wiki-map` and `wiki-coordinate` (from the optional module) |
+| [`skills/`](skills/) | Ten Agent Skills: [`wiki`](skills/wiki/SKILL.md) (the entry point, with its [references](skills/wiki/references/)), `wiki-ingest`, [`wiki-correct`](skills/wiki-correct/SKILL.md), `wiki-query`, `save`, `wiki-lint`, `wiki-now`, `wiki-harvest`, `wiki-map` and `wiki-coordinate` (from the optional module) |
 | [`agents/`](agents/) | Three read-only agents for Claude Code: verifier, wiki-lint and wiki-ingest |
 | [`templates/en/`](templates/en/) | The empty wiki (`base/`) and the optional module for several bots (`collaboration/`), with English names |
 | [`templates/es/`](templates/es/) | The same, with Spanish names |
-| [`examples/en/`](examples/en/) | A full wiki with made-up data (Ana's garden), alone and with a second bot |
+| [`examples/en/`](examples/en/) | A full wiki with made-up data (Ana's garden), alone and with a second bot, and ten test questions about it |
 | [`examples/es/`](examples/es/) | The same examples in Spanish |
 | [`scripts/apps-script/`](scripts/apps-script/) | Google Drive: `install.gs` builds the wiki; `lint.gs` runs the weekly review |
-| [`scripts/local/`](scripts/local/) | OneDrive (or any synced folder): `install.js` builds the wiki in Word or markdown; `review.js` runs the weekly review |
-| [`docs/`](docs/) | Install on [Google Drive](docs/install.md) and on [OneDrive](docs/onedrive.md), [methodology](docs/methodology.md), [migration](docs/migration.md), [scripts](docs/apps-script.md), [short instructions](docs/short-instructions.md) and [collaboration](docs/collaboration.md) |
+| [`scripts/local/`](scripts/local/) | OneDrive (or any synced folder): `install.js` builds the wiki in Word or markdown; `review.js` runs the weekly review; `test-questions.js` checks a bot's answers |
+| [`docs/`](docs/) | Install on [Google Drive](docs/install.md) and on [OneDrive](docs/onedrive.md), [methodology](docs/methodology.md), [migration](docs/migration.md), [scripts](docs/apps-script.md), [short instructions](docs/short-instructions.md), [test questions](docs/test-questions.md) and [collaboration](docs/collaboration.md) |
 | [`AGENTS.md`](AGENTS.md), [`WIKI.md`](WIKI.md) | Instructions for any agent and the wiki's compact schema |
 | [`GEMINI.md`](GEMINI.md), [`CHATGPT.md`](CHATGPT.md), [`GROK.md`](GROK.md), [`COPILOT.md`](COPILOT.md) | How to connect each bot |
 | [`.claude-plugin/`](.claude-plugin/) | Manifest to install it as a Claude Code plugin |

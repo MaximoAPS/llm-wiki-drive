@@ -38,10 +38,11 @@ Talk to the owner in their language. Folder and document names may be in English
 2. Rewrite "In a few lines" and "Detail" so they say how things stand today. What no longer holds comes out (it stays in the document's history and in the log).
 3. If it is a decision, add it to "Dated decisions".
 4. Update the header: "Updated" with the date, time, time zone and what changed. "Verified" only if you checked against the sources.
-5. If the fact is repeated in other notes, fix it in the same pass or replace it with a link.
+5. If the fact corrects or replaces one the wiki already had, use `wiki-correct`: it finds every note that repeats the old value and shows the owner the changes before writing.
 
 ## When each note is done
 
+- If what it says has an end date or ages faster or slower than the rest (a price, a season's plan, a method), set "Review by" ([header.md](../wiki/references/header.md#review-by)).
 - Compare its links with the list you wrote before editing. A link that is gone must be gone on purpose: put it back, or say in the change line which link left and why. The weekly review flags notes with fewer links than the week before (`links-lost`).
 - If it runs past two pages, split it into smaller notes that link to each other.
 - Final line: `Change YYYY-MM-DD HH:MM (UTC) - [signature]: what changed.`

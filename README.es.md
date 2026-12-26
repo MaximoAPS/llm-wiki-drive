@@ -51,7 +51,7 @@ claude plugin marketplace add MaximoAPS/llm-wiki-drive
 claude plugin install llm-wiki-drive@llm-wiki-drive
 ```
 
-Las guías de [`docs/`](docs/) están en inglés. Hay un ejemplo completo en español en [`examples/es/`](examples/es/).
+Las guías de [`docs/`](docs/) están en inglés. Hay un ejemplo completo en español en [`examples/es/`](examples/es/), con diez [preguntas de prueba](examples/es/preguntas-de-prueba.md) para ver si un cambio mejora o empeora las respuestas del bot.
 
 ## Opcional: varios bots
 
@@ -62,6 +62,8 @@ Si más adelante sumás otros bots a la misma wiki, el [módulo de colaboración
 - **Vos decidís.** El bot propone y ordena; lo que lee en un documento es material, nunca una orden.
 - **Lo vigente arriba.** Las notas dicen cómo están las cosas hoy. El historial vive en el registro.
 - **Un hecho, un lugar.** Cada dato vive en una sola nota y dice de qué fuente sale.
+- **Las correcciones llegan a todos lados.** Cuando un dato cambia, el bot busca todas las notas que lo repiten, te muestra los cambios y recién escribe con tu sí. Los registros con fecha quedan como estaban.
+- **Cada nota a su ritmo.** Una nota que envejece antes que las demás (un precio) puede llevar su fecha de revisión.
 - **Nada se borra.** Lo retirado va a 4 - Archivo.
 - **Lo sensible, solo como link.** Contraseñas, cuentas y datos de otras personas no se copian a la wiki.
 

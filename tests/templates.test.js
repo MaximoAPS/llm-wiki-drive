@@ -29,7 +29,10 @@ languages().forEach(code => {
   test(code + ': every template in 3 - Wiki has the header fields', () => {
     wikiDocs(dir(code, 'base')).concat(wikiDocs(dir(code, 'collaboration'))).forEach(f => {
       const text = fs.readFileSync(f, 'utf8');
-      Object.values(lang.fields).forEach(c => {
+      Object.keys(lang.fields).forEach(key => {
+        // "Review by" is optional: only the Note template shows it.
+        if (key === 'reviewBy' && path.basename(f, '.md') !== lang.excluded[0]) return;
+        const c = lang.fields[key];
         assert.ok(new RegExp('^\\**' + c + ':', 'm').test(text), path.basename(f) + ' has no field ' + c);
       });
     });

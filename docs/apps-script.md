@@ -22,14 +22,17 @@ It works out the wiki's language from its document names (INDEX or INDICE) and w
 |---|---|
 | Notes that are too long | `MAX_WORDS`: 1200 |
 | Incomplete headers | The header fields: Status, Updated, Verified, Keywords, Sources, Maintainer |
-| Not verified, or verified too long ago | `DAYS_VERIFIED`: 60 |
+| Not verified, edited after it was verified, or verified too long ago | `DAYS_VERIFIED`: 60 |
 | Not updated | `DAYS_UPDATED`: 30 |
+| The note's own review date has arrived | The optional header field Review by (`Revisar antes del`) |
 | Archived notes still in the wiki | Status "archived" |
 | Notes missing from the INDEX | By link or by title |
 | Broken links to Drive | Doc deleted, in the trash or without access |
 | Broken links to the web | `CHECK_EXTERNAL_LINKS`, up to `MAX_EXTERNAL_LINKS` per run |
 | Repeated titles | — |
 | Notes that lost links since the last review | — |
+
+A note with a valid **Review by** date follows it instead of `DAYS_VERIFIED` and `DAYS_UPDATED`, so a price can be checked every two weeks and a method once a year. Notes without the field work as before. See [header.md](../skills/wiki/references/header.md#review-by).
 
 The Note template is left out of the header and INDEX checks.
 
@@ -40,7 +43,7 @@ The Note template is left out of the header and INDEX checks.
   | Severity | Checks |
   |---|---|
   | high | `broken-link`, `missing-from-index`, `unreadable` (OneDrive only) |
-  | medium | `links-lost`, `archived-in-wiki`, `incomplete-header`, `not-verified`, `duplicate-title` |
+  | medium | `links-lost`, `archived-in-wiki`, `incomplete-header`, `review-due`, `not-verified`, `duplicate-title` |
   | low | `too-long`, `stale`, `unchecked-link` |
 
 - **Health score.** 100 minus 5 points per high finding, 2 per medium and 1 per low, never below 0, with the change since the last review. Each section also says how many it had last time.
@@ -59,6 +62,7 @@ The script runs under your account and sends no data to any server of this proje
 
 ## Known limits
 
+- It compares "Updated" and "Verified" by date, so an edit made later on the same day as the check goes unnoticed.
 - It reads the first tab of each doc. If you use tabs, the rest isn't checked.
 - A "broken" link may be a doc that exists but that the account running the script can't open.
 - Some web pages refuse robots (responses 401, 403 or 429): those links go under "couldn't check", not "broken".
