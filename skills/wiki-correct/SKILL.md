@@ -78,7 +78,7 @@ If they approve only part of it, write only that part.
 
 1. Search for the old value again. Every place left has to be history, other or something the owner chose to leave.
 2. One line in the README log: `YYYY-MM-DD HH:MM (UTC) - [signature] - Corrected <fact>: <n> notes changed, <n> records left as they were - <main note>`.
-3. If the mistake was yours, add an entry to Lessons (`wiki-harvest`).
+3. If the mistake was yours, add an entry to Lessons (`wiki-harvest`). If the owner keeps [test questions](../../docs/test-questions.md) for their wiki, propose adding the one you got wrong, with the right answer. If a question there still expects the old value, propose the new one.
 4. Tell the owner what changed and what stayed. To undo it, each document has its version history.
 
 ## With the collaboration module
