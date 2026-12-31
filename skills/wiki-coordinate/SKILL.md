@@ -18,6 +18,7 @@ Only needed if more than one bot uses the wiki. The details are in [collaboratio
 
 - **Taking a task:** check the log, move the document to In progress, log it. When finished, to Done and log it.
 - **Asking for something:** a document in To do called `YYYY-MM-DD - Request to [other] - Topic - [your signature]`, plus a line in the log.
+- **A request with a plan ID** (`P-…`) comes from `wiki-orchestrate`: follow section 7 of [that skill](../wiki-orchestrate/SKILL.md).
 - **A change to another bot's note:** a comment in the document or a line in the log. The maintainer decides.
 - **Disagreement:** each one states its position; the owner gets two closed options with one recommended.
 - **Agreement:** final text in Agreements, a line with the link in the Collaboration note, and the topic's note brought up to date.

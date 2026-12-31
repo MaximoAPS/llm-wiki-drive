@@ -10,8 +10,8 @@ Maintainer: [Assistant]
 ## Current state
 
 - **Who does what:**
-  - [Assistant]: the garden and the base wiki (Now, INDEX, Overview, Current rules, Drive map).
-  - [Weather]: forecast, frost and heavy rain warnings. It maintains the Frost note.
+  - [Assistant]: the garden and the base wiki (Now, INDEX, Overview, Current rules, Drive map). Can reach: the wiki.
+  - [Weather]: forecast, frost and heavy rain warnings. It maintains the Frost note. Can reach: the wiki and the forecast.
 - **Check times:** [Assistant] 8 and 20; [Weather] 8:45 and 20:45 (Montevideo time).
 - **Lessons:** both add at the end; [Assistant] harvests them on Mondays.
 

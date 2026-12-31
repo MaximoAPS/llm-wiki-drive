@@ -12,8 +12,8 @@ Mantenedor: [<firma>]
 ## Estado vigente
 
 - **Quién hace qué:**
-  - [<firma 1>]: <tema o rol>.
-  - [<firma 2>]: <tema o rol>.
+  - [<firma 1>]: <tema o rol>. Tiene acceso a: <mail, calendario, web…>.
+  - [<firma 2>]: <tema o rol>. Tiene acceso a: <mail, calendario, web…>.
 - **Horarios de revisión:** <cada bot, con zona horaria>.
 - **Quién mantiene la wiki base:** Ahora, INDICE, Panorama, Reglas vigentes y Mapa del Drive: [<firma>]. Cada nota: el bot que la creó, salvo que el INDICE diga otro.
 - **Aprendizajes:** todos agregan al final; [<firma>] cosecha en Reglas vigentes.
