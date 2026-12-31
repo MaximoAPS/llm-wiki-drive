@@ -84,14 +84,14 @@ flowchart LR
 
 | Path | What it is for |
 |---|---|
-| [`skills/`](skills/) | Eleven Agent Skills: [`wiki`](skills/wiki/SKILL.md) (the entry point, with its [references](skills/wiki/references/)), `wiki-ingest`, [`wiki-correct`](skills/wiki-correct/SKILL.md), `wiki-query`, `save`, `wiki-lint`, `wiki-now`, `wiki-harvest`, `wiki-map`, [`wiki-graph`](skills/wiki-graph/SKILL.md) and `wiki-coordinate` (from the optional module) |
+| [`skills/`](skills/) | Twelve Agent Skills: [`wiki`](skills/wiki/SKILL.md) (the entry point, with its [references](skills/wiki/references/)), `wiki-ingest`, [`wiki-correct`](skills/wiki-correct/SKILL.md), `wiki-query`, `save`, `wiki-lint`, `wiki-now`, `wiki-harvest`, `wiki-map`, [`wiki-graph`](skills/wiki-graph/SKILL.md), and `wiki-coordinate` and [`wiki-orchestrate`](skills/wiki-orchestrate/SKILL.md) (from the optional module) |
 | [`agents/`](agents/) | Three read-only agents for Claude Code: verifier, wiki-lint and wiki-ingest |
 | [`templates/en/`](templates/en/) | The empty wiki (`base/`) and the optional module for several bots (`collaboration/`), with English names |
 | [`templates/es/`](templates/es/) | The same, with Spanish names |
 | [`examples/en/`](examples/en/) | A full wiki with made-up data (Ana's garden), alone and with a second bot, and ten test questions about it |
 | [`examples/es/`](examples/es/) | The same examples in Spanish |
 | [`scripts/apps-script/`](scripts/apps-script/) | Google Drive: `install.gs` builds the wiki; `lint.gs` runs the weekly review |
-| [`scripts/local/`](scripts/local/) | OneDrive (or any synced folder): `install.js` builds the wiki in Word or markdown; `review.js` runs the weekly review; `test-questions.js` checks a bot's answers |
+| [`scripts/local/`](scripts/local/) | OneDrive (or any synced folder): `install.js` builds the wiki in Word or markdown; `review.js` runs the weekly review; `test-questions.js` checks a bot's answers; `check-plan.js` checks a plan for several bots |
 | [`scripts/graph/`](scripts/graph/) | `draw.js` draws your wiki in 3D, in one private page |
 | [`docs/`](docs/) | Install on [Google Drive](docs/install.md) and on [OneDrive](docs/onedrive.md), [methodology](docs/methodology.md), [migration](docs/migration.md), [scripts](docs/apps-script.md), [short instructions](docs/short-instructions.md), [test questions](docs/test-questions.md), [your wiki in 3D](docs/graph.md) and [collaboration](docs/collaboration.md) |
 | [`AGENTS.md`](AGENTS.md), [`WIKI.md`](WIKI.md) | Instructions for any agent and the wiki's compact schema |
@@ -118,7 +118,7 @@ Already have documents or a markdown wiki? See the [migration guide](docs/migrat
 
 ## Optional: several bots
 
-If you later add more bots to the same wiki, the [collaboration module](docs/collaboration.md) adds a Collaboration folder (Agreements, To do, In progress, Done), one maintainer per note and rules so bots don't overwrite each other. You don't need it to use the wiki with one bot.
+If you later add more bots to the same wiki, the [collaboration module](docs/collaboration.md) adds a Collaboration folder (Agreements, To do, In progress, Done), one maintainer per note and rules so bots don't overwrite each other. With it, the bot you talk to can also [split one request between them](docs/collaboration.md#one-request-several-bots) and bring you a single answer. You don't need it to use the wiki with one bot.
 
 ## Principles
 

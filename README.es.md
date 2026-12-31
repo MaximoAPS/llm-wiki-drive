@@ -63,7 +63,7 @@ Las guías de [`docs/`](docs/) están en inglés. Hay un ejemplo completo en esp
 
 ## Opcional: varios bots
 
-Si más adelante sumás otros bots a la misma wiki, el [módulo de colaboración](docs/collaboration.md) agrega una carpeta Colaboración (Acuerdos, Pendientes, En curso, Terminado), un mantenedor por nota y reglas para que no se pisen. Se suma con `sumarColaboracion` en Drive o `--only-collaboration` en OneDrive. No hace falta para usar la wiki con un solo bot.
+Si más adelante sumás otros bots a la misma wiki, el [módulo de colaboración](docs/collaboration.md) agrega una carpeta Colaboración (Acuerdos, Pendientes, En curso, Terminado), un mantenedor por nota y reglas para que no se pisen. Con el módulo, el bot al que le hablás también puede [repartir un pedido entre varios](docs/collaboration.md#one-request-several-bots) y traerte una sola respuesta. Se suma con `sumarColaboracion` en Drive o `--only-collaboration` en OneDrive. No hace falta para usar la wiki con un solo bot.
 
 ## Principios
 

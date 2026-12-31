@@ -20,6 +20,7 @@ check:
 	node scripts/build-demo.js --check
 	node --check scripts/graph/graph.js
 	node --check scripts/graph/draw.js
+	node --check scripts/local/check-plan.js
 	node --check scripts/local/docx.js
 	node --check scripts/local/install.js
 	node --check scripts/local/review.js

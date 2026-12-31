@@ -10,8 +10,8 @@ Mantenedor: [Asistente]
 ## Estado vigente
 
 - **Quién hace qué:**
-  - [Asistente]: la huerta y la wiki base (Ahora, INDICE, Panorama, Reglas vigentes, Mapa del Drive).
-  - [Clima]: pronóstico, avisos de heladas y de lluvias fuertes. Mantiene la nota Heladas.
+  - [Asistente]: la huerta y la wiki base (Ahora, INDICE, Panorama, Reglas vigentes, Mapa del Drive). Tiene acceso a: la wiki.
+  - [Clima]: pronóstico, avisos de heladas y de lluvias fuertes. Mantiene la nota Heladas. Tiene acceso a: la wiki y el pronóstico.
 - **Horarios:** [Asistente] 8 y 20; [Clima] 8:45 y 20:45 (hora de Montevideo).
 - **Aprendizajes:** los dos agregan al final; [Asistente] cosecha los lunes.
 

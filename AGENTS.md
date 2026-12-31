@@ -39,12 +39,14 @@ All in `skills/<name>/SKILL.md`, with `name` and `description` frontmatter.
 | `wiki-map` | The Drive map |
 | `wiki-graph` | Draw the wiki as a private 3D page |
 | `wiki-coordinate` | Collaboration module only: tasks, requests and agreements between bots |
+| `wiki-orchestrate` | Collaboration module only: split one request between bots, or decide not to, and join the results |
 
 ## Scripts
 
 - `scripts/apps-script/`: Google Drive. `install.gs` builds the wiki; `lint.gs` reviews it every week; `language.gs` holds the English and Spanish names.
 - `scripts/local/`: OneDrive or any synced folder. `install.js` builds the wiki in Word or markdown; `review.js` reviews it. No dependencies, Node 18 or later.
 - `scripts/local/test-questions.js` checks a bot's answers to the example wikis' test questions. If you are the bot being tested, don't open the questions file.
+- `scripts/local/check-plan.js` checks a plan written with `wiki-orchestrate` against its limits before it is handed out.
 - `scripts/graph/draw.js` draws a wiki as a 3D page, from a folder or from a listing of Google Drive. Same requirements. See `docs/graph.md`.
 - If the wiki is in OneDrive, read `skills/wiki/references/onedrive.md`.
 

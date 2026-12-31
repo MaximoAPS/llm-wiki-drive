@@ -96,6 +96,7 @@ The full structure is in [structure.md](references/structure.md).
 | Building or updating the Drive map | `wiki-map` |
 | Drawing the wiki as a 3D graph for the owner to look at | `wiki-graph` |
 | Working with other bots on the same wiki (optional module) | `wiki-coordinate` |
+| Splitting one request between several bots, or deciding not to (optional module) | `wiki-orchestrate` |
 
 ## If several bots work on it
 

@@ -12,8 +12,8 @@ Maintainer: [<signature>]
 ## Current state
 
 - **Who does what:**
-  - [<signature 1>]: <topic or role>.
-  - [<signature 2>]: <topic or role>.
+  - [<signature 1>]: <topic or role>. Can reach: <mail, calendar, web…>.
+  - [<signature 2>]: <topic or role>. Can reach: <mail, calendar, web…>.
 - **Check times:** <each bot, with time zone>.
 - **Who maintains the base wiki:** Now, INDEX, Overview, Current rules and Drive map: [<signature>]. Each note: the bot that created it, unless the INDEX says otherwise.
 - **Lessons:** everyone adds at the end; [<signature>] harvests them into Current rules.
