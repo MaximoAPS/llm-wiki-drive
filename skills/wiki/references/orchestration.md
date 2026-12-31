@@ -32,7 +32,7 @@ Checked: not yet
 
 - **ID:** a new number per request. The piece's ID is the plan's plus its number: `P-20260327-1.2`.
 - **Due:** leave time for the next check of every bot in the plan, and for yours after them.
-- **Reads:** titles as in the INDEX, separated by `;`, or `nothing`.
+- **Reads:** titles as in the INDEX, separated by `;`, or `nothing`. Current rules are always read, so they go in the request but not here.
 - **Waits for:** the numbers of other pieces, or `nothing`.
 - **State of the plan:** open, waiting for the owner, closed.
 - **State of a piece:** to do, in progress, done, stopped, cancelled.
@@ -98,7 +98,7 @@ Before a second try, search for the piece's ID: the first one may be finished an
 
 ## Checking the plan by hand
 
-`scripts/local/check-plan.js` checks this on a wiki in a folder. If you can't run it, go through the list yourself and write "checked by hand" in the log:
+`scripts/local/check-plan.js` checks this on a wiki in a folder. If you can't run it, go through the list yourself, before handing out and again if the plan changes, and write "checked by hand" in the log:
 
 1. No field is empty, and "Done when" can be checked.
 2. Two to four pieces, and at least one for another bot. With fewer, you don't need a plan.

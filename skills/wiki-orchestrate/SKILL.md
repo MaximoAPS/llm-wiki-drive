@@ -17,7 +17,7 @@ Tell the owner in one sentence what you understood and how you will both know it
 
 ## 3. Decide whether to split
 
-**By default, do it yourself**, with no plan and no extra documents. Splitting costs a plan, a request per piece and rereading. Do it only when:
+**By default, do it yourself**, with no plan and no extra documents, using the skill the task needs. Splitting costs a plan, a request per piece and rereading. Do it only when:
 
 - a piece needs something only another bot has: an access, or a note it maintains;
 - there are pieces that don't depend on each other and each is a job of its own, not a question one note answers; or
@@ -40,16 +40,16 @@ For each piece, in this order, and write down why:
 
 1. Search Collaboration for a plan for the same request. If there is one, go on with it instead of starting another.
 2. Write the plan in **In progress**. At most **4 pieces**, and at most **3 notes** to read in each.
-3. Check it once, before handing anything out: `node scripts/local/check-plan.js <wiki folder> <plan>` if you can run it, or the list in the reference if you can't. Fix what it finds first.
-4. Put one request per piece in **To do**, with the plan's ID. If the bots have a way to wake each other, send the link there, in the format that channel already uses.
+3. Check it once, before handing anything out: `node scripts/local/check-plan.js <wiki folder> <plan>` if you can run it, or the list in the reference if you can't. Fix what it finds first; the list is not a way around the script. If the plan changes later, check it again.
+4. Put one request per piece in **To do**, with the plan's ID. If the bots have a way to wake each other, send the link there, in the format and within the limits that channel already has.
 
 ## 7. If a piece is for you
 
-- Take it as `wiki-coordinate` says. First search for its ID: if the result is already there, don't do it again.
-- Read Current rules, the request and the notes on its list, and nothing else in the wiki. If that is not enough, say what is missing and stop: don't widen the reading yourself.
+- First search for its ID. If the result is already there, or a later try replaces yours, stop. Otherwise move it to In progress. It has your name on it, so you don't need to read the log: just add your line at the end.
+- Read Current rules, the request and the notes on its list, and nothing else in the wiki. If that is not enough, deliver what you have, write what is missing and return it: don't widen the reading yourself.
 - Don't hand it to another bot. Subagents of your own are fine.
 - If it is not yours, or it asks for one of the actions in step 4, return it with the reason.
-- Close it in the same document: Result, Evidence, Read, Missing.
+- Close it in the same document: Result, Evidence, Read, Missing. If you create another document, put the piece's ID in it.
 
 ## 8. Join
 
@@ -59,10 +59,12 @@ Each time you check the wiki, look at your open plans.
 - If two bots disagree, don't choose: two options for the owner, one recommended.
 - Give the owner **one** answer, with what was not verified and what is missing. Then close the plan, and log what is worth learning in Lessons.
 
+A piece that came back is worth **one** more try: add the note it was missing, or give it to the next bot that fits step 5. Write the new try in the plan and in the request.
+
 ## 9. When to stop
 
 - **Done:** what "Done when" says is true. Don't add pieces because there is still room.
-- **A piece failed twice**, or was returned and nobody else can do it: mark it stopped, cancel the ones that waited for it and deliver the rest.
+- **A piece failed twice**, or came back and there is nothing to change: mark it stopped, cancel the ones that waited for it and deliver the rest.
 - **The due time passed:** close with what there is and say what is missing.
 - **The owner says stop.**
 
