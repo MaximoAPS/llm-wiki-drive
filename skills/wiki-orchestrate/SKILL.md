@@ -9,7 +9,7 @@ You coordinate one request, the one the owner just gave you. Nothing keeps runni
 
 ## 1. Read little
 
-Read **Now**, the **INDEX**, **Current rules** and the **Collaboration note**. Then open at most 3 notes, the ones you need to understand the request. Don't read the whole wiki to decide who does what.
+Read **Now**, the **INDEX**, **Current rules** and the **Collaboration note**. Then pick from the INDEX at most 3 notes, the ones without which you can't understand the request, and open only those. Until the plan is written, don't open anything else: no sources, no Drive map, no old agreements. What a piece needs goes on that piece's list, and is read when the piece is done, also when the piece is yours.
 
 ## 2. Say it back
 
@@ -46,7 +46,7 @@ For each piece, in this order, and write down why:
 ## 7. If a piece is for you
 
 - Take it as `wiki-coordinate` says. First search for its ID: if the result is already there, don't do it again.
-- Read Current rules, the request and the notes on its list. If that is not enough, say what is missing and stop: don't widen the reading yourself.
+- Read Current rules, the request and the notes on its list, and nothing else in the wiki. If that is not enough, say what is missing and stop: don't widen the reading yourself.
 - Don't hand it to another bot. Subagents of your own are fine.
 - If it is not yours, or it asks for one of the actions in step 4, return it with the reason.
 - Close it in the same document: Result, Evidence, Read, Missing.
