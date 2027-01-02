@@ -42,9 +42,11 @@ When you ask one bot for something that needs others, `wiki-orchestrate` tells i
 3. It decides whether to split. Most requests stay with one bot, because several cost more.
 4. If it splits, it writes a plan with two to four pieces: who does each one and why, which notes it reads, and when it is done.
 5. The other bots do their piece when they next check the wiki. They can read, look things up and write drafts. Sending, publishing, paying, sharing or deleting always comes back to you.
-6. It checks what came back against its sources and gives you one answer, with what it could not verify.
+6. It checks what came back against its sources and gives you one answer, with what it could not verify. If you are going to publish a number or decide with it, it has it calculated again by someone who hasn't seen the first result.
 
-It stops when the work is done, when a piece fails twice, when the time is up or when you say so. `node scripts/local/check-plan.js "<path to the wiki>" "<path to the plan>"` checks a plan against those limits, on a wiki in a folder of your computer.
+It stops when the work is done, when a piece fails twice, when the time is up or when you say so. `node scripts/local/check-plan.js "<path to the wiki>" "<path to the plan>"` checks a plan against those limits, on a wiki in a folder of your computer. If the wiki is only in the cloud, give it the bots' signatures instead: `node scripts/local/check-plan.js --bots "[A] ; [B]" "<path to the plan>"`.
+
+A plan about code stays next to the code. A plan with something that not everyone with access to the wiki should see stays out of it too: say so when you ask, and the coordinator tells you where it keeps it and gives each bot only what its piece needs.
 
 Nothing runs on its own. If your bots check the wiki twice a day, a plan with a piece that waits for another can take a day. Write in the Collaboration note what each bot can reach (mail, calendar, web), because that is what the coordinator goes by.
 

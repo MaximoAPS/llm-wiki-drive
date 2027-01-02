@@ -5,7 +5,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { parsePlan, signatures, checkPlan, run, LIMITS } = require('../scripts/local/check-plan');
+const { parsePlan, signatures, checkPlan, reportText, run, runWithoutWiki, LIMITS } = require('../scripts/local/check-plan');
 const { markdownToDocx } = require('../scripts/local/docx');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -86,7 +86,56 @@ test('it enforces the number of pieces, notes and tries', () => {
 test('it finds bots and notes that do not exist', () => {
   finds([piece(1), piece(2, { who: '[C]' })], {}, /\[C\] is not in/);
   finds([piece(1), piece(2, { reads: 'Frosts' })], {}, /no note called "Frosts"/);
+  // Work on code reads files and pages: they count for the limit, but they are not notes.
+  assert.deepStrictEqual(problems([piece(1), piece(2, { reads: 'file: src/main.js ; https://example.org/docs ; Frost' })]), []);
+  finds([piece(1), piece(2, { reads: 'file: a.js ; file: b.js ; archivo: c.js ; Frost' })], {}, /reads 4 notes, and the limit is 3/);
+  finds([piece(1), piece(2, { reads: 'src/main.js' })], {}, /no note called "src\/main.js". If it is a file, write "file: src\/main.js"/);
+  finds([piece(1), piece(2, { reads: 'Frosts' })], {}, /"Frosts"$/);
+  assert.deepStrictEqual(problems([piece(1), piece(2, { reads: '`file: src/main.js`' })]), []);
+  ['file: a.js, b.js', 'file: a.js,b.js', 'https://a.org/1, https://a.org/2', 'file: src/**', 'file: src/', 'file: <path in the repository>'].forEach(reads =>
+    finds([piece(1), piece(2, { reads })], {}, /is not one file or address/));
+  assert.deepStrictEqual(problems([piece(1), piece(2, { reads: 'https://a.org/x,y' })]), []);
+  const text = reads => reportText(checkPlan(plan([piece(1), piece(2, { reads })]), NOTES, 'en', NOW));
+  assert.match(text('file: a.js ; Frost'), /40 \(1 note, and 1 outside the wiki, not counted\)[\s\S]*Not checked: whether the files and addresses/);
+  assert.doesNotMatch(text('Frost'), /Not checked|outside/);
   assert.deepStrictEqual(signatures(NOTES[3].text, 'Who does what'), ['[A]', '[B]']);
+});
+
+test('another conversation of the same bot can have a piece', () => {
+  const seeds = '[A], conversation: Seed order';
+  // It is work handed out, so the plan makes sense even with one signature in it.
+  const here = { coordinator: '[A], conversation: garden' };
+  const mine = piece(1, { who: '[A], conversation: Garden' });
+  assert.deepStrictEqual(problems([mine, piece(2, { who: seeds })], here), []);
+  // The accent in two characters, as some Macs write it.
+  assert.deepStrictEqual(problems([mine, piece(2, { who: '[A], conversación: pedido'.normalize('NFD') })], here), []);
+  // Unless it is the coordinator's own conversation.
+  finds([mine, piece(2, { who: '[A], conversation: garden' })], here, /every piece is for the coordinator/);
+  // Every mention of that bot says which conversation it is.
+  finds([mine, piece(2, { who: seeds })], { coordinator: '[A]' }, /^Plan: \[A\] has more than one conversation/);
+  finds([piece(1), piece(2, { who: seeds })], here, /^Piece 1: \[A\] has more than one conversation/);
+  finds([piece(1), piece(2, { who: '[C], conversation: x' })], {}, /\[C\], conversation: x is not in/);
+  // The conversation goes after the signature, not in place of it.
+  ['[A], the other one', '[A], conversation: <which>', '[A] (seeds)', '[A, seeds chat]'].forEach(who =>
+    finds([piece(1), piece(2, { who })], {}, /is not in "Collaboration note". For one of its conversations, write "\[A\], conversation: ..."/));
+  assert.match(problems([piece(1), piece(2)], { coordinator: '[A, garden chat]' }).join(), /^Plan: \[A, garden chat\] is not in .* write "\[A\], conversation: ..."$/);
+  finds([piece(1), piece(2, { who: '[Ab]' })], {}, /is not in "Collaboration note"$/);
+});
+
+['en', 'es'].forEach(code => {
+  test(code + ': a plan can be checked without the wiki', () => {
+    const { plan: file } = garden(code);
+    const bots = signatures(fs.readFileSync(path.join(path.dirname(file), code === 'es' ? '../../3 - Wiki/Nota Colaboración.md' : '../../3 - Wiki/Collaboration note.md'), 'utf8'), code === 'es' ? 'Quién hace qué' : 'Who does what');
+    assert.strictEqual(bots.length, 2);
+    const r = runWithoutWiki(bots, file, NOW);
+    assert.deepStrictEqual(r.problems, []);
+    assert.strictEqual(r.reading.wiki, null);
+    assert.deepStrictEqual(r.reading.pieces.map(p => p.notes), run(path.resolve(path.dirname(file), '../..'), file, NOW).reading.pieces.map(p => p.notes));
+    assert.match(runWithoutWiki(bots.slice(0, 1), file, NOW).problems.join(), /is not in --bots/);
+    const cut = file.replace(/\.md$/, '-2.md');
+    fs.writeFileSync(cut, fs.readFileSync(file, 'utf8').replace(/^(Lee|Reads):.*$/m, '$1: '));
+    assert.match(runWithoutWiki(bots, cut, NOW).problems.join(), code === 'es' ? /^Parte 1: "Lee" is empty$/ : /^Piece 1: "Reads" is empty$/);
+  });
 });
 
 test('it finds waits that never end', () => {
@@ -112,6 +161,15 @@ test('the command ends with code 1 when there is something to fix', () => {
   const cmd = time => execFileSync('node', [path.join(ROOT, 'scripts/local/check-plan.js'), dir, file, '--now', time], { encoding: 'utf8', stdio: 'pipe' });
   assert.match(cmd('2026-03-28 12:00'), /within its limits/);
   assert.throws(() => cmd('2026-04-02 12:00'), e => e.status === 1 && /still open/.test(e.stdout));
+
+  const raw = (...args) => execFileSync('node', [path.join(ROOT, 'scripts/local/check-plan.js'), ...args], { encoding: 'utf8', stdio: 'pipe' });
+  const loose = ['--bots', '[Assistant] ; [Weather]', file];
+  const out = raw(...loose, '--now', '2026-03-28 12:00');
+  assert.match(out, /within its limits/);
+  assert.match(out, /: 1\n[\s\S]*Not checked: whether the notes it names exist/);
+  assert.throws(() => raw(...loose, '--now', '2026-04-02 12:00'), e => e.status === 1 && /still open/.test(e.stdout));
+  [[dir, file, '--now'], ['--bots', 'Assistant', file], ['--bots', file], ['--bots', '[Assistant]', dir, file], [file], ['--bots=[Assistant]', file]]
+    .forEach(args => assert.throws(() => raw(...args), e => e.status === 1 && /^Usage:/.test(e.stderr), args.join(' ')));
 });
 
 test('the limits in the script are the ones the skill and the reference give', () => {
