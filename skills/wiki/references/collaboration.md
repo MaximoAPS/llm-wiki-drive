@@ -46,7 +46,7 @@ If you can't continue, move it back to To do with a line saying why.
 
 A document in To do called `YYYY-MM-DD - Request to [other's signature] - Topic - [your signature]`, and a line in the log. The other bot decides whether to take it. A request between bots does not replace a task from the owner: if it is something the owner did not ask for, the other bot checks with them.
 
-When one request from the owner needs several bots, `wiki-orchestrate` writes a plan and a request per piece, each with an ID. The formats are in [orchestration.md](orchestration.md).
+When one request from the owner needs several bots, `wiki-orchestrate` writes a plan, and a request for each piece that goes to another bot, each with an ID. The formats are in [orchestration.md](orchestration.md).
 
 ## Disagreements
 
